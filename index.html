@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VRS COCONUT FARMS </title>
+  <title>VRS COCONUT FARMS - பண்ணை மேலாண்மை</title>
   <style>
     :root {
       --bg-black: #06070a;
@@ -719,7 +719,7 @@
     <form id="signInForm" onsubmit="handleSignIn(event)">
       <div class="form-group">
         <label for="loginMobile">மொபைல் எண் (10 இலக்கங்கள்):</label>
-        <input type="tel" id="loginMobile" placeholder="உதா: 9876543210" maxlength="10" required />
+        <input type="tel" id="loginMobile" placeholder="உதா: 9095799951" maxlength="10" required />
       </div>
       <div class="form-group">
         <label for="loginPassword">பாஸ்வேர்ட் (Password):</label>
@@ -1060,6 +1060,7 @@
 
 <script>
   /* ================= 1. AUTHENTICATION & 20 ALLOWED NUMBERS LOGIC ================= */
+  // உங்கள் எண் 9095799951 முதலில் நிரந்தரமாகச் சேர்க்கப்பட்டுள்ளது
   const DEFAULT_ALLOWED_NUMBERS = [
     "9095799951", "9876543202", "9876543203", "9876543204", "9876543205",
     "9876543206", "9876543207", "9876543208", "9876543209", "9876543210",
@@ -1068,8 +1069,15 @@
   ];
 
   function getAllowedNumbers() {
-    const saved = JSON.parse(localStorage.getItem("vrs_allowed_20_mobiles"));
-    if (saved && Array.isArray(saved) && saved.length === 20) return saved;
+    let saved = JSON.parse(localStorage.getItem("vrs_allowed_20_mobiles"));
+    if (saved && Array.isArray(saved) && saved.length === 20) {
+      // கோடிங்கில் உள்ள புதிய எண் (9095799951) பழைய localStorage-ல் இல்லையென்றால் தானாகவே சேர்க்கும்
+      if (!saved.includes("9095799951")) {
+        saved[0] = "9095799951";
+        localStorage.setItem("vrs_allowed_20_mobiles", JSON.stringify(saved));
+      }
+      return saved;
+    }
     localStorage.setItem("vrs_allowed_20_mobiles", JSON.stringify(DEFAULT_ALLOWED_NUMBERS));
     return DEFAULT_ALLOWED_NUMBERS;
   }
@@ -1157,7 +1165,7 @@
     document.getElementById("stickyBottomBar").classList.remove("hidden");
     document.getElementById("loggedUserDisplay").innerText = user.name;
     document.getElementById("loggedMobileDisplay").innerText = user.mobile;
-    switchSection("uriyal"); // Default opens Uriyal section
+    switchSection("uriyal");
   }
 
   function logoutUser() {
@@ -1207,12 +1215,10 @@
   function switchSection(section) {
     activeSection = section;
 
-    // Reset menu active states
     document.getElementById("menuUriyal").classList.remove("active");
     document.getElementById("menuCutting").classList.remove("active");
     document.getElementById("menuOthers").classList.remove("active");
 
-    // Hide all sections
     document.getElementById("sectionUriyal").classList.add("hidden");
     document.getElementById("sectionCutting").classList.add("hidden");
     document.getElementById("sectionOthers").classList.add("hidden");
