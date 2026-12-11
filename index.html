@@ -1,524 +1,1770 @@
 <!DOCTYPE html>
 <html lang="ta">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VRS Coconut Farms - நிர்வாக தளம்</title>
-    <style>
-        :root {
-            --primary: #1b5e20;
-            --primary-light: #4c8c4a;
-            --secondary: #f1f8e9;
-            --accent: #fbc02d;
-            --text-dark: #263238;
-            --white: #ffffff;
-            --danger: #d32f2f;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VRS COCONUT FARMS - பண்ணை மேலாண்மை</title>
+  <style>
+    :root {
+      --bg-black: #06070a;
+      --card-bg: #0f111a;
+      --card-elevated: #161926;
+      --neon-blue: #00f3ff;
+      --neon-blue-dim: rgba(0, 243, 255, 0.14);
+      --neon-rose: #ff007f;
+      --neon-rose-dim: rgba(255, 0, 127, 0.15);
+      --neon-green: #00ff9d;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(0, 243, 255, 0.25);
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-        body {
-            background-color: var(--secondary);
-            color: var(--text-dark);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+    body {
+      margin: 0;
+      padding: 12px 12px 135px 12px;
+      background-color: var(--bg-black);
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(0, 243, 255, 0.09), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(255, 0, 127, 0.09), transparent 35%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
 
-        /* Header */
-        header {
-            background-color: var(--primary);
-            color: var(--white);
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
 
-        header h1 {
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+    /* ================= AUTH (SIGN IN / SIGN UP) STYLES ================= */
+    .auth-wrapper {
+      max-width: 440px;
+      margin: 28px auto;
+    }
 
-        .logout-btn {
-            background-color: var(--danger);
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            display: none;
-        }
+    .auth-card {
+      background: linear-gradient(145deg, #0d101b 0%, #160e1f 100%);
+      border: 1.5px solid var(--neon-blue);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 0 28px rgba(0, 243, 255, 0.22), 0 0 28px rgba(255, 0, 127, 0.18);
+    }
 
-        /* Auth Container */
-        #auth-section {
-            max-width: 420px;
-            margin: 50px auto;
-            background: var(--white);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            width: 90%;
-        }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #07080d;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 18px;
+    }
 
-        .auth-tabs {
-            display: flex;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #eee;
-        }
+    .auth-tab-btn {
+      padding: 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
 
-        .auth-tab {
-            flex: 1;
-            text-align: center;
-            padding: 10px;
-            cursor: pointer;
-            font-weight: bold;
-            color: #777;
-        }
+    .auth-tab-btn.active {
+      background: linear-gradient(90deg, rgba(0, 243, 255, 0.2), rgba(255, 0, 127, 0.25));
+      color: #fff;
+      border: 1px solid var(--neon-blue);
+      box-shadow: 0 0 12px rgba(0, 243, 255, 0.3);
+    }
 
-        .auth-tab.active {
-            color: var(--primary);
-            border-bottom: 3px solid var(--primary);
-        }
+    .auth-msg {
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      display: none;
+      line-height: 1.4;
+    }
 
-        .method-toggle {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
+    .auth-msg.error {
+      display: block;
+      background: rgba(255, 0, 127, 0.15);
+      border: 1px solid var(--neon-rose);
+      color: #ff80bf;
+    }
 
-        .method-btn {
-            flex: 1;
-            padding: 8px;
-            border: 1px solid var(--primary);
-            background: transparent;
-            color: var(--primary);
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: 600;
-        }
+    .auth-msg.success {
+      display: block;
+      background: rgba(0, 255, 157, 0.14);
+      border: 1px solid var(--neon-green);
+      color: var(--neon-green);
+    }
 
-        .method-btn.active {
-            background: var(--primary);
-            color: var(--white);
-        }
+    /* ================= HEADER & NAVIGATION MENU ================= */
+    .top-dock {
+      margin-bottom: 14px;
+    }
 
-        .form-group {
-            margin-bottom: 15px;
-        }
+    header {
+      background: linear-gradient(135deg, #0a0c14 0%, #160e1f 100%);
+      border: 1.5px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.16), 0 0 20px rgba(255, 0, 127, 0.14);
+    }
 
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
+    header::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: 15px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-rose));
+      z-index: -1;
+    }
 
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 1rem;
-        }
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
 
-        .submit-btn {
-            width: 100%;
-            padding: 12px;
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 10px;
-        }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .submit-btn:hover {
-            background-color: var(--primary-light);
-        }
+    .logo-badge {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 12px;
+      background: radial-gradient(circle, #141929 0%, #07080d 100%);
+      border: 1.5px solid var(--neon-blue);
+      box-shadow: 0 0 12px rgba(0, 243, 255, 0.35), inset 0 0 8px rgba(255, 0, 127, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+    }
 
-        .error-msg {
-            color: var(--danger);
-            font-size: 0.85rem;
-            margin-top: 10px;
-            text-align: center;
-            font-weight: bold;
-        }
+    .logo-badge svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 6px rgba(0, 243, 255, 0.55));
+    }
 
-        /* Dashboard Section */
-        #dashboard-section {
-            display: none;
-            max-width: 1000px;
-            margin: 30px auto;
-            width: 95%;
-        }
+    .brand-titles h1 {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      background: linear-gradient(90deg, var(--neon-blue), #ffffff, var(--neon-rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-        .menu-bar {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin-bottom: 25px;
-        }
+    .brand-titles .sub-title {
+      margin: 2px 0 0 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #ff77bc;
+    }
 
-        .menu-item {
-            background: var(--white);
-            padding: 15px;
-            text-align: center;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
-            border: 2px solid transparent;
-            transition: 0.2s;
-        }
+    .user-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 243, 255, 0.08);
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--neon-blue);
+      margin-bottom: 10px;
+    }
 
-        .menu-item:hover, .menu-item.active {
-            background: var(--primary);
-            color: var(--white);
-            border-color: var(--accent);
-        }
+    /* Main 3-Section Navigation Menu */
+    .main-menu {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
 
-        .content-card {
-            background: var(--white);
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-        }
+    .menu-btn {
+      padding: 12px 6px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-align: center;
+    }
 
-        .content-card h2 {
-            color: var(--primary);
-            margin-bottom: 15px;
-            border-bottom: 2px solid var(--secondary);
-            padding-bottom: 10px;
-        }
+    .menu-btn.active {
+      background: linear-gradient(135deg, rgba(0, 243, 255, 0.18), rgba(255, 0, 127, 0.22));
+      border-color: var(--neon-blue);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(0, 243, 255, 0.35);
+    }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
+    .top-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-        th, td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: left;
-        }
+    .top-bar input[type="date"] {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--neon-blue);
+      background: #090b12;
+      color: var(--neon-blue);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color-scheme: dark;
+      box-shadow: 0 0 8px rgba(0, 243, 255, 0.2);
+    }
 
-        th {
-            background-color: var(--primary);
-            color: white;
-        }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-        @media (max-width: 600px) {
-            .menu-bar {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-    </style>
+    .btn-neon-outline {
+      background: var(--neon-rose-dim);
+      color: #ff66b2;
+      border: 1px solid var(--neon-rose);
+      box-shadow: 0 0 10px rgba(255, 0, 127, 0.25);
+    }
+
+    .btn-neon-outline:hover {
+      background: var(--neon-rose);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(255, 0, 127, 0.6);
+    }
+
+    /* Mini Multiplication Calculator Box */
+    .calc-card {
+      background: linear-gradient(145deg, #120d1d 0%, #0b131e 100%);
+      border: 1.5px solid var(--neon-rose);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 0 16px rgba(255, 0, 127, 0.22);
+      margin-bottom: 14px;
+    }
+
+    .calc-title {
+      font-weight: 700;
+      color: #ff66b2;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .calc-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calc-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 6px;
+      border: 1.5px solid var(--neon-blue);
+      border-radius: 8px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-align: center;
+      background: #06070b;
+      color: #fff;
+    }
+
+    .calc-symbol {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--neon-rose);
+      text-shadow: 0 0 8px var(--neon-rose);
+    }
+
+    .calc-result-box {
+      flex: 1.25;
+      background: #06070b;
+      border: 1.5px solid var(--neon-rose);
+      border-radius: 8px;
+      padding: 8px 8px;
+      text-align: center;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--neon-blue);
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+      box-shadow: inset 0 0 8px rgba(255, 0, 127, 0.25);
+      min-width: 85px;
+      overflow-x: auto;
+    }
+
+    .calc-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-use-calc {
+      flex: 1;
+      background: linear-gradient(90deg, #0099ff, #00f3ff);
+      color: #04070d;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.35);
+    }
+
+    .btn-clear-calc {
+      background: var(--neon-rose-dim);
+      color: #ff80bf;
+      border: 1px solid rgba(255, 0, 127, 0.4);
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #00c8ff, var(--neon-rose));
+      color: #ffffff;
+      width: 100%;
+      padding: 14px;
+      font-size: 1.02rem;
+      margin-top: 10px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.35), 0 0 18px rgba(255, 0, 127, 0.35);
+    }
+
+    .btn-primary:disabled {
+      background: #1e2230;
+      color: #64748b;
+      box-shadow: none;
+      cursor: not-allowed;
+      text-shadow: none;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 7px;
+      font-size: 0.93rem;
+      color: var(--neon-blue);
+      letter-spacing: 0.3px;
+    }
+
+    select, input[type="number"], input[type="text"], input[type="tel"], input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(0, 243, 255, 0.35);
+      border-radius: 9px;
+      font-size: 1rem;
+      background: #080910;
+      color: #ffffff;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--neon-rose);
+      box-shadow: 0 0 12px rgba(255, 0, 127, 0.4);
+    }
+
+    /* Sequential Shift Buttons Grid */
+    .shift-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 8px;
+    }
+
+    .shift-btn {
+      padding: 11px 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      background: var(--card-elevated);
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-align: center;
+      color: var(--text-muted);
+      transition: 0.2s;
+    }
+
+    .shift-btn.active {
+      border-color: var(--neon-blue);
+      background: var(--neon-blue-dim);
+      color: var(--neon-blue);
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(0, 243, 255, 0.38), inset 0 0 8px rgba(0, 243, 255, 0.22);
+    }
+
+    .shift-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      background: #0a0c12;
+      border-color: rgba(255, 255, 255, 0.08);
+      color: #64748b;
+    }
+
+    .shift-btn.completed-shift {
+      opacity: 0.72;
+      border-color: rgba(255, 0, 127, 0.45);
+      background: rgba(255, 0, 127, 0.1);
+      color: #ff80bf;
+    }
+
+    .shift-status-hint {
+      margin-top: 8px;
+      font-size: 0.83rem;
+      color: #ff80bf;
+      background: rgba(255, 0, 127, 0.1);
+      border: 1px solid rgba(255, 0, 127, 0.3);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+
+    /* Quick Count Chips */
+    .quick-chips {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: rgba(0, 243, 255, 0.1);
+      color: var(--neon-blue);
+      border: 1px solid rgba(0, 243, 255, 0.4);
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .chip:hover {
+      background: var(--neon-blue);
+      color: #000;
+      box-shadow: 0 0 12px var(--neon-blue);
+    }
+
+    .chip-clear {
+      background: var(--neon-rose-dim);
+      color: #ff66b2;
+      border-color: var(--neon-rose);
+    }
+
+    /* Shift Summary Pills */
+    .shift-summary {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .s-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 0, 127, 0.3);
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(255, 0, 127, 0.08);
+    }
+
+    .s-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .s-box strong {
+      font-size: 0.98rem;
+      color: var(--neon-blue);
+      text-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 11px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
+
+    th {
+      background: #141724;
+      color: var(--neon-rose);
+      font-weight: 700;
+    }
+
+    .num-col {
+      text-align: right;
+      font-weight: 700;
+      color: var(--neon-blue);
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 5px;
+      justify-content: flex-end;
+    }
+
+    .edit-btn {
+      background: rgba(0, 243, 255, 0.14);
+      color: var(--neon-blue);
+      border: 1px solid rgba(0, 243, 255, 0.45);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.82rem;
+    }
+
+    .del-btn {
+      background: var(--neon-rose-dim);
+      color: #ff5ca8;
+      border: 1px solid rgba(255, 0, 127, 0.4);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.82rem;
+    }
+
+    /* Sticky Footer Total Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(8, 9, 16, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1.5px solid var(--neon-blue);
+      padding: 12px 16px;
+      box-shadow: 0 -4px 22px rgba(0, 243, 255, 0.2);
+      z-index: 100;
+    }
+
+    .bottom-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .total-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .total-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--neon-blue);
+      text-shadow: 0 0 14px rgba(0, 243, 255, 0.7);
+    }
+
+    .btn-excel {
+      background: linear-gradient(90deg, var(--neon-rose), #ff3399);
+      color: white;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      box-shadow: 0 0 16px rgba(255, 0, 127, 0.55);
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 250;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      border: 1.5px solid var(--neon-blue);
+      box-shadow: 0 0 25px rgba(0, 243, 255, 0.3);
+      max-width: 560px;
+      margin: 15px auto;
+      border-radius: 14px;
+      padding: 18px;
+      color: var(--text-main);
+    }
+
+    .worker-list-edit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-height: 55vh;
+      overflow-y: auto;
+      margin: 12px 0;
+      padding-right: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 480px) {
+      .brand-titles h1 { font-size: 1.08rem; }
+      .worker-list-edit, .grid-2 { grid-template-columns: 1fr; }
+      .shift-summary { grid-template-columns: repeat(3, 1fr); }
+      .menu-btn { font-size: 0.8rem; padding: 10px 4px; }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-    <h1>🌴 VRS Coconut Farms</h1>
-    <button id="logoutBtn" class="logout-btn" onclick="logout()">வெளியேறு (Logout)</button>
-</header>
+<!-- ==================== 1. SIGN IN / SIGN UP SCREEN ==================== -->
+<div id="authScreen" class="auth-wrapper">
+  <div class="auth-card">
+    <div class="brand-left" style="margin-bottom: 18px; justify-content: center;">
+      <div class="logo-badge">
+        <svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="vrsAuthGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f3ff" />
+              <stop offset="55%" stop-color="#60a5fa" />
+              <stop offset="100%" stop-color="#ff007f" />
+            </linearGradient>
+          </defs>
+          <path d="M 106 60 C 98 35, 72 20, 48 28 C 72 26, 94 42, 106 72 C 114 52, 130 40, 150 38 C 130 35, 114 45, 106 60 Z" fill="url(#vrsAuthGrad)" />
+          <path d="M 90 78 Q 104 71 116 78 Q 112 84 103 82 Q 94 84 90 78 Z" fill="url(#vrsAuthGrad)" />
+          <path fill-rule="evenodd" d="M 32 82 L 172 82 L 122 178 C 112 195, 92 195, 82 178 Z M 82 82 C 58 102, 58 148, 84 166 C 92 172, 98 168, 103 171 C 109 174, 115 170, 121 165 C 146 146, 146 102, 122 82 Z" fill="url(#vrsAuthGrad)" />
+        </svg>
+      </div>
+      <div class="brand-titles">
+        <h1>VRS COCONUT FARMS</h1>
+        <p class="sub-title">அங்கீகரிக்கப்பட்ட உறுப்பினர் உள்நுழைவு</p>
+      </div>
+    </div>
 
-<!-- Login & Sign Up Section -->
-<div id="auth-section">
     <div class="auth-tabs">
-        <div class="auth-tab active" id="tab-signin" onclick="switchAuthMode('signin')">Sign In (உள்நுழை)</div>
-        <div class="auth-tab" id="tab-signup" onclick="switchAuthMode('signup')">Sign Up (பதிவு செய்)</div>
+      <button type="button" class="auth-tab-btn active" id="tabSignIn" onclick="switchAuthTab('signin')">🔐 Sign In (உள்நுழை)</button>
+      <button type="button" class="auth-tab-btn" id="tabSignUp" onclick="switchAuthTab('signup')">📝 Sign Up (பதிவு)</button>
     </div>
 
-    <div class="method-toggle">
-        <button class="method-btn active" id="btn-mobile" onclick="switchLoginMethod('mobile')">📱 மொபைல் எண்</button>
-        <button class="method-btn" id="btn-email" onclick="switchLoginMethod('email')">✉️ மெயில் (Email)</button>
-    </div>
+    <div id="authMsgBox" class="auth-msg"></div>
 
-    <form id="authForm" onsubmit="handleAuth(event)">
-        <div class="form-group" id="name-group" style="display: none;">
-            <label>பெயர் (Name)</label>
-            <input type="text" id="userName" placeholder="உங்கள் பெயரை உள்ளிடவும்">
-        </div>
-
-        <div class="form-group" id="mobile-group">
-            <label>மொபைல் எண் (அனுமதிக்கப்பட்ட எண் மட்டும்)</label>
-            <input type="tel" id="userMobile" placeholder="உதா: 9876543210" maxlength="10">
-        </div>
-
-        <div class="form-group" id="email-group" style="display: none;">
-            <label>மெயில் முகவரி (Email)</label>
-            <input type="email" id="userEmail" placeholder="example@gmail.com">
-        </div>
-
-        <div class="form-group">
-            <label>கடவுச்சொல் (Password / PIN)</label>
-            <input type="password" id="userPassword" placeholder="கடவுச்சொல்லை உள்ளிடவும்" required>
-        </div>
-
-        <button type="submit" class="submit-btn" id="authSubmitBtn">உள்நுழை (Sign In)</button>
-        <div class="error-msg" id="authError"></div>
+    <!-- SIGN IN FORM -->
+    <form id="signInForm" onsubmit="handleSignIn(event)">
+      <div class="form-group">
+        <label for="loginMobile">மொபைல் எண் (10 இலக்கங்கள்):</label>
+        <input type="tel" id="loginMobile" placeholder="உதா: 9876543210" maxlength="10" required />
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">பாஸ்வேர்ட் (Password):</label>
+        <input type="password" id="loginPassword" placeholder="உங்கள் பாஸ்வேர்டை உள்ளிடவும்" required />
+      </div>
+      <button type="submit" class="btn btn-primary">🚀 உள்நுழை (Sign In)</button>
     </form>
+
+    <!-- SIGN UP FORM -->
+    <form id="signUpForm" class="hidden" onsubmit="handleSignUp(event)">
+      <div class="form-group">
+        <label for="regName">உங்கள் பெயர்:</label>
+        <input type="text" id="regName" placeholder="பெயரை உள்ளிடவும்" required />
+      </div>
+      <div class="form-group">
+        <label for="regMobile">அனுமதிக்கப்பட்ட மொபைல் எண் (20 எண்களில் ஒன்று):</label>
+        <input type="tel" id="regMobile" placeholder="10 இலக்க மொபைல் எண்" maxlength="10" required />
+      </div>
+      <div class="form-group">
+        <label for="regPassword">புதிய பாஸ்வேர்ட் (Password):</label>
+        <input type="password" id="regPassword" placeholder="குறைந்தது 4 எழுத்துக்கள்" minlength="4" required />
+      </div>
+      <button type="submit" class="btn btn-primary">✅ கணக்கு உருவாக்கு (Sign Up)</button>
+    </form>
+
+    <div style="margin-top: 16px; text-align: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 12px;">
+      <button type="button" class="btn btn-neon-outline" style="font-size: 0.78rem;" onclick="openAllowedNumbersModal()">
+        🔑 20 அனுமதிக்கப்பட்ட மொபைல் எண்கள் பட்டியல் (Admin)
+      </button>
+    </div>
+  </div>
 </div>
 
-<!-- Main Dashboard Section -->
-<div id="dashboard-section">
-    <div class="menu-bar">
-        <div class="menu-item active" onclick="openMenu('uriyaal', this)">🥥 உரியாழ் (Uriyaal)</div>
-        <div class="menu-item" onclick="openMenu('vettaal', this)">🔪 வெட்டாள் (Vettaal)</div>
-        <div class="menu-item" onclick="openMenu('market', this)">🏪 மார்க்கெட் (Market)</div>
-        <div class="menu-item" onclick="openMenu('others', this)">📋 அதர்ஸ் (Others)</div>
+<!-- ==================== 2. MAIN APP SCREEN (AFTER LOGIN) ==================== -->
+<div id="mainAppScreen" class="container hidden">
+  <div class="top-dock">
+    <header>
+      <div class="user-pill">
+        <span>👤 <strong id="loggedUserDisplay">பயனர்</strong> (<span id="loggedMobileDisplay"></span>)</span>
+        <button type="button" class="del-btn" onclick="logoutUser()">🚪 வெளியேறு</button>
+      </div>
+
+      <div class="brand-header">
+        <div class="brand-left">
+          <div class="logo-badge" title="VRS COCONUT FARMS">
+            <svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="vrsNeonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00f3ff" />
+                  <stop offset="55%" stop-color="#60a5fa" />
+                  <stop offset="100%" stop-color="#ff007f" />
+                </linearGradient>
+              </defs>
+              <path d="M 106 60 C 98 35, 72 20, 48 28 C 72 26, 94 42, 106 72 C 114 52, 130 40, 150 38 C 130 35, 114 45, 106 60 Z" fill="url(#vrsNeonGrad)" />
+              <path d="M 90 78 Q 104 71 116 78 Q 112 84 103 82 Q 94 84 90 78 Z" fill="url(#vrsNeonGrad)" />
+              <path fill-rule="evenodd" d="M 32 82 L 172 82 L 122 178 C 112 195, 92 195, 82 178 Z M 82 82 C 58 102, 58 148, 84 166 C 92 172, 98 168, 103 171 C 109 174, 115 170, 121 165 C 146 146, 146 102, 122 82 Z" fill="url(#vrsNeonGrad)" />
+            </svg>
+          </div>
+          <div class="brand-titles">
+            <h1>VRS COCONUT FARMS</h1>
+            <p class="sub-title" id="activeSectionSubtitle">வி.ஆர்.எஸ் கோகனட் ஃபார்ம்ஸ் • தேங்காய் உரிப்பு கணக்கு</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 MAIN MENU SECTIONS -->
+      <div class="main-menu">
+        <button type="button" class="menu-btn active" id="menuUriyal" onclick="switchSection('uriyal')">🥥 உரியல்</button>
+        <button type="button" class="menu-btn" id="menuCutting" onclick="switchSection('cutting')">🌴 தேங்காய் வெட்டு</button>
+        <button type="button" class="menu-btn" id="menuOthers" onclick="switchSection('others')">📋 அதர்ஸ் (Others)</button>
+      </div>
+
+      <div class="top-bar">
+        <input type="date" id="workDate" onchange="onDateChange()" />
+        <button class="btn btn-neon-outline" id="editWorkersTopBtn" onclick="openWorkerModal()">👥 100 பேர் பெயர் திருத்து</button>
+      </div>
+    </header>
+  </div>
+
+  <!-- ================= SECTION A: உரியல் (YOUR EXACT CODE) ================= -->
+  <div id="sectionUriyal">
+    <!-- Mini Multiplication Calculator -->
+    <div class="calc-card">
+      <div class="calc-title">
+        <span>🧮 பெருக்கல் கால்குலேட்டர் (Multiply)</span>
+        <button type="button" class="btn btn-clear-calc" style="padding:4px 8px; font-size:0.72rem;" onclick="fillGrandTotalToCalc()">மொத்த காய்களை நிரப்பு</button>
+      </div>
+      <div class="calc-row">
+        <input type="number" id="calcNum1" placeholder="எண் 1" inputmode="decimal" oninput="calculateMultiply()" />
+        <span class="calc-symbol">×</span>
+        <input type="number" id="calcNum2" placeholder="எண் 2" inputmode="decimal" oninput="calculateMultiply()" />
+        <span class="calc-symbol">=</span>
+        <div class="calc-result-box" id="calcResult">0</div>
+      </div>
+      <div class="calc-actions">
+        <button type="button" class="btn btn-use-calc" onclick="sendCalcToCount()">⬇️ விடையை காய் எண்ணிக்கையில் போடு</button>
+        <button type="button" class="btn btn-clear-calc" onclick="clearCalc()">Clear</button>
+      </div>
     </div>
 
-    <!-- 1. உரியாழ் (Uriyaal - தேங்காய் உரிப்பவர்கள்) -->
-    <div id="menu-uriyaal" class="content-card menu-content">
-        <h2>🥥 உரியாழ் விவரங்கள் (தேங்காய் உரிப்பவர்கள்)</h2>
-        <form onsubmit="addRecord(event, 'uriyaal')">
-            <div class="form-group">
-                <label>தேதி</label>
-                <input type="date" id="uriyaal-date" required>
-            </div>
-            <div class="form-group">
-                <label>உரியாழ் பெயர் & உரித்த காய்கள் எண்ணிக்கை</label>
-                <input type="text" id="uriyaal-desc" placeholder="உதா: குமார் - 1200 காய்கள் உரித்தது" required>
-            </div>
-            <div class="form-group">
-                <label>கூலி தொகை (₹)</label>
-                <input type="number" id="uriyaal-amount" placeholder="தொகை" required>
-            </div>
-            <button type="submit" class="submit-btn">பதிவு செய்</button>
-        </form>
-        <table id="table-uriyaal">
-            <thead><tr><th>தேதி</th><th>விவரம்</th><th>கூலி (₹)</th></tr></thead>
-            <tbody></tbody>
-        </table>
+    <!-- Entry Card -->
+    <div class="card">
+      <div class="form-group">
+        <label for="workerSelect">1. உரியல் நபர் பெயர் (100 பேர்):</label>
+        <select id="workerSelect" onchange="updateSequentialShiftState()"></select>
+      </div>
+
+      <div class="form-group">
+        <label>2. ஷிப்ட் (வரிசைப்படி மட்டும் எனேபிள் ஆகும்):</label>
+        <div class="shift-grid" id="shiftGrid">
+          <button type="button" class="shift-btn" data-shift="காலை (Shift 1)">காலை (Shift 1)</button>
+          <button type="button" class="shift-btn" data-shift="மதியம் (Shift 2)">மதியம் (Shift 2)</button>
+          <button type="button" class="shift-btn" data-shift="மாலை (Shift 3)">மாலை (Shift 3)</button>
+          <button type="button" class="shift-btn" data-shift="இரவு (Shift 4)">இரவு (Shift 4)</button>
+          <button type="button" class="shift-btn" data-shift="சிறப்பு (Shift 5)">சிறப்பு (Shift 5)</button>
+        </div>
+        <div class="shift-status-hint" id="shiftHint">அடுத்த ஷிப்ட்: காலை (Shift 1)</div>
+      </div>
+
+      <div class="form-group">
+        <label for="countInput">3. உரித்த தேங்காய் எண்ணிக்கை:</label>
+        <input type="number" id="countInput" placeholder="எண்ணிக்கையை உள்ளிடவும் (உதா: 250)" min="1" inputmode="numeric" />
+        <div class="quick-chips">
+          <button type="button" class="chip" onclick="addCount(50)">+50</button>
+          <button type="button" class="chip" onclick="addCount(100)">+100</button>
+          <button type="button" class="chip" onclick="addCount(250)">+250</button>
+          <button type="button" class="chip" onclick="addCount(500)">+500</button>
+          <button type="button" class="chip chip-clear" onclick="clearCount()">Clear</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="submitEntryBtn" onclick="addEntry()">✅ ஓகே (கணக்கில் சேர்)</button>
     </div>
 
-    <!-- 2. வெட்டாள் (Vettaal) -->
-    <div id="menu-vettaal" class="content-card menu-content" style="display:none;">
-        <h2>🔪 வெட்டாள் விவரங்கள் (தேங்காய் வெட்டுதல்)</h2>
-        <form onsubmit="addRecord(event, 'vettaal')">
-            <div class="form-group">
-                <label>தேதி</label>
-                <input type="date" id="vettaal-date" required>
-            </div>
-            <div class="form-group">
-                <label>வெட்டாள் பெயர் & வெட்டிய காய்கள் எண்ணிக்கை</label>
-                <input type="text" id="vettaal-desc" placeholder="உதா: முருகன் - 1500 காய்கள்" required>
-            </div>
-            <div class="form-group">
-                <label>கூலி தொகை (₹)</label>
-                <input type="number" id="vettaal-amount" placeholder="தொகை" required>
-            </div>
-            <button type="submit" class="submit-btn">பதிவு செய்</button>
-        </form>
-        <table id="table-vettaal">
-            <thead><tr><th>தேதி</th><th>விவரம்</th><th>கூலி (₹)</th></tr></thead>
-            <tbody></tbody>
+    <!-- Shift Breakdown -->
+    <div class="shift-summary" id="shiftSummary"></div>
+
+    <!-- Entries Table -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="color: var(--neon-blue);">உரியல் பதிவுகள் (<span id="entryCount">0</span>)</strong>
+        <button class="del-btn" onclick="clearAllEntries()" style="font-size:0.8rem;">அனைத்தும் அழி</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>பெயர்</th>
+              <th>ஷிப்ட்</th>
+              <th class="num-col">காய்கள்</th>
+              <th style="text-align:right;">திருத்து</th>
+            </tr>
+          </thead>
+          <tbody id="entriesBody"></tbody>
+          <tfoot>
+            <tr style="background: rgba(0, 243, 255, 0.08); font-weight:bold;">
+              <td colspan="3" style="color: #fff;">மொத்த காய்கள் (Total)</td>
+              <td class="num-col" id="tableTotal" style="font-size: 1.05rem;">0</td>
+              <td></td>
+            </tr>
+          </tfoot>
         </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SECTION B: தேங்காய் வெட்டுபவர்கள் ================= -->
+  <div id="sectionCutting" class="hidden">
+    <div class="card">
+      <h3 style="margin-top:0; color: var(--neon-blue);">🌴 தேங்காய் வெட்டுபவர்கள் (காய் வெட்டு கணக்கு)</h3>
+      <div class="form-group">
+        <label for="cutterName">வெட்டு ஆள் பெயர்:</label>
+        <input type="text" id="cutterName" placeholder="காய் வெட்டுபவர் பெயர் (உதா: முருகன்)" />
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="cutTrees">வெட்டிய மரங்கள் எண்ணிக்கை:</label>
+          <input type="number" id="cutTrees" placeholder="மரங்கள் (உதா: 40)" min="1" inputmode="numeric" />
+        </div>
+        <div class="form-group">
+          <label for="cutCoconuts">வெட்டிய மொத்த காய்கள்:</label>
+          <input type="number" id="cutCoconuts" placeholder="காய்கள் (உதா: 1200)" min="1" inputmode="numeric" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cutBlock">தோட்டம் / பகுதி விவரம் (விருப்பம்):</label>
+        <input type="text" id="cutBlock" placeholder="உதா: வடக்கு தோட்டம் / பிளாக் A" />
+      </div>
+      <button type="button" class="btn btn-primary" onclick="addCuttingEntry()">✅ காய் வெட்டு கணக்கில் சேர்</button>
     </div>
 
-    <!-- 3. மார்க்கெட் (Market) -->
-    <div id="menu-market" class="content-card menu-content" style="display:none;">
-        <h2>🏪 மார்க்கெட் விற்பனை & விலை நிலவரம்</h2>
-        <form onsubmit="addRecord(event, 'market')">
-            <div class="form-group">
-                <label>தேதி</label>
-                <input type="date" id="market-date" required>
-            </div>
-            <div class="form-group">
-                <label>வியாபாரி பெயர் / காய் எண்ணிக்கை & விலை</label>
-                <input type="text" id="market-desc" placeholder="உதா: பொள்ளாச்சி மார்க்கெட் - 2000 காய் @ ₹14" required>
-            </div>
-            <div class="form-group">
-                <label>மொத்த வரவு (₹)</label>
-                <input type="number" id="market-amount" placeholder="தொகை" required>
-            </div>
-            <button type="submit" class="submit-btn">பதிவு செய்</button>
-        </form>
-        <table id="table-market">
-            <thead><tr><th>தேதி</th><th>விவரம்</th><th>வரவு (₹)</th></tr></thead>
-            <tbody></tbody>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="color: var(--neon-blue);">காய் வெட்டு விவரங்கள் (<span id="cutEntryCount">0</span>)</strong>
+        <button class="del-btn" onclick="clearAllCutting()">அனைத்தும் அழி</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>பெயர் / பகுதி</th>
+              <th class="num-col">மரங்கள்</th>
+              <th class="num-col">காய்கள்</th>
+              <th style="text-align:right;">நீக்கு</th>
+            </tr>
+          </thead>
+          <tbody id="cuttingBody"></tbody>
         </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SECTION C: அதர்ஸ் (OTHERS) ================= -->
+  <div id="sectionOthers" class="hidden">
+    <div class="card">
+      <h3 style="margin-top:0; color: var(--neon-blue);">📋 அதர்ஸ் (இதர பணிகள் & செலவுகள்)</h3>
+      <div class="form-group">
+        <label for="otherWorkType">பணி / செலவு வகை:</label>
+        <select id="otherWorkType">
+          <option value="காய் பொறுக்குதல் / சேகரிப்பு">காய் பொறுக்குதல் / சேகரிப்பு</option>
+          <option value="லோடு ஏற்றுதல் (Loading)">லோடு ஏற்றுதல் (Loading)</option>
+          <option value="டிராக்டர் / வண்டி வாடகை">டிராக்டர் / வண்டி வாடகை</option>
+          <option value="உரம் / மருந்து / பராமரிப்பு">உரம் / மருந்து / பராமரிப்பு</option>
+          <option value="மட்டை / சிரட்டை கணக்கு">மட்டை / சிரட்டை கணக்கு</option>
+          <option value="இதர செலவுகள் (Others)">இதர செலவுகள் (Others)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="otherPersonNote">நபர் பெயர் / விவரம்:</label>
+        <input type="text" id="otherPersonNote" placeholder="விவரத்தை உள்ளிடவும்..." />
+      </div>
+      <div class="form-group">
+        <label for="otherAmount">தொகை (₹) அல்லது எண்ணிக்கை:</label>
+        <input type="number" id="otherAmount" placeholder="தொகை / எண்ணிக்கை (உதா: 1500)" min="1" inputmode="decimal" />
+      </div>
+      <button type="button" class="btn btn-primary" onclick="addOtherEntry()">✅ அதர்ஸ் கணக்கில் சேர்</button>
     </div>
 
-    <!-- 4. அதர்ஸ் (Others) -->
-    <div id="menu-others" class="content-card menu-content" style="display:none;">
-        <h2>📋 அதர்ஸ் (இதர செலவுகள் / குறிப்புகள்)</h2>
-        <form onsubmit="addRecord(event, 'others')">
-            <div class="form-group">
-                <label>தேதி</label>
-                <input type="date" id="others-date" required>
-            </div>
-            <div class="form-group">
-                <label>விவரம் (உரம், மோட்டார் பழுது, டிராக்டர் வாடகை போன்றவை)</label>
-                <input type="text" id="others-desc" placeholder="விவரத்தை உள்ளிடவும்" required>
-            </div>
-            <div class="form-group">
-                <label>தொகை (₹)</label>
-                <input type="number" id="others-amount" placeholder="தொகை" required>
-            </div>
-            <button type="submit" class="submit-btn">பதிவு செய்</button>
-        </form>
-        <table id="table-others">
-            <thead><tr><th>தேதி</th><th>விவரம்</th><th>தொகை (₹)</th></tr></thead>
-            <tbody></tbody>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="color: var(--neon-blue);">அதர்ஸ் பதிவுகள் (<span id="otherEntryCount">0</span>)</strong>
+        <button class="del-btn" onclick="clearAllOthers()">அனைத்தும் அழி</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>வகை & விவரம்</th>
+              <th class="num-col">தொகை / அளவு</th>
+              <th style="text-align:right;">நீக்கு</th>
+            </tr>
+          </thead>
+          <tbody id="othersBody"></tbody>
         </table>
+      </div>
     </div>
+  </div>
+</div>
+
+<!-- Sticky Bottom Bar (Dynamic per Section) -->
+<div id="stickyBottomBar" class="bottom-bar hidden">
+  <div class="bottom-inner">
+    <div>
+      <div class="total-label" id="bottomTotalLabel">மொத்த தேங்காய் (Grand Total)</div>
+      <div class="total-value" id="grandTotal">0</div>
+    </div>
+    <button class="btn btn-excel" onclick="exportActiveSectionExcel()">📥 Excel-ல் சேமி</button>
+  </div>
+</div>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- Modal: Manage 20 Allowed Mobile Numbers -->
+<div class="modal" id="allowedNumbersModal">
+  <div class="modal-content">
+    <h3 style="margin-top:0; color: var(--neon-blue);">🔑 அனுமதிக்கப்பட்ட 20 மொபைல் எண்கள்</h3>
+    <p style="font-size:0.84rem; color: var(--text-muted); margin-bottom:10px;">
+      கீழே உள்ள 20 மொபைல் எண்கள் மட்டுமே Sign Up மற்றும் Sign In செய்ய முடியும். எண்களை மாற்றி 'சேமி' அழுத்தவும்.
+    </p>
+    <div class="worker-list-edit" id="allowedNumbersInputs"></div>
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="btn btn-primary" style="margin:0;" onclick="saveAllowedNumbers()">💾 20 எண்களைச் சேமி</button>
+      <button class="btn btn-clear-calc" onclick="closeAllowedNumbersModal()">மூடு</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal to Edit 100 Worker Names -->
+<div class="modal" id="workerModal">
+  <div class="modal-content">
+    <h3 style="margin-top:0; color: var(--neon-blue);">100 உரியல் நபர்களின் பெயர்கள்</h3>
+    <p style="font-size:0.85rem; color: var(--text-muted); margin-bottom:8px;">பெயர்களை மாற்றி 'சேமி' அழுத்தினால் போதும், நிரந்தரமாகப் பதிவாகிவிடும்.</p>
+    <input type="text" id="workerSearchBox" placeholder="🔍 நபர் எண் அல்லது பெயரைத் தேடுங்கள்..." oninput="filterWorkerInputs()" style="margin-bottom:8px; padding:9px;" />
+    <div class="worker-list-edit" id="workerInputs"></div>
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="btn btn-primary" style="margin:0;" onclick="saveWorkers()">💾 சேமி (Save)</button>
+      <button class="btn btn-clear-calc" onclick="closeWorkerModal()">மூடு</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal to Edit an Existing Uriyal Entry -->
+<div class="modal" id="editEntryModal">
+  <div class="modal-content" style="max-width: 440px;">
+    <h3 style="margin-top:0; color: var(--neon-blue);">✏️ பதிவைத் திருத்து (Edit Entry)</h3>
+    <input type="hidden" id="editEntryId" />
+
+    <div class="form-group">
+      <label for="editWorkerSelect">உரியல் நபர் பெயர்:</label>
+      <select id="editWorkerSelect"></select>
+    </div>
+
+    <div class="form-group">
+      <label for="editShiftSelect">ஷிப்ட்:</label>
+      <select id="editShiftSelect">
+        <option value="காலை (Shift 1)">காலை (Shift 1)</option>
+        <option value="மதியம் (Shift 2)">மதியம் (Shift 2)</option>
+        <option value="மாலை (Shift 3)">மாலை (Shift 3)</option>
+        <option value="இரவு (Shift 4)">இரவு (Shift 4)</option>
+        <option value="சிறப்பு (Shift 5)">சிறப்பு (Shift 5)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="editCountInput">தேங்காய் எண்ணிக்கை:</label>
+      <input type="number" id="editCountInput" min="1" inputmode="numeric" />
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="btn btn-primary" style="margin:0;" onclick="saveEditedEntry()">💾 மாற்றங்களைச் சேமி</button>
+      <button class="btn btn-clear-calc" onclick="closeEditEntryModal()">ரத்து</button>
+    </div>
+  </div>
 </div>
 
 <script>
-    // ==========================================
-    // அனுமதிக்கப்பட்ட 20 மொபைல் எண்கள் (Whitelist)
-    // இங்கே உங்கள் 15-20 எண்களை மாற்றிக்கொள்ளவும்
-    // ==========================================
-    const ALLOWED_NUMBERS = [
-        "9095799951", "9876543211", "9876543212", "9876543213", "9876543214",
-        "9876543215", "9876543216", "9876543217", "9876543218", "9876543219",
-        "9123456780", "9123456781", "9123456782", "9123456783", "9123456784",
-        "9123456785", "9123456786", "9123456787", "9123456788", "9123456789"
-    ];
+  /* ================= 1. AUTHENTICATION & 20 ALLOWED NUMBERS LOGIC ================= */
+  const DEFAULT_ALLOWED_NUMBERS = [
+    "9876543201", "9876543202", "9876543203", "9876543204", "9876543205",
+    "9876543206", "9876543207", "9876543208", "9876543209", "9876543210",
+    "9876543211", "9876543212", "9876543213", "9876543214", "9876543215",
+    "9876543216", "9876543217", "9876543218", "9876543219", "9876543220"
+  ];
 
-    let authMode = 'signin';
-    let loginMethod = 'mobile';
+  function getAllowedNumbers() {
+    const saved = JSON.parse(localStorage.getItem("vrs_allowed_20_mobiles"));
+    if (saved && Array.isArray(saved) && saved.length === 20) return saved;
+    localStorage.setItem("vrs_allowed_20_mobiles", JSON.stringify(DEFAULT_ALLOWED_NUMBERS));
+    return DEFAULT_ALLOWED_NUMBERS;
+  }
 
-    function switchAuthMode(mode) {
-        authMode = mode;
-        document.getElementById('tab-signin').classList.toggle('active', mode === 'signin');
-        document.getElementById('tab-signup').classList.toggle('active', mode === 'signup');
-        document.getElementById('name-group').style.display = mode === 'signup' ? 'block' : 'none';
-        document.getElementById('authSubmitBtn').innerText = mode === 'signin' ? 'உள்நுழை (Sign In)' : 'பதிவு செய் (Sign Up)';
-        document.getElementById('authError').innerText = '';
+  function getRegisteredUsers() {
+    return JSON.parse(localStorage.getItem("vrs_registered_users")) || {};
+  }
+
+  function showAuthMsg(text, type) {
+    const box = document.getElementById("authMsgBox");
+    box.innerText = text;
+    box.className = `auth-msg ${type}`;
+  }
+
+  function switchAuthTab(tab) {
+    document.getElementById("authMsgBox").className = "auth-msg";
+    if (tab === "signin") {
+      document.getElementById("tabSignIn").classList.add("active");
+      document.getElementById("tabSignUp").classList.remove("active");
+      document.getElementById("signInForm").classList.remove("hidden");
+      document.getElementById("signUpForm").classList.add("hidden");
+    } else {
+      document.getElementById("tabSignUp").classList.add("active");
+      document.getElementById("tabSignIn").classList.remove("active");
+      document.getElementById("signUpForm").classList.remove("hidden");
+      document.getElementById("signInForm").classList.add("hidden");
+    }
+  }
+
+  function handleSignUp(e) {
+    e.preventDefault();
+    const name = document.getElementById("regName").value.trim();
+    const mobile = document.getElementById("regMobile").value.trim().replace(/\D/g, "");
+    const password = document.getElementById("regPassword").value;
+
+    const allowed = getAllowedNumbers();
+    if (!allowed.includes(mobile)) {
+      showAuthMsg("🚫 இந்த மொபைல் எண்ணுக்கு அனுமதி இல்லை! VRS நிர்வாகத்தால் அங்கீகரிக்கப்பட்ட 20 எண்கள் மட்டுமே பதிவு செய்ய முடியும்.", "error");
+      return;
     }
 
-    function switchLoginMethod(method) {
-        loginMethod = method;
-        document.getElementById('btn-mobile').classList.toggle('active', method === 'mobile');
-        document.getElementById('btn-email').classList.toggle('active', method === 'email');
-        document.getElementById('mobile-group').style.display = method === 'mobile' ? 'block' : 'none';
-        document.getElementById('email-group').style.display = method === 'email' ? 'block' : 'none';
-        document.getElementById('authError').innerText = '';
+    const users = getRegisteredUsers();
+    if (users[mobile]) {
+      showAuthMsg("⚠️ இந்த மொபைல் எண் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது. தயவுசெய்து Sign In செய்யவும்.", "error");
+      return;
     }
 
-    function handleAuth(e) {
-        e.preventDefault();
-        const errorDiv = document.getElementById('authError');
-        errorDiv.innerText = '';
+    users[mobile] = { name, mobile, password };
+    localStorage.setItem("vrs_registered_users", JSON.stringify(users));
+    showAuthMsg("✅ கணக்கு வெற்றிகரமாக உருவாக்கப்பட்டது! இப்போது Sign In செய்யவும்.", "success");
+    document.getElementById("loginMobile").value = mobile;
+    setTimeout(() => switchAuthTab("signin"), 1000);
+  }
 
-        const password = document.getElementById('userPassword').value;
-        let users = JSON.parse(localStorage.getItem('vrs_farm_users')) || [];
+  function handleSignIn(e) {
+    e.preventDefault();
+    const mobile = document.getElementById("loginMobile").value.trim().replace(/\D/g, "");
+    const password = document.getElementById("loginPassword").value;
 
-        if (loginMethod === 'mobile') {
-            const mobile = document.getElementById('userMobile').value.trim();
-            
-            if (!ALLOWED_NUMBERS.includes(mobile)) {
-                errorDiv.innerText = "❌ இந்த மொபைல் எண்ணிற்கு அனுமதி இல்லை! (Admin-ஐ தொடர்பு கொள்ளவும்)";
-                return;
-            }
-
-            if (authMode === 'signup') {
-                const name = document.getElementById('userName').value.trim();
-                if (!name) { errorDiv.innerText = "பெயரை உள்ளிடவும்"; return; }
-                if (users.find(u => u.mobile === mobile)) {
-                    errorDiv.innerText = "இந்த எண் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது. Sign In செய்யவும்.";
-                    return;
-                }
-                users.push({ name, mobile, password });
-                localStorage.setItem('vrs_farm_users', JSON.stringify(users));
-                alert("பதிவு வெற்றி! இப்போது உள்நுழையலாம்.");
-                switchAuthMode('signin');
-            } else {
-                const validUser = users.find(u => u.mobile === mobile && u.password === password);
-                if (validUser) {
-                    loginSuccess();
-                } else {
-                    errorDiv.innerText = "தவறான மொபைல் எண் அல்லது கடவுச்சொல் (முதலில் Sign Up செய்யவும்).";
-                }
-            }
-        } else {
-            const email = document.getElementById('userEmail').value.trim().toLowerCase();
-            if (!email) { errorDiv.innerText = "மெயில் முகவரியை உள்ளிடவும்"; return; }
-
-            if (authMode === 'signup') {
-                const name = document.getElementById('userName').value.trim();
-                if (!name) { errorDiv.innerText = "பெயரை உள்ளிடவும்"; return; }
-                if (users.find(u => u.email === email)) {
-                    errorDiv.innerText = "இந்த மெயில் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.";
-                    return;
-                }
-                users.push({ name, email, password });
-                localStorage.setItem('vrs_farm_users', JSON.stringify(users));
-                alert("பதிவு வெற்றி! இப்போது உள்நுழையலாம்.");
-                switchAuthMode('signin');
-            } else {
-                const validUser = users.find(u => u.email === email && u.password === password);
-                if (validUser) {
-                    loginSuccess();
-                } else {
-                    errorDiv.innerText = "தவறான மெயில் அல்லது கடவுச்சொல் (முதலில் Sign Up செய்யவும்).";
-                }
-            }
-        }
+    const allowed = getAllowedNumbers();
+    if (!allowed.includes(mobile)) {
+      showAuthMsg("🚫 அனுமதிக்கப்படாத மொபைல் எண்! அங்கீகரிக்கப்பட்ட 20 எண்கள் மட்டுமே உள்நுழைய முடியும்.", "error");
+      return;
     }
 
-    function loginSuccess() {
-        document.getElementById('auth-section').style.display = 'none';
-        document.getElementById('dashboard-section').style.display = 'block';
-        document.getElementById('logoutBtn').style.display = 'block';
-        loadAllTables();
+    const users = getRegisteredUsers();
+    const user = users[mobile];
+    if (!user) {
+      showAuthMsg("ℹ️ இந்த மொபைல் எண் இன்னும் Sign Up செய்யப்படவில்லை. முதலில் 'Sign Up' தாவலுக்குச் சென்று பாஸ்வேர்ட் உருவாக்கவும்.", "error");
+      return;
     }
 
-    function logout() {
-        document.getElementById('auth-section').style.display = 'block';
-        document.getElementById('dashboard-section').style.display = 'none';
-        document.getElementById('logoutBtn').style.display = 'none';
-        document.getElementById('authForm').reset();
+    if (user.password !== password) {
+      showAuthMsg("❌ தவறான பாஸ்வேர்ட்! சரியான பாஸ்வேர்டை உள்ளிடவும்.", "error");
+      return;
     }
 
-    function openMenu(menuName, element) {
-        document.querySelectorAll('.menu-content').forEach(el => el.style.display = 'none');
-        document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
-        document.getElementById('menu-' + menuName).style.display = 'block';
-        element.classList.add('active');
+    localStorage.setItem("vrs_current_session", JSON.stringify(user));
+    enterApp(user);
+  }
+
+  function enterApp(user) {
+    document.getElementById("authScreen").classList.add("hidden");
+    document.getElementById("mainAppScreen").classList.remove("hidden");
+    document.getElementById("stickyBottomBar").classList.remove("hidden");
+    document.getElementById("loggedUserDisplay").innerText = user.name;
+    document.getElementById("loggedMobileDisplay").innerText = user.mobile;
+    switchSection("uriyal"); // Default opens Uriyal section
+  }
+
+  function logoutUser() {
+    if (confirm("வெளியேற (Logout) வேண்டுமா?")) {
+      localStorage.removeItem("vrs_current_session");
+      document.getElementById("mainAppScreen").classList.add("hidden");
+      document.getElementById("stickyBottomBar").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+      document.getElementById("loginPassword").value = "";
+    }
+  }
+
+  function openAllowedNumbersModal() {
+    const allowed = getAllowedNumbers();
+    const container = document.getElementById("allowedNumbersInputs");
+    container.innerHTML = allowed.map((num, idx) => `
+      <div>
+        <small style="color: var(--neon-rose);">எண் ${idx + 1}</small>
+        <input type="tel" id="allowed_num_${idx}" value="${num}" maxlength="10" />
+      </div>
+    `).join("");
+    document.getElementById("allowedNumbersModal").style.display = "block";
+  }
+
+  function closeAllowedNumbersModal() {
+    document.getElementById("allowedNumbersModal").style.display = "none";
+  }
+
+  function saveAllowedNumbers() {
+    const updated = [];
+    for (let i = 0; i < 20; i++) {
+      const val = document.getElementById(`allowed_num_${i}`).value.trim().replace(/\D/g, "");
+      if (val.length !== 10) {
+        alert(`எண் ${i + 1} சரியான 10 இலக்க மொபைல் எண்ணாக இருக்க வேண்டும்!`);
+        return;
+      }
+      updated.push(val);
+    }
+    localStorage.setItem("vrs_allowed_20_mobiles", JSON.stringify(updated));
+    alert("✅ 20 அனுமதிக்கப்பட்ட மொபைல் எண்கள் சேமிக்கப்பட்டன!");
+    closeAllowedNumbersModal();
+  }
+
+  /* ================= 2. MENU NAVIGATION (URIYAL / CUTTING / OTHERS) ================= */
+  let activeSection = "uriyal";
+
+  function switchSection(section) {
+    activeSection = section;
+
+    // Reset menu active states
+    document.getElementById("menuUriyal").classList.remove("active");
+    document.getElementById("menuCutting").classList.remove("active");
+    document.getElementById("menuOthers").classList.remove("active");
+
+    // Hide all sections
+    document.getElementById("sectionUriyal").classList.add("hidden");
+    document.getElementById("sectionCutting").classList.add("hidden");
+    document.getElementById("sectionOthers").classList.add("hidden");
+
+    const subTitle = document.getElementById("activeSectionSubtitle");
+    const editWorkersBtn = document.getElementById("editWorkersTopBtn");
+
+    if (section === "uriyal") {
+      document.getElementById("menuUriyal").classList.add("active");
+      document.getElementById("sectionUriyal").classList.remove("hidden");
+      subTitle.innerText = "வி.ஆர்.எஸ் கோகனட் ஃபார்ம்ஸ் • தேங்காய் உரிப்பு கணக்கு";
+      editWorkersBtn.style.display = "inline-block";
+      renderTable();
+    } else if (section === "cutting") {
+      document.getElementById("menuCutting").classList.add("active");
+      document.getElementById("sectionCutting").classList.remove("hidden");
+      subTitle.innerText = "வி.ஆர்.எஸ் கோகனட் ஃபார்ம்ஸ் • தேங்காய் வெட்டு கணக்கு";
+      editWorkersBtn.style.display = "none";
+      renderCuttingTable();
+    } else if (section === "others") {
+      document.getElementById("menuOthers").classList.add("active");
+      document.getElementById("sectionOthers").classList.remove("hidden");
+      subTitle.innerText = "வி.ஆர்.எஸ் கோகனட் ஃபார்ம்ஸ் • அதர்ஸ் (இதர கணக்குகள்)";
+      editWorkersBtn.style.display = "none";
+      renderOthersTable();
+    }
+  }
+
+  function onDateChange() {
+    updateSequentialShiftState();
+  }
+
+  /* ================= 3. URIYAL SECTION (EXACT ORIGINAL LOGIC) ================= */
+  const TOTAL_WORKERS = 100;
+  const SHIFTS = [
+    "காலை (Shift 1)",
+    "மதியம் (Shift 2)",
+    "மாலை (Shift 3)",
+    "இரவு (Shift 4)",
+    "சிறப்பு (Shift 5)"
+  ];
+
+  let selectedShift = SHIFTS[0];
+
+  function loadWorkers() {
+    const saved100 = JSON.parse(localStorage.getItem("coconut_workers_100"));
+    if (saved100 && Array.isArray(saved100) && saved100.length === TOTAL_WORKERS) {
+      return saved100;
+    }
+    const saved30 = JSON.parse(localStorage.getItem("coconut_workers_30")) || [];
+    return Array.from({ length: TOTAL_WORKERS }, (_, i) => saved30[i] || `உரியல் ${i + 1}`);
+  }
+
+  let workers = loadWorkers();
+  let entries = JSON.parse(localStorage.getItem("coconut_entries")) || [];
+  let currentGrandTotal = 0;
+
+  const dateInput = document.getElementById("workDate");
+  dateInput.valueAsDate = new Date();
+
+  function renderWorkerDropdown() {
+    const optionsHtml = workers
+      .map((name, idx) => `<option value="${name}">${idx + 1}. ${name}</option>`)
+      .join("");
+    document.getElementById("workerSelect").innerHTML = optionsHtml;
+    document.getElementById("editWorkerSelect").innerHTML = optionsHtml;
+  }
+
+  function updateSequentialShiftState() {
+    const currentWorker = document.getElementById("workerSelect").value;
+    const currentDate = dateInput.value;
+
+    const workerEntriesToday = entries.filter(
+      e => e.worker === currentWorker && e.date === currentDate
+    );
+
+    let maxCompletedIdx = -1;
+    workerEntriesToday.forEach(e => {
+      const idx = SHIFTS.indexOf(e.shift);
+      if (idx > maxCompletedIdx) {
+        maxCompletedIdx = idx;
+      }
+    });
+
+    const nextAllowedIdx = maxCompletedIdx + 1;
+    const shiftButtons = document.querySelectorAll("#shiftGrid .shift-btn");
+    const submitBtn = document.getElementById("submitEntryBtn");
+    const countInput = document.getElementById("countInput");
+    const hintBox = document.getElementById("shiftHint");
+
+    shiftButtons.forEach((btn, idx) => {
+      btn.classList.remove("active", "completed-shift");
+      const baseLabel = SHIFTS[idx];
+
+      if (idx < nextAllowedIdx) {
+        btn.disabled = true;
+        btn.classList.add("completed-shift");
+        btn.innerText = `✓ ${baseLabel}`;
+      } else if (idx === nextAllowedIdx) {
+        btn.disabled = false;
+        btn.classList.add("active");
+        btn.innerText = `▶ ${baseLabel}`;
+      } else {
+        btn.disabled = true;
+        btn.innerText = `🔒 ${baseLabel}`;
+      }
+    });
+
+    if (nextAllowedIdx < SHIFTS.length) {
+      selectedShift = SHIFTS[nextAllowedIdx];
+      submitBtn.disabled = false;
+      submitBtn.innerText = `✅ ஓகே (${selectedShift} சேர்)`;
+      countInput.disabled = false;
+      hintBox.innerHTML = `இப்போது <strong>${currentWorker}</strong> அவர்களுக்கு <strong>${selectedShift}</strong> மட்டும் எனேபிள் ஆகியுள்ளது.`;
+      hintBox.style.color = "#00f3ff";
+      hintBox.style.borderColor = "rgba(0, 243, 255, 0.35)";
+      hintBox.style.background = "rgba(0, 243, 255, 0.08)";
+    } else {
+      selectedShift = null;
+      submitBtn.disabled = true;
+      submitBtn.innerText = "🚫 5 ஷிப்டுகளும் முடிந்துவிட்டன";
+      countInput.disabled = true;
+      hintBox.innerHTML = `<strong>${currentWorker}</strong> அவர்களுக்கு இன்றைய 5 ஷிப்டுகளும் பதிவு செய்யப்பட்டுவிட்டன. திருத்த வேண்டுமானால் கீழே உள்ள ✏️ பட்டனை அழுத்தவும்.`;
+      hintBox.style.color = "#ff80bf";
+      hintBox.style.borderColor = "rgba(255, 0, 127, 0.4)";
+      hintBox.style.background = "rgba(255, 0, 127, 0.12)";
+    }
+  }
+
+  function addCount(val) {
+    const input = document.getElementById("countInput");
+    if (input.disabled) return;
+    const current = parseInt(input.value) || 0;
+    input.value = current + val;
+  }
+
+  function clearCount() {
+    document.getElementById("countInput").value = "";
+  }
+
+  function addEntry() {
+    if (!selectedShift) {
+      alert("இந்த நபருக்கு 5 ஷிப்டுகளும் ஏற்கனவே பதிவு செய்யப்பட்டுவிட்டன!");
+      return;
     }
 
-    function addRecord(e, category) {
-        e.preventDefault();
-        const date = document.getElementById(`${category}-date`).value;
-        const desc = document.getElementById(`${category}-desc`).value;
-        const amount = document.getElementById(`${category}-amount`).value;
+    const worker = document.getElementById("workerSelect").value;
+    const countVal = parseInt(document.getElementById("countInput").value);
+    const dateVal = dateInput.value;
 
-        let records = JSON.parse(localStorage.getItem(`vrs_${category}`)) || [];
-        records.push({ date, desc, amount });
-        localStorage.setItem(`vrs_${category}`, JSON.stringify(records));
-
-        e.target.reset();
-        renderTable(category);
+    if (!countVal || countVal <= 0) {
+      alert("தயவுசெய்து தேங்காய் எண்ணிக்கையை உள்ளிடவும்!");
+      return;
     }
 
-    function renderTable(category) {
-        const records = JSON.parse(localStorage.getItem(`vrs_${category}`)) || [];
-        const tbody = document.querySelector(`#table-${category} tbody`);
-        tbody.innerHTML = '';
-        records.forEach(r => {
-            tbody.innerHTML += `<tr><td>${r.date}</td><td>${r.desc}</td><td>₹${r.amount}</td></tr>`;
-        });
+    entries.push({
+      id: Date.now(),
+      date: dateVal,
+      worker: worker,
+      shift: selectedShift,
+      count: countVal
+    });
+
+    document.getElementById("countInput").value = "";
+    saveAndRender();
+  }
+
+  function openEditEntryModal(id) {
+    const entry = entries.find(item => item.id === id);
+    if (!entry) return;
+
+    document.getElementById("editEntryId").value = entry.id;
+    document.getElementById("editWorkerSelect").value = entry.worker;
+    document.getElementById("editShiftSelect").value = entry.shift;
+    document.getElementById("editCountInput").value = entry.count;
+    document.getElementById("editEntryModal").style.display = "block";
+  }
+
+  function closeEditEntryModal() {
+    document.getElementById("editEntryModal").style.display = "none";
+  }
+
+  function saveEditedEntry() {
+    const id = parseInt(document.getElementById("editEntryId").value);
+    const updatedWorker = document.getElementById("editWorkerSelect").value;
+    const updatedShift = document.getElementById("editShiftSelect").value;
+    const updatedCount = parseInt(document.getElementById("editCountInput").value);
+
+    if (!updatedCount || updatedCount <= 0) {
+      alert("சரியான தேங்காய் எண்ணிக்கையை உள்ளிடவும்!");
+      return;
     }
 
-    function loadAllTables() {
-        ['uriyaal', 'vettaal', 'market', 'others'].forEach(renderTable);
+    const index = entries.findIndex(item => item.id === id);
+    if (index !== -1) {
+      entries[index].worker = updatedWorker;
+      entries[index].shift = updatedShift;
+      entries[index].count = updatedCount;
+      saveAndRender();
     }
+    closeEditEntryModal();
+  }
+
+  function deleteEntry(id) {
+    if (confirm("இந்தப் பதிவை நீக்க வேண்டுமா?")) {
+      entries = entries.filter(item => item.id !== id);
+      saveAndRender();
+    }
+  }
+
+  function clearAllEntries() {
+    if (entries.length === 0) return;
+    if (confirm("அனைத்து உரியல் பதிவுகளையும் அழிக்க வேண்டுமா?")) {
+      entries = [];
+      saveAndRender();
+    }
+  }
+
+  function saveAndRender() {
+    localStorage.setItem("coconut_entries", JSON.stringify(entries));
+    renderTable();
+    updateSequentialShiftState();
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById("entriesBody");
+    let grandTotal = 0;
+    const shiftTotals = {
+      "காலை (Shift 1)": 0,
+      "மதியம் (Shift 2)": 0,
+      "மாலை (Shift 3)": 0,
+      "இரவு (Shift 4)": 0,
+      "சிறப்பு (Shift 5)": 0
+    };
+
+    tbody.innerHTML = entries.map((item, index) => {
+      grandTotal += item.count;
+      if (shiftTotals[item.shift] !== undefined) {
+        shiftTotals[item.shift] += item.count;
+      }
+      return `
+        <tr>
+          <td style="color:#94a3b8;">${index + 1}</td>
+          <td><strong style="color:#fff;">${item.worker}</strong><br><small style="color:#94a3b8">${item.date}</small></td>
+          <td style="color:#e2e8f0;">${item.shift}</td>
+          <td class="num-col">${item.count.toLocaleString('en-IN')}</td>
+          <td>
+            <div class="action-btns">
+              <button class="edit-btn" title="திருத்து" onclick="openEditEntryModal(${item.id})">✏️</button>
+              <button class="del-btn" title="அழி" onclick="deleteEntry(${item.id})">✕</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    currentGrandTotal = grandTotal;
+    document.getElementById("entryCount").innerText = entries.length;
+    document.getElementById("tableTotal").innerText = grandTotal.toLocaleString('en-IN');
+
+    if (activeSection === "uriyal") {
+      document.getElementById("bottomTotalLabel").innerText = "மொத்த உரித்த காய்கள் (Uriyal Total)";
+      document.getElementById("grandTotal").innerText = grandTotal.toLocaleString('en-IN');
+    }
+
+    const summaryDiv = document.getElementById("shiftSummary");
+    summaryDiv.innerHTML = SHIFTS.map(s => {
+      const shortName = s.split(" ")[0];
+      return `
+        <div class="s-box">
+          <span>${shortName}</span>
+          <strong>${shiftTotals[s].toLocaleString('en-IN')}</strong>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function calculateMultiply() {
+    const n1 = parseFloat(document.getElementById("calcNum1").value) || 0;
+    const n2 = parseFloat(document.getElementById("calcNum2").value) || 0;
+    const product = n1 * n2;
+    const formatted = Number.isInteger(product) ? product : parseFloat(product.toFixed(2));
+    document.getElementById("calcResult").innerText = formatted.toLocaleString('en-IN');
+    return formatted;
+  }
+
+  function fillGrandTotalToCalc() {
+    document.getElementById("calcNum1").value = currentGrandTotal;
+    calculateMultiply();
+    document.getElementById("calcNum2").focus();
+  }
+
+  function sendCalcToCount() {
+    const countInput = document.getElementById("countInput");
+    if (countInput.disabled) {
+      alert("தற்போதைய நபருக்கு 5 ஷிப்டுகளும் முடிந்துவிட்டன!");
+      return;
+    }
+    const res = Math.round(calculateMultiply());
+    if (res > 0) {
+      countInput.value = res;
+      countInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      alert("முதலில் கால்குலேட்டரில் எண்களை உள்ளிடவும்!");
+    }
+  }
+
+  function clearCalc() {
+    document.getElementById("calcNum1").value = "";
+    document.getElementById("calcNum2").value = "";
+    document.getElementById("calcResult").innerText = "0";
+  }
+
+  function openWorkerModal() {
+    document.getElementById("workerSearchBox").value = "";
+    const container = document.getElementById("workerInputs");
+    container.innerHTML = workers.map((name, i) => `
+      <div class="worker-edit-item" data-index="${i + 1}">
+        <small style="color: var(--neon-rose);">நபர் ${i + 1}</small>
+        <input type="text" id="w_input_${i}" value="${name}" />
+      </div>
+    `).join("");
+    document.getElementById("workerModal").style.display = "block";
+  }
+
+  function filterWorkerInputs() {
+    const query = document.getElementById("workerSearchBox").value.toLowerCase().trim();
+    document.querySelectorAll(".worker-edit-item").forEach(item => {
+      const idxText = item.dataset.index;
+      const valText = item.querySelector("input").value.toLowerCase();
+      item.style.display = (idxText.includes(query) || valText.includes(query)) ? "block" : "none";
+    });
+  }
+
+  function closeWorkerModal() {
+    document.getElementById("workerModal").style.display = "none";
+  }
+
+  function saveWorkers() {
+    const updated = [];
+    for (let i = 0; i < TOTAL_WORKERS; i++) {
+      const val = document.getElementById(`w_input_${i}`).value.trim();
+      updated.push(val || `உரியல் ${i + 1}`);
+    }
+    workers = updated;
+    localStorage.setItem("coconut_workers_100", JSON.stringify(workers));
+    renderWorkerDropdown();
+    updateSequentialShiftState();
+    closeWorkerModal();
+  }
+
+  /* ================= 4. COCONUT CUTTING SECTION (காய் வெட்டு) ================= */
+  let cuttingEntries = JSON.parse(localStorage.getItem("vrs_cutting_entries")) || [];
+
+  function addCuttingEntry() {
+    const name = document.getElementById("cutterName").value.trim();
+    const trees = parseInt(document.getElementById("cutTrees").value) || 0;
+    const coconuts = parseInt(document.getElementById("cutCoconuts").value) || 0;
+    const block = document.getElementById("cutBlock").value.trim() || "-";
+
+    if (!name || coconuts <= 0) {
+      alert("தயவுசெய்து வெட்டு ஆள் பெயர் மற்றும் காய்கள் எண்ணிக்கையை உள்ளிடவும்!");
+      return;
+    }
+
+    cuttingEntries.push({
+      id: Date.now(),
+      date: dateInput.value,
+      name,
+      trees,
+      coconuts,
+      block
+    });
+
+    localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries));
+    document.getElementById("cutterName").value = "";
+    document.getElementById("cutTrees").value = "";
+    document.getElementById("cutCoconuts").value = "";
+    document.getElementById("cutBlock").value = "";
+    renderCuttingTable();
+  }
+
+  function deleteCuttingEntry(id) {
+    if (confirm("இந்த காய் வெட்டு பதிவை நீக்க வேண்டுமா?")) {
+      cuttingEntries = cuttingEntries.filter(i => i.id !== id);
+      localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries));
+      renderCuttingTable();
+    }
+  }
+
+  function clearAllCutting() {
+    if (cuttingEntries.length && confirm("அனைத்து காய் வெட்டு பதிவுகளையும் அழிக்க வேண்டுமா?")) {
+      cuttingEntries = [];
+      localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries));
+      renderCuttingTable();
+    }
+  }
+
+  function renderCuttingTable() {
+    const tbody = document.getElementById("cuttingBody");
+    let totalCuts = 0;
+
+    tbody.innerHTML = cuttingEntries.map((item, idx) => {
+      totalCuts += item.coconuts;
+      return `
+        <tr>
+          <td style="color:#94a3b8;">${idx + 1}</td>
+          <td><strong style="color:#fff;">${item.name}</strong><br><small style="color:#94a3b8;">${item.date} • ${item.block}</small></td>
+          <td class="num-col" style="color:#ff80bf;">${item.trees}</td>
+          <td class="num-col">${item.coconuts.toLocaleString('en-IN')}</td>
+          <td style="text-align:right;"><button class="del-btn" onclick="deleteCuttingEntry(${item.id})">✕</button></td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("cutEntryCount").innerText = cuttingEntries.length;
+    if (activeSection === "cutting") {
+      document.getElementById("bottomTotalLabel").innerText = "மொத்த வெட்டிய காய்கள் (Cutting Total)";
+      document.getElementById("grandTotal").innerText = totalCuts.toLocaleString('en-IN');
+    }
+  }
+
+  /* ================= 5. OTHERS SECTION (அதர்ஸ்) ================= */
+  let otherEntries = JSON.parse(localStorage.getItem("vrs_other_entries")) || [];
+
+  function addOtherEntry() {
+    const workType = document.getElementById("otherWorkType").value;
+    const note = document.getElementById("otherPersonNote").value.trim() || "-";
+    const amount = parseFloat(document.getElementById("otherAmount").value) || 0;
+
+    if (amount <= 0) {
+      alert("தயவுசெய்து தொகை அல்லது அளவை உள்ளிடவும்!");
+      return;
+    }
+
+    otherEntries.push({
+      id: Date.now(),
+      date: dateInput.value,
+      workType,
+      note,
+      amount
+    });
+
+    localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries));
+    document.getElementById("otherPersonNote").value = "";
+    document.getElementById("otherAmount").value = "";
+    renderOthersTable();
+  }
+
+  function deleteOtherEntry(id) {
+    if (confirm("இந்த அதர்ஸ் பதிவை நீக்க வேண்டுமா?")) {
+      otherEntries = otherEntries.filter(i => i.id !== id);
+      localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries));
+      renderOthersTable();
+    }
+  }
+
+  function clearAllOthers() {
+    if (otherEntries.length && confirm("அனைத்து அதர்ஸ் பதிவுகளையும் அழிக்க வேண்டுமா?")) {
+      otherEntries = [];
+      localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries));
+      renderOthersTable();
+    }
+  }
+
+  function renderOthersTable() {
+    const tbody = document.getElementById("othersBody");
+    let totalOthers = 0;
+
+    tbody.innerHTML = otherEntries.map((item, idx) => {
+      totalOthers += item.amount;
+      return `
+        <tr>
+          <td style="color:#94a3b8;">${idx + 1}</td>
+          <td><strong style="color:#fff;">${item.workType}</strong><br><small style="color:#94a3b8;">${item.date} • ${item.note}</small></td>
+          <td class="num-col">${item.amount.toLocaleString('en-IN')}</td>
+          <td style="text-align:right;"><button class="del-btn" onclick="deleteOtherEntry(${item.id})">✕</button></td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("otherEntryCount").innerText = otherEntries.length;
+    if (activeSection === "others") {
+      document.getElementById("bottomTotalLabel").innerText = "அதர்ஸ் மொத்தம் (Others Total)";
+      document.getElementById("grandTotal").innerText = totalOthers.toLocaleString('en-IN');
+    }
+  }
+
+  /* ================= 6. EXCEL EXPORT PER ACTIVE SECTION ================= */
+  function exportActiveSectionExcel() {
+    const fileDate = dateInput.value || "Report";
+    let csvContent = "\uFEFF";
+
+    if (activeSection === "uriyal") {
+      if (entries.length === 0) return alert("சேமிப்பதற்கு எந்த உரியல் பதிவும் இல்லை!");
+      csvContent += "VRS COCONUT FARMS - தேங்காய் உரிப்பு கணக்கு\n";
+      csvContent += "வ.எண்,தேதி,உரியல் பெயர்,ஷிப்ட்,காய்கள் எண்ணிக்கை\n";
+      let total = 0;
+      entries.forEach((item, idx) => {
+        total += item.count;
+        csvContent += `${idx + 1},${item.date},"${item.worker}","${item.shift}",${item.count}\n`;
+      });
+      csvContent += `,,,மொத்த காய்கள் (Total),${total}\n`;
+      downloadCSV(csvContent, `VRS_Uriyal_${fileDate}.csv`);
+
+    } else if (activeSection === "cutting") {
+      if (cuttingEntries.length === 0) return alert("சேமிப்பதற்கு எந்த காய் வெட்டு பதிவும் இல்லை!");
+      csvContent += "VRS COCONUT FARMS - தேங்காய் வெட்டு கணக்கு\n";
+      csvContent += "வ.எண்,தேதி,வெட்டு ஆள் பெயர்,தோட்டம்/பகுதி,மரங்கள்,காய்கள்\n";
+      let total = 0;
+      cuttingEntries.forEach((item, idx) => {
+        total += item.coconuts;
+        csvContent += `${idx + 1},${item.date},"${item.name}","${item.block}",${item.trees},${item.coconuts}\n`;
+      });
+      csvContent += `,,,,மொத்த காய்கள்,${total}\n`;
+      downloadCSV(csvContent, `VRS_Cutting_${fileDate}.csv`);
+
+    } else if (activeSection === "others") {
+      if (otherEntries.length === 0) return alert("சேமிப்பதற்கு எந்த அதர்ஸ் பதிவும் இல்லை!");
+      csvContent += "VRS COCONUT FARMS - அதர்ஸ் (இதர கணக்குகள்)\n";
+      csvContent += "வ.எண்,தேதி,பணி வகை,விவரம்,தொகை/அளவு\n";
+      let total = 0;
+      otherEntries.forEach((item, idx) => {
+        total += item.amount;
+        csvContent += `${idx + 1},${item.date},"${item.workType}","${item.note}",${item.amount}\n`;
+      });
+      csvContent += `,,,மொத்தம்,${total}\n`;
+      downloadCSV(csvContent, `VRS_Others_${fileDate}.csv`);
+    }
+  }
+
+  function downloadCSV(content, filename) {
+    const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.setAttribute("href", url);
+    link.setAttribute("download", filename);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  /* ================= INITIALIZE ON LOAD ================= */
+  renderWorkerDropdown();
+  renderTable();
+  updateSequentialShiftState();
+
+  // Check if user is already logged in
+  const activeSession = JSON.parse(localStorage.getItem("vrs_current_session"));
+  if (activeSession && getAllowedNumbers().includes(activeSession.mobile)) {
+    enterApp(activeSession);
+  }
 </script>
 
 </body>
