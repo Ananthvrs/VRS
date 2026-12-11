@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VRS Coconut Farms - நிர்வாக தளம்</title>
+    <style>
+        :root {
+            --primary: #1b5e20;
+            --primary-light: #4c8c4a;
+            --secondary: #f1f8e9;
+            --accent: #fbc02d;
+            --text-dark: #263238;
+            --white: #ffffff;
+            --danger: #d32f2f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logout-btn {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* Auth Container */
+        #auth-section {
+            max-width: 420px;
+            margin: 50px auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 90%;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #777;
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .method-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .method-btn {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .method-btn.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-light);
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Dashboard Section */
+        #dashboard-section {
+            display: none;
+            max-width: 1000px;
+            margin: 30px auto;
+            width: 95%;
+        }
+
+        .menu-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .menu-item {
+            background: var(--white);
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        .content-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .content-card h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .menu-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌴 VRS Coconut Farms</h1>
+    <button id="logoutBtn" class="logout-btn" onclick="logout()">வெளியேறு (Logout)</button>
+</header>
+
+<!-- Login & Sign Up Section -->
+<div id="auth-section">
+    <div class="auth-tabs">
+        <div class="auth-tab active" id="tab-signin" onclick="switchAuthMode('signin')">Sign In (உள்நுழை)</div>
+        <div class="auth-tab" id="tab-signup" onclick="switchAuthMode('signup')">Sign Up (பதிவு செய்)</div>
+    </div>
+
+    <div class="method-toggle">
+        <button class="method-btn active" id="btn-mobile" onclick="switchLoginMethod('mobile')">📱 மொபைல் எண்</button>
+        <button class="method-btn" id="btn-email" onclick="switchLoginMethod('email')">✉️ மெயில் (Email)</button>
+    </div>
+
+    <form id="authForm" onsubmit="handleAuth(event)">
+        <div class="form-group" id="name-group" style="display: none;">
+            <label>பெயர் (Name)</label>
+            <input type="text" id="userName" placeholder="உங்கள் பெயரை உள்ளிடவும்">
+        </div>
+
+        <div class="form-group" id="mobile-group">
+            <label>மொபைல் எண் (அனுமதிக்கப்பட்ட எண் மட்டும்)</label>
+            <input type="tel" id="userMobile" placeholder="உதா: 9876543210" maxlength="10">
+        </div>
+
+        <div class="form-group" id="email-group" style="display: none;">
+            <label>மெயில் முகவரி (Email)</label>
+            <input type="email" id="userEmail" placeholder="example@gmail.com">
+        </div>
+
+        <div class="form-group">
+            <label>கடவுச்சொல் (Password / PIN)</label>
+            <input type="password" id="userPassword" placeholder="கடவுச்சொல்லை உள்ளிடவும்" required>
+        </div>
+
+        <button type="submit" class="submit-btn" id="authSubmitBtn">உள்நுழை (Sign In)</button>
+        <div class="error-msg" id="authError"></div>
+    </form>
+</div>
+
+<!-- Main Dashboard Section -->
+<div id="dashboard-section">
+    <div class="menu-bar">
+        <div class="menu-item active" onclick="openMenu('uriyaal', this)">🥥 உரியாழ் (Uriyaal)</div>
+        <div class="menu-item" onclick="openMenu('vettaal', this)">🔪 வெட்டாள் (Vettaal)</div>
+        <div class="menu-item" onclick="openMenu('market', this)">🏪 மார்க்கெட் (Market)</div>
+        <div class="menu-item" onclick="openMenu('others', this)">📋 அதர்ஸ் (Others)</div>
+    </div>
+
+    <!-- 1. உரியாழ் (Uriyaal - தேங்காய் உரிப்பவர்கள்) -->
+    <div id="menu-uriyaal" class="content-card menu-content">
+        <h2>🥥 உரியாழ் விவரங்கள் (தேங்காய் உரிப்பவர்கள்)</h2>
+        <form onsubmit="addRecord(event, 'uriyaal')">
+            <div class="form-group">
+                <label>தேதி</label>
+                <input type="date" id="uriyaal-date" required>
+            </div>
+            <div class="form-group">
+                <label>உரியாழ் பெயர் & உரித்த காய்கள் எண்ணிக்கை</label>
+                <input type="text" id="uriyaal-desc" placeholder="உதா: குமார் - 1200 காய்கள் உரித்தது" required>
+            </div>
+            <div class="form-group">
+                <label>கூலி தொகை (₹)</label>
+                <input type="number" id="uriyaal-amount" placeholder="தொகை" required>
+            </div>
+            <button type="submit" class="submit-btn">பதிவு செய்</button>
+        </form>
+        <table id="table-uriyaal">
+            <thead><tr><th>தேதி</th><th>விவரம்</th><th>கூலி (₹)</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- 2. வெட்டாள் (Vettaal) -->
+    <div id="menu-vettaal" class="content-card menu-content" style="display:none;">
+        <h2>🔪 வெட்டாள் விவரங்கள் (தேங்காய் வெட்டுதல்)</h2>
+        <form onsubmit="addRecord(event, 'vettaal')">
+            <div class="form-group">
+                <label>தேதி</label>
+                <input type="date" id="vettaal-date" required>
+            </div>
+            <div class="form-group">
+                <label>வெட்டாள் பெயர் & வெட்டிய காய்கள் எண்ணிக்கை</label>
+                <input type="text" id="vettaal-desc" placeholder="உதா: முருகன் - 1500 காய்கள்" required>
+            </div>
+            <div class="form-group">
+                <label>கூலி தொகை (₹)</label>
+                <input type="number" id="vettaal-amount" placeholder="தொகை" required>
+            </div>
+            <button type="submit" class="submit-btn">பதிவு செய்</button>
+        </form>
+        <table id="table-vettaal">
+            <thead><tr><th>தேதி</th><th>விவரம்</th><th>கூலி (₹)</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- 3. மார்க்கெட் (Market) -->
+    <div id="menu-market" class="content-card menu-content" style="display:none;">
+        <h2>🏪 மார்க்கெட் விற்பனை & விலை நிலவரம்</h2>
+        <form onsubmit="addRecord(event, 'market')">
+            <div class="form-group">
+                <label>தேதி</label>
+                <input type="date" id="market-date" required>
+            </div>
+            <div class="form-group">
+                <label>வியாபாரி பெயர் / காய் எண்ணிக்கை & விலை</label>
+                <input type="text" id="market-desc" placeholder="உதா: பொள்ளாச்சி மார்க்கெட் - 2000 காய் @ ₹14" required>
+            </div>
+            <div class="form-group">
+                <label>மொத்த வரவு (₹)</label>
+                <input type="number" id="market-amount" placeholder="தொகை" required>
+            </div>
+            <button type="submit" class="submit-btn">பதிவு செய்</button>
+        </form>
+        <table id="table-market">
+            <thead><tr><th>தேதி</th><th>விவரம்</th><th>வரவு (₹)</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- 4. அதர்ஸ் (Others) -->
+    <div id="menu-others" class="content-card menu-content" style="display:none;">
+        <h2>📋 அதர்ஸ் (இதர செலவுகள் / குறிப்புகள்)</h2>
+        <form onsubmit="addRecord(event, 'others')">
+            <div class="form-group">
+                <label>தேதி</label>
+                <input type="date" id="others-date" required>
+            </div>
+            <div class="form-group">
+                <label>விவரம் (உரம், மோட்டார் பழுது, டிராக்டர் வாடகை போன்றவை)</label>
+                <input type="text" id="others-desc" placeholder="விவரத்தை உள்ளிடவும்" required>
+            </div>
+            <div class="form-group">
+                <label>தொகை (₹)</label>
+                <input type="number" id="others-amount" placeholder="தொகை" required>
+            </div>
+            <button type="submit" class="submit-btn">பதிவு செய்</button>
+        </form>
+        <table id="table-others">
+            <thead><tr><th>தேதி</th><th>விவரம்</th><th>தொகை (₹)</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // அனுமதிக்கப்பட்ட 20 மொபைல் எண்கள் (Whitelist)
+    // இங்கே உங்கள் 15-20 எண்களை மாற்றிக்கொள்ளவும்
+    // ==========================================
+    const ALLOWED_NUMBERS = [
+        "9876543210", "9876543211", "9876543212", "9876543213", "9876543214",
+        "9876543215", "9876543216", "9876543217", "9876543218", "9876543219",
+        "9123456780", "9123456781", "9123456782", "9123456783", "9123456784",
+        "9123456785", "9123456786", "9123456787", "9123456788", "9123456789"
+    ];
+
+    let authMode = 'signin';
+    let loginMethod = 'mobile';
+
+    function switchAuthMode(mode) {
+        authMode = mode;
+        document.getElementById('tab-signin').classList.toggle('active', mode === 'signin');
+        document.getElementById('tab-signup').classList.toggle('active', mode === 'signup');
+        document.getElementById('name-group').style.display = mode === 'signup' ? 'block' : 'none';
+        document.getElementById('authSubmitBtn').innerText = mode === 'signin' ? 'உள்நுழை (Sign In)' : 'பதிவு செய் (Sign Up)';
+        document.getElementById('authError').innerText = '';
+    }
+
+    function switchLoginMethod(method) {
+        loginMethod = method;
+        document.getElementById('btn-mobile').classList.toggle('active', method === 'mobile');
+        document.getElementById('btn-email').classList.toggle('active', method === 'email');
+        document.getElementById('mobile-group').style.display = method === 'mobile' ? 'block' : 'none';
+        document.getElementById('email-group').style.display = method === 'email' ? 'block' : 'none';
+        document.getElementById('authError').innerText = '';
+    }
+
+    function handleAuth(e) {
+        e.preventDefault();
+        const errorDiv = document.getElementById('authError');
+        errorDiv.innerText = '';
+
+        const password = document.getElementById('userPassword').value;
+        let users = JSON.parse(localStorage.getItem('vrs_farm_users')) || [];
+
+        if (loginMethod === 'mobile') {
+            const mobile = document.getElementById('userMobile').value.trim();
+            
+            if (!ALLOWED_NUMBERS.includes(mobile)) {
+                errorDiv.innerText = "❌ இந்த மொபைல் எண்ணிற்கு அனுமதி இல்லை! (Admin-ஐ தொடர்பு கொள்ளவும்)";
+                return;
+            }
+
+            if (authMode === 'signup') {
+                const name = document.getElementById('userName').value.trim();
+                if (!name) { errorDiv.innerText = "பெயரை உள்ளிடவும்"; return; }
+                if (users.find(u => u.mobile === mobile)) {
+                    errorDiv.innerText = "இந்த எண் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது. Sign In செய்யவும்.";
+                    return;
+                }
+                users.push({ name, mobile, password });
+                localStorage.setItem('vrs_farm_users', JSON.stringify(users));
+                alert("பதிவு வெற்றி! இப்போது உள்நுழையலாம்.");
+                switchAuthMode('signin');
+            } else {
+                const validUser = users.find(u => u.mobile === mobile && u.password === password);
+                if (validUser) {
+                    loginSuccess();
+                } else {
+                    errorDiv.innerText = "தவறான மொபைல் எண் அல்லது கடவுச்சொல் (முதலில் Sign Up செய்யவும்).";
+                }
+            }
+        } else {
+            const email = document.getElementById('userEmail').value.trim().toLowerCase();
+            if (!email) { errorDiv.innerText = "மெயில் முகவரியை உள்ளிடவும்"; return; }
+
+            if (authMode === 'signup') {
+                const name = document.getElementById('userName').value.trim();
+                if (!name) { errorDiv.innerText = "பெயரை உள்ளிடவும்"; return; }
+                if (users.find(u => u.email === email)) {
+                    errorDiv.innerText = "இந்த மெயில் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.";
+                    return;
+                }
+                users.push({ name, email, password });
+                localStorage.setItem('vrs_farm_users', JSON.stringify(users));
+                alert("பதிவு வெற்றி! இப்போது உள்நுழையலாம்.");
+                switchAuthMode('signin');
+            } else {
+                const validUser = users.find(u => u.email === email && u.password === password);
+                if (validUser) {
+                    loginSuccess();
+                } else {
+                    errorDiv.innerText = "தவறான மெயில் அல்லது கடவுச்சொல் (முதலில் Sign Up செய்யவும்).";
+                }
+            }
+        }
+    }
+
+    function loginSuccess() {
+        document.getElementById('auth-section').style.display = 'none';
+        document.getElementById('dashboard-section').style.display = 'block';
+        document.getElementById('logoutBtn').style.display = 'block';
+        loadAllTables();
+    }
+
+    function logout() {
+        document.getElementById('auth-section').style.display = 'block';
+        document.getElementById('dashboard-section').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'none';
+        document.getElementById('authForm').reset();
+    }
+
+    function openMenu(menuName, element) {
+        document.querySelectorAll('.menu-content').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+        document.getElementById('menu-' + menuName).style.display = 'block';
+        element.classList.add('active');
+    }
+
+    function addRecord(e, category) {
+        e.preventDefault();
+        const date = document.getElementById(`${category}-date`).value;
+        const desc = document.getElementById(`${category}-desc`).value;
+        const amount = document.getElementById(`${category}-amount`).value;
+
+        let records = JSON.parse(localStorage.getItem(`vrs_${category}`)) || [];
+        records.push({ date, desc, amount });
+        localStorage.setItem(`vrs_${category}`, JSON.stringify(records));
+
+        e.target.reset();
+        renderTable(category);
+    }
+
+    function renderTable(category) {
+        const records = JSON.parse(localStorage.getItem(`vrs_${category}`)) || [];
+        const tbody = document.querySelector(`#table-${category} tbody`);
+        tbody.innerHTML = '';
+        records.forEach(r => {
+            tbody.innerHTML += `<tr><td>${r.date}</td><td>${r.desc}</td><td>₹${r.amount}</td></tr>`;
+        });
+    }
+
+    function loadAllTables() {
+        ['uriyaal', 'vettaal', 'market', 'others'].forEach(renderTable);
+    }
+</script>
+
+</body>
+</html>
