@@ -189,31 +189,47 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
       background: rgba(0, 243, 255, 0.08);
       border: 1px solid rgba(0, 243, 255, 0.3);
       padding: 6px 10px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--neon-blue);
       margin-bottom: 10px;
     }
 
-    /* Main 3-Section Navigation Menu */
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(0, 255, 157, 0.14);
+      color: var(--neon-green);
+      border: 1px solid rgba(0, 255, 157, 0.4);
+      cursor: pointer;
+    }
+
+    /* Main 4-Section Navigation Menu */
     .main-menu {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       margin-bottom: 12px;
     }
 
     .menu-btn {
-      padding: 12px 6px;
-      border-radius: 12px;
+      padding: 11px 4px;
+      border-radius: 11px;
       border: 1.5px solid rgba(255, 255, 255, 0.14);
       background: var(--card-bg);
       color: var(--text-muted);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: all 0.22s ease;
       text-align: center;
@@ -234,16 +250,33 @@
       justify-content: space-between;
     }
 
+    .date-control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .top-bar input[type="date"] {
       padding: 7px 10px;
       border-radius: 8px;
-      border: 1px solid var(--neon-blue);
+      border: 1.5px solid var(--neon-blue);
       background: #090b12;
       color: var(--neon-blue);
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       color-scheme: dark;
       box-shadow: 0 0 8px rgba(0, 243, 255, 0.2);
+    }
+
+    .btn-today {
+      background: rgba(0, 255, 157, 0.15);
+      color: var(--neon-green);
+      border: 1px solid var(--neon-green);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .btn {
@@ -267,6 +300,46 @@
       background: var(--neon-rose);
       color: #fff;
       box-shadow: 0 0 16px rgba(255, 0, 127, 0.6);
+    }
+
+    /* Dashboard Summary Cards */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .dash-card {
+      background: linear-gradient(145deg, #111422 0%, #180f22 100%);
+      border: 1.5px solid var(--neon-blue);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 0 14px rgba(0, 243, 255, 0.16);
+    }
+
+    .dash-card.rose {
+      border-color: var(--neon-rose);
+      box-shadow: 0 0 14px rgba(255, 0, 127, 0.16);
+    }
+
+    .dash-card.green {
+      border-color: var(--neon-green);
+      box-shadow: 0 0 14px rgba(0, 255, 157, 0.16);
+    }
+
+    .dash-card span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .dash-card strong {
+      font-size: 1.35rem;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
     }
 
     /* Mini Multiplication Calculator Box */
@@ -374,10 +447,6 @@
       text-shadow: none;
     }
 
-    .btn-primary:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
@@ -400,7 +469,7 @@
       letter-spacing: 0.3px;
     }
 
-    select, input[type="number"], input[type="text"], input[type="tel"], input[type="password"] {
+    select, input[type="number"], input[type="text"], input[type="tel"], input[type="password"], input[type="url"] {
       width: 100%;
       padding: 12px;
       border: 1px solid rgba(0, 243, 255, 0.35);
@@ -674,11 +743,22 @@
       display: none !important;
     }
 
+    .badge-author {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(0, 243, 255, 0.12);
+      color: var(--neon-blue);
+      margin-top: 2px;
+    }
+
     @media (max-width: 480px) {
-      .brand-titles h1 { font-size: 1.08rem; }
+      .brand-titles h1 { font-size: 1.05rem; }
       .worker-list-edit, .grid-2 { grid-template-columns: 1fr; }
       .shift-summary { grid-template-columns: repeat(3, 1fr); }
-      .menu-btn { font-size: 0.8rem; padding: 10px 4px; }
+      .menu-btn { font-size: 0.75rem; padding: 9px 2px; }
+      .dash-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -759,7 +839,10 @@
     <header>
       <div class="user-pill">
         <span>👤 <strong id="loggedUserDisplay">பயனர்</strong> (<span id="loggedMobileDisplay"></span>)</span>
-        <button type="button" class="del-btn" onclick="logoutUser()">🚪 வெளியேறு</button>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button type="button" class="sync-badge" id="syncStatusBadge" onclick="openCloudSyncModal()">🔄 Sync அமைப்பு</button>
+          <button type="button" class="del-btn" onclick="logoutUser()">🚪 வெளியேறு</button>
+        </div>
       </div>
 
       <div class="brand-header">
@@ -785,27 +868,34 @@
         </div>
       </div>
 
-      <!-- 3 MAIN MENU SECTIONS -->
+      <!-- 4 MAIN MENU SECTIONS -->
       <div class="main-menu">
         <button type="button" class="menu-btn active" id="menuUriyal" onclick="switchSection('uriyal')">🥥 உரியல்</button>
+        <button type="button" class="menu-btn" id="menuDashboard" onclick="switchSection('dashboard')">📊 டேஷ்போர்டு</button>
         <button type="button" class="menu-btn" id="menuCutting" onclick="switchSection('cutting')">🌴 தேங்காய் வெட்டு</button>
-        <button type="button" class="menu-btn" id="menuOthers" onclick="switchSection('others')">📋 அதர்ஸ் (Others)</button>
+        <button type="button" class="menu-btn" id="menuOthers" onclick="switchSection('others')">📋 அதர்ஸ்</button>
       </div>
 
       <div class="top-bar">
-        <input type="date" id="workDate" onchange="onDateChange()" />
-        <button class="btn btn-neon-outline" id="editWorkersTopBtn" onclick="openWorkerModal()">👥 100 பேர் பெயர் திருத்து</button>
+        <div class="date-control-group">
+          <input type="date" id="workDate" onchange="onDateChange()" />
+          <button type="button" class="btn-today" onclick="setTodayDate()">இன்று (Today)</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-neon-outline" style="padding: 7px 10px;" onclick="syncFromCloud(true)">🔄 Sync</button>
+          <button type="button" class="btn btn-neon-outline" id="editWorkersTopBtn" onclick="openWorkerModal()">👥 100 பேர்</button>
+        </div>
       </div>
     </header>
   </div>
 
-  <!-- ================= SECTION A: உரியல் (YOUR EXACT CODE) ================= -->
+  <!-- ================= SECTION A: உரியல் (DATE-WISE FRESH VIEW) ================= -->
   <div id="sectionUriyal">
     <!-- Mini Multiplication Calculator -->
     <div class="calc-card">
       <div class="calc-title">
         <span>🧮 பெருக்கல் கால்குலேட்டர் (Multiply)</span>
-        <button type="button" class="btn btn-clear-calc" style="padding:4px 8px; font-size:0.72rem;" onclick="fillGrandTotalToCalc()">மொத்த காய்களை நிரப்பு</button>
+        <button type="button" class="btn btn-clear-calc" style="padding:4px 8px; font-size:0.72rem;" onclick="fillGrandTotalToCalc()">இன்றைய மொத்த காய்களை நிரப்பு</button>
       </div>
       <div class="calc-row">
         <input type="number" id="calcNum1" placeholder="எண் 1" inputmode="decimal" oninput="calculateMultiply()" />
@@ -854,21 +944,21 @@
       <button type="button" class="btn btn-primary" id="submitEntryBtn" onclick="addEntry()">✅ ஓகே (கணக்கில் சேர்)</button>
     </div>
 
-    <!-- Shift Breakdown -->
+    <!-- Shift Breakdown (Selected Date Only) -->
     <div class="shift-summary" id="shiftSummary"></div>
 
-    <!-- Entries Table -->
+    <!-- Entries Table (Selected Date Only) -->
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <strong style="color: var(--neon-blue);">உரியல் பதிவுகள் (<span id="entryCount">0</span>)</strong>
-        <button class="del-btn" onclick="clearAllEntries()" style="font-size:0.8rem;">அனைத்தும் அழி</button>
+        <strong style="color: var(--neon-blue);"><span id="selectedDateLabel"></span> பதிவுகள் (<span id="entryCount">0</span>)</strong>
+        <button class="del-btn" onclick="clearSelectedDateEntries()" style="font-size:0.8rem;">இந்த தேதி அழி</button>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>#</th>
-              <th>பெயர்</th>
+              <th>பெயர் & பதிந்தவர்</th>
               <th>ஷிப்ட்</th>
               <th class="num-col">காய்கள்</th>
               <th style="text-align:right;">திருத்து</th>
@@ -877,7 +967,7 @@
           <tbody id="entriesBody"></tbody>
           <tfoot>
             <tr style="background: rgba(0, 243, 255, 0.08); font-weight:bold;">
-              <td colspan="3" style="color: #fff;">மொத்த காய்கள் (Total)</td>
+              <td colspan="3" style="color: #fff;">இந்த தேதி மொத்த காய்கள் (Total)</td>
               <td class="num-col" id="tableTotal" style="font-size: 1.05rem;">0</td>
               <td></td>
             </tr>
@@ -887,7 +977,70 @@
     </div>
   </div>
 
-  <!-- ================= SECTION B: தேங்காய் வெட்டுபவர்கள் ================= -->
+  <!-- ================= SECTION B: 📊 டேஷ்போர்டு (DASHBOARD) ================= -->
+  <div id="sectionDashboard" class="hidden">
+    <div class="card" style="padding: 12px 16px; border-color: var(--neon-rose);">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color: var(--neon-rose);">📅 தேர்ந்தெடுக்கப்பட்ட தேதி: <span id="dashDateDisplay" style="color: var(--neon-blue);"></span></strong>
+        <span style="font-size:0.78rem; color: var(--text-muted);">20 உறுப்பினர்கள் Live View</span>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card">
+        <span>🥥 மொத்த உரியல் காய்கள்</span>
+        <strong id="dashTotalUriyal">0</strong>
+      </div>
+      <div class="dash-card rose">
+        <span>🌴 மொத்த வெட்டு காய்கள்</span>
+        <strong id="dashTotalCutting">0</strong>
+      </div>
+      <div class="dash-card green">
+        <span>📋 மொத்த அதர்ஸ்</span>
+        <strong id="dashTotalOthers">0</strong>
+      </div>
+    </div>
+
+    <!-- Worker-wise Uriyal Summary on Dashboard -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="color: var(--neon-blue);">👥 யார் யார் எவ்வளவு உரித்துள்ளார்கள் (நபர் வாரியாக)</strong>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>உரியல் நபர் பெயர்</th>
+              <th>ஷிப்டுகள்</th>
+              <th class="num-col">மொத்த காய்கள்</th>
+            </tr>
+          </thead>
+          <tbody id="dashWorkerSummaryBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Live Entries Across All 20 Members -->
+    <div class="card">
+      <strong style="color: #ff80bf; display:block; margin-bottom:10px;">🕒 இன்றைய நேரடிப் பதிவுகள் (20 உறுப்பினர்கள் Sync)</strong>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>உரியல் நபர்</th>
+              <th>ஷிப்ட்</th>
+              <th>பதிவு செய்தவர்</th>
+              <th class="num-col">காய்கள்</th>
+            </tr>
+          </thead>
+          <tbody id="dashAllEntriesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SECTION C: தேங்காய் வெட்டுபவர்கள் ================= -->
   <div id="sectionCutting" class="hidden">
     <div class="card">
       <h3 style="margin-top:0; color: var(--neon-blue);">🌴 தேங்காய் வெட்டுபவர்கள் (காய் வெட்டு கணக்கு)</h3>
@@ -915,7 +1068,7 @@
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <strong style="color: var(--neon-blue);">காய் வெட்டு விவரங்கள் (<span id="cutEntryCount">0</span>)</strong>
-        <button class="del-btn" onclick="clearAllCutting()">அனைத்தும் அழி</button>
+        <button class="del-btn" onclick="clearSelectedDateCutting()">இந்த தேதி அழி</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -934,7 +1087,7 @@
     </div>
   </div>
 
-  <!-- ================= SECTION C: அதர்ஸ் (OTHERS) ================= -->
+  <!-- ================= SECTION D: அதர்ஸ் (OTHERS) ================= -->
   <div id="sectionOthers" class="hidden">
     <div class="card">
       <h3 style="margin-top:0; color: var(--neon-blue);">📋 அதர்ஸ் (இதர பணிகள் & செலவுகள்)</h3>
@@ -963,7 +1116,7 @@
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <strong style="color: var(--neon-blue);">அதர்ஸ் பதிவுகள் (<span id="otherEntryCount">0</span>)</strong>
-        <button class="del-btn" onclick="clearAllOthers()">அனைத்தும் அழி</button>
+        <button class="del-btn" onclick="clearSelectedDateOthers()">இந்த தேதி அழி</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -986,7 +1139,7 @@
 <div id="stickyBottomBar" class="bottom-bar hidden">
   <div class="bottom-inner">
     <div>
-      <div class="total-label" id="bottomTotalLabel">மொத்த தேங்காய் (Grand Total)</div>
+      <div class="total-label" id="bottomTotalLabel">இன்றைய மொத்த தேங்காய்</div>
       <div class="total-value" id="grandTotal">0</div>
     </div>
     <button class="btn btn-excel" onclick="exportActiveSectionExcel()">📥 Excel-ல் சேமி</button>
@@ -1006,6 +1159,24 @@
     <div style="display:flex; gap:10px; margin-top:14px;">
       <button class="btn btn-primary" style="margin:0;" onclick="saveAllowedNumbers()">💾 20 எண்களைச் சேமி</button>
       <button class="btn btn-clear-calc" onclick="closeAllowedNumbersModal()">மூடு</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Sync Setup (20 Members Live Sync) -->
+<div class="modal" id="cloudSyncModal">
+  <div class="modal-content">
+    <h3 style="margin-top:0; color: var(--neon-blue);">☁️ 20 பேருக்கும் நேரடி டேட்டா ஒத்திசைவு (Live Sync)</h3>
+    <p style="font-size:0.85rem; color: var(--text-muted); line-height:1.5;">
+      20 பேரின் மொபைலிலும் ஒரே நேரத்தில் டேட்டா தெரிய, உங்கள் Google Apps Script Web App URL-ஐ கீழே உள்ளிட்டு சேமிக்கவும்.
+    </p>
+    <div class="form-group">
+      <label for="cloudScriptUrlInput">Google Apps Script Web App URL:</label>
+      <input type="url" id="cloudScriptUrlInput" placeholder="https://script.google.com/macros/s/...../exec" />
+    </div>
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="btn btn-primary" style="margin:0;" onclick="saveCloudScriptUrl()">💾 இணைத்து Sync செய்</button>
+      <button class="btn btn-clear-calc" onclick="closeCloudSyncModal()">மூடு</button>
     </div>
   </div>
 </div>
@@ -1059,8 +1230,121 @@
 </div>
 
 <script>
-  /* ================= 1. AUTHENTICATION & 20 ALLOWED NUMBERS LOGIC ================= */
-  // உங்கள் எண் 9095799951 முதலில் நிரந்தரமாகச் சேர்க்கப்பட்டுள்ளது
+  /* ================= 1. CLOUD SYNC CONFIGURATION (FOR ALL 20 MEMBERS) ================= */
+  // உங்கள் Google Apps Script Web App URL இருந்தால் கீழே உள்ள ""-க்குள் ஒட்டவும்:
+  const DEFAULT_CLOUD_URL = ""; 
+
+  function getCloudUrl() {
+    return localStorage.getItem("vrs_cloud_script_url") || DEFAULT_CLOUD_URL;
+  }
+
+  function openCloudSyncModal() {
+    document.getElementById("cloudScriptUrlInput").value = getCloudUrl();
+    document.getElementById("cloudSyncModal").style.display = "block";
+  }
+
+  function closeCloudSyncModal() {
+    document.getElementById("cloudSyncModal").style.display = "none";
+  }
+
+  function saveCloudScriptUrl() {
+    const url = document.getElementById("cloudScriptUrlInput").value.trim();
+    localStorage.setItem("vrs_cloud_script_url", url);
+    closeCloudSyncModal();
+    if (url) {
+      syncFromCloud(true);
+    } else {
+      updateSyncBadge("offline");
+    }
+  }
+
+  function updateSyncBadge(status) {
+    const badge = document.getElementById("syncStatusBadge");
+    if (!badge) return;
+    if (status === "syncing") {
+      badge.innerText = "⏳ Syncing...";
+      badge.style.color = "#00f3ff";
+    } else if (status === "online") {
+      badge.innerText = "🟢 20-Member Live Sync";
+      badge.style.color = "#00ff9d";
+    } else {
+      badge.innerText = "⚙️ Sync இணைக்கவும்";
+      badge.style.color = "#ff80bf";
+    }
+  }
+
+  async function pushToCloud() {
+    const url = getCloudUrl();
+    if (!url) return;
+    updateSyncBadge("syncing");
+    try {
+      await fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "saveAll",
+          entries: entries,
+          cuttingEntries: cuttingEntries,
+          otherEntries: otherEntries,
+          workers: workers
+        })
+      });
+      updateSyncBadge("online");
+    } catch (err) {
+      console.error("Sync push error:", err);
+      updateSyncBadge("offline");
+    }
+  }
+
+  async function syncFromCloud(showAlert = false) {
+    const url = getCloudUrl();
+    if (!url) {
+      updateSyncBadge("offline");
+      if (showAlert) openCloudSyncModal();
+      return;
+    }
+    updateSyncBadge("syncing");
+    try {
+      const res = await fetch(url + "?t=" + Date.now());
+      const data = await res.json();
+      if (data && data.status === "ok") {
+        if (Array.isArray(data.entries)) {
+          entries = data.entries;
+          localStorage.setItem("coconut_entries", JSON.stringify(entries));
+        }
+        if (Array.isArray(data.cuttingEntries)) {
+          cuttingEntries = data.cuttingEntries;
+          localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries));
+        }
+        if (Array.isArray(data.otherEntries)) {
+          otherEntries = data.otherEntries;
+          localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries));
+        }
+        if (Array.isArray(data.workers) && data.workers.length === TOTAL_WORKERS) {
+          workers = data.workers;
+          localStorage.setItem("coconut_workers_100", JSON.stringify(workers));
+          renderWorkerDropdown();
+        }
+        refreshActiveView();
+        updateSyncBadge("online");
+        if (showAlert) alert("✅ 20 உறுப்பினர்களின் டேட்டாவும் வெற்றிகரமாக Sync செய்யப்பட்டது!");
+      }
+    } catch (err) {
+      console.error("Sync fetch error:", err);
+      updateSyncBadge("offline");
+      if (showAlert) alert("⚠️ Cloud Sync இணைப்பில் பிழை. URL சரியாக உள்ளதா எனச் சரிபார்க்கவும்.");
+    }
+  }
+
+  // Auto-sync every 15 seconds when logged in
+  setInterval(() => {
+    if (!document.getElementById("mainAppScreen").classList.contains("hidden") && getCloudUrl()) {
+      syncFromCloud(false);
+    }
+  }, 15000);
+
+  /* ================= 2. AUTHENTICATION & 20 ALLOWED NUMBERS LOGIC ================= */
   const DEFAULT_ALLOWED_NUMBERS = [
     "9095799951", "9876543202", "9876543203", "9876543204", "9876543205",
     "9876543206", "9876543207", "9876543208", "9876543209", "9876543210",
@@ -1071,7 +1355,6 @@
   function getAllowedNumbers() {
     let saved = JSON.parse(localStorage.getItem("vrs_allowed_20_mobiles"));
     if (saved && Array.isArray(saved) && saved.length === 20) {
-      // கோடிங்கில் உள்ள புதிய எண் (9095799951) பழைய localStorage-ல் இல்லையென்றால் தானாகவே சேர்க்கும்
       if (!saved.includes("9095799951")) {
         saved[0] = "9095799951";
         localStorage.setItem("vrs_allowed_20_mobiles", JSON.stringify(saved));
@@ -1159,18 +1442,30 @@
     enterApp(user);
   }
 
+  let currentUser = null;
+
   function enterApp(user) {
+    currentUser = user;
     document.getElementById("authScreen").classList.add("hidden");
     document.getElementById("mainAppScreen").classList.remove("hidden");
     document.getElementById("stickyBottomBar").classList.remove("hidden");
     document.getElementById("loggedUserDisplay").innerText = user.name;
     document.getElementById("loggedMobileDisplay").innerText = user.mobile;
+
+    // Always open fresh on Today's Date
+    setTodayDate();
     switchSection("uriyal");
+    if (getCloudUrl()) {
+      syncFromCloud(false);
+    } else {
+      updateSyncBadge("offline");
+    }
   }
 
   function logoutUser() {
     if (confirm("வெளியேற (Logout) வேண்டுமா?")) {
       localStorage.removeItem("vrs_current_session");
+      currentUser = null;
       document.getElementById("mainAppScreen").classList.add("hidden");
       document.getElementById("stickyBottomBar").classList.add("hidden");
       document.getElementById("authScreen").classList.remove("hidden");
@@ -1209,17 +1504,43 @@
     closeAllowedNumbersModal();
   }
 
-  /* ================= 2. MENU NAVIGATION (URIYAL / CUTTING / OTHERS) ================= */
+  /* ================= 3. DATE & MENU NAVIGATION ================= */
   let activeSection = "uriyal";
+  const dateInput = document.getElementById("workDate");
+
+  function getTodayISO() {
+    const now = new Date();
+    const offset = now.getTimezoneOffset() * 60000;
+    return new Date(now.getTime() - offset).toISOString().split("T")[0];
+  }
+
+  function setTodayDate() {
+    dateInput.value = getTodayISO();
+    onDateChange();
+  }
+
+  function onDateChange() {
+    refreshActiveView();
+  }
+
+  function refreshActiveView() {
+    updateSequentialShiftState();
+    if (activeSection === "uriyal") renderTable();
+    else if (activeSection === "dashboard") renderDashboard();
+    else if (activeSection === "cutting") renderCuttingTable();
+    else if (activeSection === "others") renderOthersTable();
+  }
 
   function switchSection(section) {
     activeSection = section;
 
     document.getElementById("menuUriyal").classList.remove("active");
+    document.getElementById("menuDashboard").classList.remove("active");
     document.getElementById("menuCutting").classList.remove("active");
     document.getElementById("menuOthers").classList.remove("active");
 
     document.getElementById("sectionUriyal").classList.add("hidden");
+    document.getElementById("sectionDashboard").classList.add("hidden");
     document.getElementById("sectionCutting").classList.add("hidden");
     document.getElementById("sectionOthers").classList.add("hidden");
 
@@ -1232,6 +1553,12 @@
       subTitle.innerText = "வி.ஆர்.எஸ் கோகனட் ஃபார்ம்ஸ் • தேங்காய் உரிப்பு கணக்கு";
       editWorkersBtn.style.display = "inline-block";
       renderTable();
+    } else if (section === "dashboard") {
+      document.getElementById("menuDashboard").classList.add("active");
+      document.getElementById("sectionDashboard").classList.remove("hidden");
+      subTitle.innerText = "வி.ஆர்.எஸ் கோகனட் ஃபார்ம்ஸ் • நேரடி டேஷ்போர்டு (Dashboard)";
+      editWorkersBtn.style.display = "none";
+      renderDashboard();
     } else if (section === "cutting") {
       document.getElementById("menuCutting").classList.add("active");
       document.getElementById("sectionCutting").classList.remove("hidden");
@@ -1247,11 +1574,7 @@
     }
   }
 
-  function onDateChange() {
-    updateSequentialShiftState();
-  }
-
-  /* ================= 3. URIYAL SECTION (EXACT ORIGINAL LOGIC) ================= */
+  /* ================= 4. URIYAL SECTION (STRICTLY FILTERED BY SELECTED DATE) ================= */
   const TOTAL_WORKERS = 100;
   const SHIFTS = [
     "காலை (Shift 1)",
@@ -1274,10 +1597,9 @@
 
   let workers = loadWorkers();
   let entries = JSON.parse(localStorage.getItem("coconut_entries")) || [];
-  let currentGrandTotal = 0;
+  let currentDateGrandTotal = 0;
 
-  const dateInput = document.getElementById("workDate");
-  dateInput.valueAsDate = new Date();
+  dateInput.value = getTodayISO();
 
   function renderWorkerDropdown() {
     const optionsHtml = workers
@@ -1291,12 +1613,12 @@
     const currentWorker = document.getElementById("workerSelect").value;
     const currentDate = dateInput.value;
 
-    const workerEntriesToday = entries.filter(
+    const workerEntriesOnDate = entries.filter(
       e => e.worker === currentWorker && e.date === currentDate
     );
 
     let maxCompletedIdx = -1;
-    workerEntriesToday.forEach(e => {
+    workerEntriesOnDate.forEach(e => {
       const idx = SHIFTS.indexOf(e.shift);
       if (idx > maxCompletedIdx) {
         maxCompletedIdx = idx;
@@ -1332,7 +1654,7 @@
       submitBtn.disabled = false;
       submitBtn.innerText = `✅ ஓகே (${selectedShift} சேர்)`;
       countInput.disabled = false;
-      hintBox.innerHTML = `இப்போது <strong>${currentWorker}</strong> அவர்களுக்கு <strong>${selectedShift}</strong> மட்டும் எனேபிள் ஆகியுள்ளது.`;
+      hintBox.innerHTML = `தேதி <strong>${currentDate}</strong>: <strong>${currentWorker}</strong> அவர்களுக்கு <strong>${selectedShift}</strong> மட்டும் எனேபிள் ஆகியுள்ளது.`;
       hintBox.style.color = "#00f3ff";
       hintBox.style.borderColor = "rgba(0, 243, 255, 0.35)";
       hintBox.style.background = "rgba(0, 243, 255, 0.08)";
@@ -1341,7 +1663,7 @@
       submitBtn.disabled = true;
       submitBtn.innerText = "🚫 5 ஷிப்டுகளும் முடிந்துவிட்டன";
       countInput.disabled = true;
-      hintBox.innerHTML = `<strong>${currentWorker}</strong> அவர்களுக்கு இன்றைய 5 ஷிப்டுகளும் பதிவு செய்யப்பட்டுவிட்டன. திருத்த வேண்டுமானால் கீழே உள்ள ✏️ பட்டனை அழுத்தவும்.`;
+      hintBox.innerHTML = `<strong>${currentWorker}</strong> அவர்களுக்கு <strong>${currentDate}</strong> தேதியின் 5 ஷிப்டுகளும் பதிவு செய்யப்பட்டுவிட்டன.`;
       hintBox.style.color = "#ff80bf";
       hintBox.style.borderColor = "rgba(255, 0, 127, 0.4)";
       hintBox.style.background = "rgba(255, 0, 127, 0.12)";
@@ -1379,7 +1701,8 @@
       date: dateVal,
       worker: worker,
       shift: selectedShift,
-      count: countVal
+      count: countVal,
+      addedBy: currentUser ? currentUser.name : "Admin"
     });
 
     document.getElementById("countInput").value = "";
@@ -1429,10 +1752,12 @@
     }
   }
 
-  function clearAllEntries() {
-    if (entries.length === 0) return;
-    if (confirm("அனைத்து உரியல் பதிவுகளையும் அழிக்க வேண்டுமா?")) {
-      entries = [];
+  function clearSelectedDateEntries() {
+    const selectedDate = dateInput.value;
+    const filtered = entries.filter(e => e.date === selectedDate);
+    if (filtered.length === 0) return;
+    if (confirm(`${selectedDate} தேதியின் அனைத்து உரியல் பதிவுகளையும் அழிக்க வேண்டுமா?`)) {
+      entries = entries.filter(e => e.date !== selectedDate);
       saveAndRender();
     }
   }
@@ -1441,11 +1766,18 @@
     localStorage.setItem("coconut_entries", JSON.stringify(entries));
     renderTable();
     updateSequentialShiftState();
+    pushToCloud();
   }
 
   function renderTable() {
+    const selectedDate = dateInput.value;
+    document.getElementById("selectedDateLabel").innerText = selectedDate;
+
+    // Show ONLY entries matching the selected date
+    const dateEntries = entries.filter(item => item.date === selectedDate);
+
     const tbody = document.getElementById("entriesBody");
-    let grandTotal = 0;
+    let dateTotal = 0;
     const shiftTotals = {
       "காலை (Shift 1)": 0,
       "மதியம் (Shift 2)": 0,
@@ -1454,34 +1786,41 @@
       "சிறப்பு (Shift 5)": 0
     };
 
-    tbody.innerHTML = entries.map((item, index) => {
-      grandTotal += item.count;
-      if (shiftTotals[item.shift] !== undefined) {
-        shiftTotals[item.shift] += item.count;
-      }
-      return `
-        <tr>
-          <td style="color:#94a3b8;">${index + 1}</td>
-          <td><strong style="color:#fff;">${item.worker}</strong><br><small style="color:#94a3b8">${item.date}</small></td>
-          <td style="color:#e2e8f0;">${item.shift}</td>
-          <td class="num-col">${item.count.toLocaleString('en-IN')}</td>
-          <td>
-            <div class="action-btns">
-              <button class="edit-btn" title="திருத்து" onclick="openEditEntryModal(${item.id})">✏️</button>
-              <button class="del-btn" title="அழி" onclick="deleteEntry(${item.id})">✕</button>
-            </div>
-          </td>
-        </tr>
-      `;
-    }).join("");
+    if (dateEntries.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--text-muted); padding: 18px;">${selectedDate} தேதியில் இன்னும் பதிவுகள் இல்லை (Fresh).</td></tr>`;
+    } else {
+      tbody.innerHTML = dateEntries.map((item, index) => {
+        dateTotal += item.count;
+        if (shiftTotals[item.shift] !== undefined) {
+          shiftTotals[item.shift] += item.count;
+        }
+        return `
+          <tr>
+            <td style="color:#94a3b8;">${index + 1}</td>
+            <td>
+              <strong style="color:#fff;">${item.worker}</strong><br>
+              <span class="badge-author">✍️ ${item.addedBy || 'Admin'}</span>
+            </td>
+            <td style="color:#e2e8f0;">${item.shift}</td>
+            <td class="num-col">${item.count.toLocaleString('en-IN')}</td>
+            <td>
+              <div class="action-btns">
+                <button class="edit-btn" title="திருத்து" onclick="openEditEntryModal(${item.id})">✏️</button>
+                <button class="del-btn" title="அழி" onclick="deleteEntry(${item.id})">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
 
-    currentGrandTotal = grandTotal;
-    document.getElementById("entryCount").innerText = entries.length;
-    document.getElementById("tableTotal").innerText = grandTotal.toLocaleString('en-IN');
+    currentDateGrandTotal = dateTotal;
+    document.getElementById("entryCount").innerText = dateEntries.length;
+    document.getElementById("tableTotal").innerText = dateTotal.toLocaleString('en-IN');
 
     if (activeSection === "uriyal") {
-      document.getElementById("bottomTotalLabel").innerText = "மொத்த உரித்த காய்கள் (Uriyal Total)";
-      document.getElementById("grandTotal").innerText = grandTotal.toLocaleString('en-IN');
+      document.getElementById("bottomTotalLabel").innerText = `${selectedDate} மொத்த உரியல் காய்கள்`;
+      document.getElementById("grandTotal").innerText = dateTotal.toLocaleString('en-IN');
     }
 
     const summaryDiv = document.getElementById("shiftSummary");
@@ -1506,7 +1845,7 @@
   }
 
   function fillGrandTotalToCalc() {
-    document.getElementById("calcNum1").value = currentGrandTotal;
+    document.getElementById("calcNum1").value = currentDateGrandTotal;
     calculateMultiply();
     document.getElementById("calcNum2").focus();
   }
@@ -1567,10 +1906,75 @@
     localStorage.setItem("coconut_workers_100", JSON.stringify(workers));
     renderWorkerDropdown();
     updateSequentialShiftState();
+    pushToCloud();
     closeWorkerModal();
   }
 
-  /* ================= 4. COCONUT CUTTING SECTION (காய் வெட்டு) ================= */
+  /* ================= 5. 📊 DASHBOARD SECTION ================= */
+  function renderDashboard() {
+    const selectedDate = dateInput.value;
+    document.getElementById("dashDateDisplay").innerText = selectedDate;
+
+    const dateUriyal = entries.filter(e => e.date === selectedDate);
+    const dateCutting = cuttingEntries.filter(c => c.date === selectedDate);
+    const dateOthers = otherEntries.filter(o => o.date === selectedDate);
+
+    const totalUriyal = dateUriyal.reduce((sum, item) => sum + item.count, 0);
+    const totalCutting = dateCutting.reduce((sum, item) => sum + item.coconuts, 0);
+    const totalOthers = dateOthers.reduce((sum, item) => sum + item.amount, 0);
+
+    document.getElementById("dashTotalUriyal").innerText = totalUriyal.toLocaleString('en-IN');
+    document.getElementById("dashTotalCutting").innerText = totalCutting.toLocaleString('en-IN');
+    document.getElementById("dashTotalOthers").innerText = totalOthers.toLocaleString('en-IN');
+
+    if (activeSection === "dashboard") {
+      document.getElementById("bottomTotalLabel").innerText = `${selectedDate} டேஷ்போர்டு மொத்த உரியல்`;
+      document.getElementById("grandTotal").innerText = totalUriyal.toLocaleString('en-IN');
+    }
+
+    // Aggregate worker-wise summary for the selected date
+    const workerMap = {};
+    dateUriyal.forEach(item => {
+      if (!workerMap[item.worker]) {
+        workerMap[item.worker] = { count: 0, shifts: [] };
+      }
+      workerMap[item.worker].count += item.count;
+      workerMap[item.worker].shifts.push(item.shift.split(" ")[0]);
+    });
+
+    const sortedWorkers = Object.entries(workerMap).sort((a, b) => b[1].count - a[1].count);
+    const summaryTbody = document.getElementById("dashWorkerSummaryBody");
+
+    if (sortedWorkers.length === 0) {
+      summaryTbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--text-muted); padding: 16px;">${selectedDate} தேதியில் உரியல் கணக்கு இல்லை.</td></tr>`;
+    } else {
+      summaryTbody.innerHTML = sortedWorkers.map(([workerName, info], idx) => `
+        <tr>
+          <td style="color:#94a3b8;">${idx + 1}</td>
+          <td><strong style="color:#fff;">${workerName}</strong></td>
+          <td style="font-size:0.82rem; color:#ff80bf;">${info.shifts.join(", ")}</td>
+          <td class="num-col" style="font-size:1.02rem;">${info.count.toLocaleString('en-IN')}</td>
+        </tr>
+      `).join("");
+    }
+
+    // All live entries feed on selected date
+    const feedTbody = document.getElementById("dashAllEntriesBody");
+    if (dateUriyal.length === 0) {
+      feedTbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--text-muted); padding: 16px;">பதிவுகள் இல்லை.</td></tr>`;
+    } else {
+      feedTbody.innerHTML = [...dateUriyal].reverse().map(item => `
+        <tr>
+          <td><strong style="color:#fff;">${item.worker}</strong></td>
+          <td style="font-size:0.82rem; color:#e2e8f0;">${item.shift}</td>
+          <td><span class="badge-author">${item.addedBy || 'Admin'}</span></td>
+          <td class="num-col">${item.count.toLocaleString('en-IN')}</td>
+        </tr>
+      `).join("");
+    }
+  }
+
+  /* ================= 6. COCONUT CUTTING SECTION (DATE-WISE) ================= */
   let cuttingEntries = JSON.parse(localStorage.getItem("vrs_cutting_entries")) || [];
 
   function addCuttingEntry() {
@@ -1590,7 +1994,8 @@
       name,
       trees,
       coconuts,
-      block
+      block,
+      addedBy: currentUser ? currentUser.name : "Admin"
     });
 
     localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries));
@@ -1599,6 +2004,7 @@
     document.getElementById("cutCoconuts").value = "";
     document.getElementById("cutBlock").value = "";
     renderCuttingTable();
+    pushToCloud();
   }
 
   function deleteCuttingEntry(id) {
@@ -1606,42 +2012,52 @@
       cuttingEntries = cuttingEntries.filter(i => i.id !== id);
       localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries));
       renderCuttingTable();
+      pushToCloud();
     }
   }
 
-  function clearAllCutting() {
-    if (cuttingEntries.length && confirm("அனைத்து காய் வெட்டு பதிவுகளையும் அழிக்க வேண்டுமா?")) {
-      cuttingEntries = [];
+  function clearSelectedDateCutting() {
+    const selectedDate = dateInput.value;
+    const filtered = cuttingEntries.filter(i => i.date === selectedDate);
+    if (filtered.length && confirm(`${selectedDate} தேதியின் அனைத்து காய் வெட்டு பதிவுகளையும் அழிக்க வேண்டுமா?`)) {
+      cuttingEntries = cuttingEntries.filter(i => i.date !== selectedDate);
       localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries));
       renderCuttingTable();
+      pushToCloud();
     }
   }
 
   function renderCuttingTable() {
+    const selectedDate = dateInput.value;
+    const dateCutting = cuttingEntries.filter(i => i.date === selectedDate);
     const tbody = document.getElementById("cuttingBody");
     let totalCuts = 0;
 
-    tbody.innerHTML = cuttingEntries.map((item, idx) => {
-      totalCuts += item.coconuts;
-      return `
-        <tr>
-          <td style="color:#94a3b8;">${idx + 1}</td>
-          <td><strong style="color:#fff;">${item.name}</strong><br><small style="color:#94a3b8;">${item.date} • ${item.block}</small></td>
-          <td class="num-col" style="color:#ff80bf;">${item.trees}</td>
-          <td class="num-col">${item.coconuts.toLocaleString('en-IN')}</td>
-          <td style="text-align:right;"><button class="del-btn" onclick="deleteCuttingEntry(${item.id})">✕</button></td>
-        </tr>
-      `;
-    }).join("");
+    if (dateCutting.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--text-muted); padding: 16px;">${selectedDate} தேதியில் காய் வெட்டு பதிவுகள் இல்லை.</td></tr>`;
+    } else {
+      tbody.innerHTML = dateCutting.map((item, idx) => {
+        totalCuts += item.coconuts;
+        return `
+          <tr>
+            <td style="color:#94a3b8;">${idx + 1}</td>
+            <td><strong style="color:#fff;">${item.name}</strong><br><small style="color:#94a3b8;">${item.block} • ✍️ ${item.addedBy || 'Admin'}</small></td>
+            <td class="num-col" style="color:#ff80bf;">${item.trees}</td>
+            <td class="num-col">${item.coconuts.toLocaleString('en-IN')}</td>
+            <td style="text-align:right;"><button class="del-btn" onclick="deleteCuttingEntry(${item.id})">✕</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
 
-    document.getElementById("cutEntryCount").innerText = cuttingEntries.length;
+    document.getElementById("cutEntryCount").innerText = dateCutting.length;
     if (activeSection === "cutting") {
-      document.getElementById("bottomTotalLabel").innerText = "மொத்த வெட்டிய காய்கள் (Cutting Total)";
+      document.getElementById("bottomTotalLabel").innerText = `${selectedDate} மொத்த வெட்டு காய்கள்`;
       document.getElementById("grandTotal").innerText = totalCuts.toLocaleString('en-IN');
     }
   }
 
-  /* ================= 5. OTHERS SECTION (அதர்ஸ்) ================= */
+  /* ================= 7. OTHERS SECTION (DATE-WISE) ================= */
   let otherEntries = JSON.parse(localStorage.getItem("vrs_other_entries")) || [];
 
   function addOtherEntry() {
@@ -1659,13 +2075,15 @@
       date: dateInput.value,
       workType,
       note,
-      amount
+      amount,
+      addedBy: currentUser ? currentUser.name : "Admin"
     });
 
     localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries));
     document.getElementById("otherPersonNote").value = "";
     document.getElementById("otherAmount").value = "";
     renderOthersTable();
+    pushToCloud();
   }
 
   function deleteOtherEntry(id) {
@@ -1673,63 +2091,75 @@
       otherEntries = otherEntries.filter(i => i.id !== id);
       localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries));
       renderOthersTable();
+      pushToCloud();
     }
   }
 
-  function clearAllOthers() {
-    if (otherEntries.length && confirm("அனைத்து அதர்ஸ் பதிவுகளையும் அழிக்க வேண்டுமா?")) {
-      otherEntries = [];
+  function clearSelectedDateOthers() {
+    const selectedDate = dateInput.value;
+    const filtered = otherEntries.filter(i => i.date === selectedDate);
+    if (filtered.length && confirm(`${selectedDate} தேதியின் அனைத்து அதர்ஸ் பதிவுகளையும் அழிக்க வேண்டுமா?`)) {
+      otherEntries = otherEntries.filter(i => i.date !== selectedDate);
       localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries));
       renderOthersTable();
+      pushToCloud();
     }
   }
 
   function renderOthersTable() {
+    const selectedDate = dateInput.value;
+    const dateOthers = otherEntries.filter(i => i.date === selectedDate);
     const tbody = document.getElementById("othersBody");
     let totalOthers = 0;
 
-    tbody.innerHTML = otherEntries.map((item, idx) => {
-      totalOthers += item.amount;
-      return `
-        <tr>
-          <td style="color:#94a3b8;">${idx + 1}</td>
-          <td><strong style="color:#fff;">${item.workType}</strong><br><small style="color:#94a3b8;">${item.date} • ${item.note}</small></td>
-          <td class="num-col">${item.amount.toLocaleString('en-IN')}</td>
-          <td style="text-align:right;"><button class="del-btn" onclick="deleteOtherEntry(${item.id})">✕</button></td>
-        </tr>
-      `;
-    }).join("");
+    if (dateOthers.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--text-muted); padding: 16px;">${selectedDate} தேதியில் அதர்ஸ் பதிவுகள் இல்லை.</td></tr>`;
+    } else {
+      tbody.innerHTML = dateOthers.map((item, idx) => {
+        totalOthers += item.amount;
+        return `
+          <tr>
+            <td style="color:#94a3b8;">${idx + 1}</td>
+            <td><strong style="color:#fff;">${item.workType}</strong><br><small style="color:#94a3b8;">${item.note} • ✍️ ${item.addedBy || 'Admin'}</small></td>
+            <td class="num-col">${item.amount.toLocaleString('en-IN')}</td>
+            <td style="text-align:right;"><button class="del-btn" onclick="deleteOtherEntry(${item.id})">✕</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
 
-    document.getElementById("otherEntryCount").innerText = otherEntries.length;
+    document.getElementById("otherEntryCount").innerText = dateOthers.length;
     if (activeSection === "others") {
-      document.getElementById("bottomTotalLabel").innerText = "அதர்ஸ் மொத்தம் (Others Total)";
+      document.getElementById("bottomTotalLabel").innerText = `${selectedDate} அதர்ஸ் மொத்தம்`;
       document.getElementById("grandTotal").innerText = totalOthers.toLocaleString('en-IN');
     }
   }
 
-  /* ================= 6. EXCEL EXPORT PER ACTIVE SECTION ================= */
+  /* ================= 8. EXCEL EXPORT PER ACTIVE SECTION (SELECTED DATE) ================= */
   function exportActiveSectionExcel() {
-    const fileDate = dateInput.value || "Report";
+    const fileDate = dateInput.value || getTodayISO();
     let csvContent = "\uFEFF";
 
-    if (activeSection === "uriyal") {
-      if (entries.length === 0) return alert("சேமிப்பதற்கு எந்த உரியல் பதிவும் இல்லை!");
-      csvContent += "VRS COCONUT FARMS - தேங்காய் உரிப்பு கணக்கு\n";
-      csvContent += "வ.எண்,தேதி,உரியல் பெயர்,ஷிப்ட்,காய்கள் எண்ணிக்கை\n";
+    if (activeSection === "uriyal" || activeSection === "dashboard") {
+      const dateEntries = entries.filter(e => e.date === fileDate);
+      if (dateEntries.length === 0) return alert(`${fileDate} தேதியில் சேமிப்பதற்கு உரியல் பதிவு இல்லை!`);
+      csvContent += `VRS COCONUT FARMS - தேங்காய் உரிப்பு கணக்கு (${fileDate})\n`;
+      csvContent += "வ.எண்,தேதி,உரியல் பெயர்,ஷிப்ட்,காய்கள் எண்ணிக்கை,பதிவு செய்தவர்\n";
       let total = 0;
-      entries.forEach((item, idx) => {
+      dateEntries.forEach((item, idx) => {
         total += item.count;
-        csvContent += `${idx + 1},${item.date},"${item.worker}","${item.shift}",${item.count}\n`;
+        csvContent += `${idx + 1},${item.date},"${item.worker}","${item.shift}",${item.count},"${item.addedBy || 'Admin'}"\n`;
       });
-      csvContent += `,,,மொத்த காய்கள் (Total),${total}\n`;
+      csvContent += `,,,மொத்த காய்கள் (Total),${total},\n`;
       downloadCSV(csvContent, `VRS_Uriyal_${fileDate}.csv`);
 
     } else if (activeSection === "cutting") {
-      if (cuttingEntries.length === 0) return alert("சேமிப்பதற்கு எந்த காய் வெட்டு பதிவும் இல்லை!");
-      csvContent += "VRS COCONUT FARMS - தேங்காய் வெட்டு கணக்கு\n";
+      const dateCutting = cuttingEntries.filter(c => c.date === fileDate);
+      if (dateCutting.length === 0) return alert(`${fileDate} தேதியில் காய் வெட்டு பதிவு இல்லை!`);
+      csvContent += `VRS COCONUT FARMS - தேங்காய் வெட்டு கணக்கு (${fileDate})\n`;
       csvContent += "வ.எண்,தேதி,வெட்டு ஆள் பெயர்,தோட்டம்/பகுதி,மரங்கள்,காய்கள்\n";
       let total = 0;
-      cuttingEntries.forEach((item, idx) => {
+      dateCutting.forEach((item, idx) => {
         total += item.coconuts;
         csvContent += `${idx + 1},${item.date},"${item.name}","${item.block}",${item.trees},${item.coconuts}\n`;
       });
@@ -1737,11 +2167,12 @@
       downloadCSV(csvContent, `VRS_Cutting_${fileDate}.csv`);
 
     } else if (activeSection === "others") {
-      if (otherEntries.length === 0) return alert("சேமிப்பதற்கு எந்த அதர்ஸ் பதிவும் இல்லை!");
-      csvContent += "VRS COCONUT FARMS - அதர்ஸ் (இதர கணக்குகள்)\n";
+      const dateOthers = otherEntries.filter(o => o.date === fileDate);
+      if (dateOthers.length === 0) return alert(`${fileDate} தேதியில் அதர்ஸ் பதிவு இல்லை!`);
+      csvContent += `VRS COCONUT FARMS - அதர்ஸ் கணக்கு (${fileDate})\n`;
       csvContent += "வ.எண்,தேதி,பணி வகை,விவரம்,தொகை/அளவு\n";
       let total = 0;
-      otherEntries.forEach((item, idx) => {
+      dateOthers.forEach((item, idx) => {
         total += item.amount;
         csvContent += `${idx + 1},${item.date},"${item.workType}","${item.note}",${item.amount}\n`;
       });
@@ -1766,7 +2197,6 @@
   renderTable();
   updateSequentialShiftState();
 
-  // Check if user is already logged in
   const activeSession = JSON.parse(localStorage.getItem("vrs_current_session"));
   if (activeSession && getAllowedNumbers().includes(activeSession.mobile)) {
     enterApp(activeSession);
