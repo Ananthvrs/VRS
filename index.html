@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VRS COCONUT FARMS - பண்ணை மேலாண்மை</title>
   <script>
-    // Sign In / Sign Up தாவல்களை உடனடியாக மாற்றும் கோடு (எந்தப் பிழையும் இல்லாமல்)
+    // Sign In / Sign Up தாவல்களை உடனடியாக மாற்றும் கோடு
     function switchAuthTab(tab) {
       var msg = document.getElementById("authMsgBox");
       if (msg) msg.className = "auth-msg";
@@ -364,24 +364,6 @@
       font-size: 1.35rem;
       color: #fff;
       text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
-    }
-
-    /* Embedded Vehicle Account Iframe */
-    .vehicle-frame-wrap {
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1.5px solid var(--neon-blue);
-      box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
-      background: #f8f7f2;
-    }
-
-    .vehicle-frame {
-      width: 100%;
-      height: 82vh;
-      min-height: 680px;
-      border: none;
-      display: block;
-      background: #f8f7f2;
     }
 
     /* Mini Multiplication Calculator Box */
@@ -795,6 +777,43 @@
       margin-top: 2px;
     }
 
+    /* Vehicle Master List Modal Tabs */
+    .veh-modal-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .veh-modal-tab {
+      padding: 9px 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      background: #080910;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .veh-modal-tab.active {
+      background: var(--neon-blue-dim);
+      border-color: var(--neon-blue);
+      color: var(--neon-blue);
+    }
+
+    .veh-master-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #080910;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
     @media (max-width: 520px) {
       .brand-titles h1 { font-size: 1.05rem; }
       .worker-list-edit, .grid-2 { grid-template-columns: 1fr; }
@@ -1125,17 +1144,26 @@
     </div>
   </div>
 
-  <!-- ================= SECTION D: 🚚 தேங்காய் வண்டி கணக்கு (DIRECT NATIVE APP) ================= -->
+  <!-- ================= SECTION D: 🚚 தேங்காய் வண்டி கணக்கு (WITH EDIT OPTIONS) ================= -->
   <div id="sectionVehicle" class="hidden">
     <div class="card">
-      <h3 style="margin-top:0; color: var(--neon-blue);">🚚 தேங்காய் வண்டி கணக்கு</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <h3 style="margin:0; color: var(--neon-blue);">🚚 தேங்காய் வண்டி கணக்கு</h3>
+        <button type="button" class="btn btn-neon-outline" style="padding:6px 10px; font-size:0.78rem;" onclick="openVehicleMasterModal('vehicles')">
+          ⚙️ வண்டி / லைன் / டிரைவர் திருத்து
+        </button>
+      </div>
+
       <div class="grid-2">
         <div class="form-group">
           <label for="vehLineSelect">லைன் (Line):</label>
           <select id="vehLineSelect"></select>
         </div>
         <div class="form-group">
-          <label for="vehNumSelect">வண்டி நம்பர் (Vehicle):</label>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+            <label for="vehNumSelect" style="margin:0;">வண்டி நம்பர் (Vehicle):</label>
+            <button type="button" onclick="openVehicleMasterModal('vehicles')" style="background:none; border:none; color:#ff66b2; font-size:0.78rem; font-weight:700; cursor:pointer; padding:0;">✏️ திருத்து</button>
+          </div>
           <select id="vehNumSelect"></select>
         </div>
       </div>
@@ -1237,6 +1265,29 @@
 </div>
 
 <!-- ==================== MODALS ==================== -->
+
+<!-- Modal: Edit Vehicle Numbers / Lines / Drivers -->
+<div class="modal" id="vehicleMasterModal">
+  <div class="modal-content" style="max-width: 480px;">
+    <h3 style="margin-top:0; color: var(--neon-blue);">⚙️ வண்டி நம்பர் / லைன் / டிரைவர் திருத்து</h3>
+    <div class="veh-modal-tabs">
+      <button type="button" class="veh-modal-tab active" id="vmTabVehicles" onclick="switchVehicleMasterTab('vehicles')">🚚 வண்டி நம்பர்</button>
+      <button type="button" class="veh-modal-tab" id="vmTabLines" onclick="switchVehicleMasterTab('lines')">📍 லைன்</button>
+      <button type="button" class="veh-modal-tab" id="vmTabDrivers" onclick="switchVehicleMasterTab('drivers')">👤 டிரைவர்</button>
+    </div>
+
+    <div style="display:flex; gap:8px; margin-bottom:12px;">
+      <input type="text" id="newVehMasterInput" placeholder="புதிய வண்டி நம்பர் (உதா: TN 33 XY 9999)" style="padding:10px;" />
+      <button type="button" class="btn btn-use-calc" style="white-space:nowrap; padding:0 16px;" onclick="addVehicleMasterItem()">+ சேர்</button>
+    </div>
+
+    <div id="vehicleMasterListContainer" style="max-height:48vh; overflow-y:auto; padding-right:4px;"></div>
+
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button type="button" class="btn btn-clear-calc" style="width:100%;" onclick="closeVehicleMasterModal()">மூடு</button>
+    </div>
+  </div>
+</div>
 
 <div class="modal" id="allowedNumbersModal">
   <div class="modal-content">
@@ -1980,19 +2031,114 @@
     }
   }
 
-  /* ================= 7. 🚚 VEHICLE ACCOUNT SECTION (DIRECT NATIVE) ================= */
+  /* ================= 7. 🚚 VEHICLE ACCOUNT SECTION (WITH EDITABLE LISTS) ================= */
   const DEFAULT_LINES = ["கிழக்கு லைன்", "மேற்கு விஜி லைன்", "மேற்கு சேகர் லைன்", "மேற்கு ஜெகநாதன் லைன்", "அக்கரை லைன்"];
   const DEFAULT_VEHICLES = ["TN 33 AB 1234", "TN 33 CD 5678", "TN 33 EF 9012"];
   const DEFAULT_DRIVERS = ["கண்ணன்", "ராஜாங்கம்", "ரவி", "சரத்குமார்", "சின்னத்தம்பி", "வேலுச்சாமி", "முத்துச்சாமி", "பெரியசாமி"];
 
-  let vehicleEntries = [];
-  try { vehicleEntries = JSON.parse(localStorage.getItem("vrs_vehicle_entries")) || []; } catch (e) { vehicleEntries = []; }
+  let vehMasterLists = {
+    lines: [...DEFAULT_LINES],
+    vehicles: [...DEFAULT_VEHICLES],
+    drivers: [...DEFAULT_DRIVERS]
+  };
+  try {
+    const savedMaster = JSON.parse(localStorage.getItem("vrs_veh_master_lists"));
+    if (savedMaster) {
+      if (Array.isArray(savedMaster.lines) && savedMaster.lines.length) vehMasterLists.lines = savedMaster.lines;
+      if (Array.isArray(savedMaster.vehicles) && savedMaster.vehicles.length) vehMasterLists.vehicles = savedMaster.vehicles;
+      if (Array.isArray(savedMaster.drivers) && savedMaster.drivers.length) vehMasterLists.drivers = savedMaster.drivers;
+    }
+  } catch (e) {}
+
+  let activeVehMasterTab = "vehicles";
+
+  function saveVehMasterLists() {
+    try { localStorage.setItem("vrs_veh_master_lists", JSON.stringify(vehMasterLists)); } catch (e) {}
+    populateVehicleDropdowns();
+  }
 
   function populateVehicleDropdowns() {
-    document.getElementById("vehLineSelect").innerHTML = DEFAULT_LINES.map(x => `<option value="${x}">${x}</option>`).join("");
-    document.getElementById("vehNumSelect").innerHTML = DEFAULT_VEHICLES.map(x => `<option value="${x}">${x}</option>`).join("");
-    document.getElementById("vehDriverSelect").innerHTML = DEFAULT_DRIVERS.map(x => `<option value="${x}">${x}</option>`).join("");
+    document.getElementById("vehLineSelect").innerHTML = vehMasterLists.lines.map(x => `<option value="${x}">${x}</option>`).join("");
+    document.getElementById("vehNumSelect").innerHTML = vehMasterLists.vehicles.map(x => `<option value="${x}">${x}</option>`).join("");
+    document.getElementById("vehDriverSelect").innerHTML = vehMasterLists.drivers.map(x => `<option value="${x}">${x}</option>`).join("");
   }
+
+  function openVehicleMasterModal(tab = "vehicles") {
+    switchVehicleMasterTab(tab);
+    document.getElementById("vehicleMasterModal").style.display = "block";
+  }
+
+  function closeVehicleMasterModal() {
+    document.getElementById("vehicleMasterModal").style.display = "none";
+  }
+
+  function switchVehicleMasterTab(tab) {
+    activeVehMasterTab = tab;
+    document.getElementById("vmTabVehicles").classList.toggle("active", tab === "vehicles");
+    document.getElementById("vmTabLines").classList.toggle("active", tab === "lines");
+    document.getElementById("vmTabDrivers").classList.toggle("active", tab === "drivers");
+
+    const ph = {
+      vehicles: "புதிய வண்டி நம்பர் (உதா: TN 33 XY 9999)",
+      lines: "புதிய லைன் பெயர் (உதா: தெற்கு லைன்)",
+      drivers: "புதிய டிரைவர் பெயர்"
+    };
+    document.getElementById("newVehMasterInput").placeholder = ph[tab];
+    document.getElementById("newVehMasterInput").value = "";
+    renderVehicleMasterList();
+  }
+
+  function renderVehicleMasterList() {
+    const items = vehMasterLists[activeVehMasterTab] || [];
+    const container = document.getElementById("vehicleMasterListContainer");
+    if (items.length === 0) {
+      container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:0.85rem;">பட்டியல் காலியாக உள்ளது.</p>`;
+      return;
+    }
+    container.innerHTML = items.map((val, idx) => `
+      <div class="veh-master-row">
+        <span style="color:#fff; font-weight:600; font-size:0.9rem;">${idx + 1}. ${val}</span>
+        <div class="action-btns">
+          <button type="button" class="edit-btn" onclick="editVehicleMasterItem(${idx})">✏️</button>
+          <button type="button" class="del-btn" onclick="deleteVehicleMasterItem(${idx})">✕</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function addVehicleMasterItem() {
+    const inp = document.getElementById("newVehMasterInput");
+    const val = inp.value.trim();
+    if (!val) return alert("தயவுசெய்து பெயர் அல்லது வண்டி நம்பரை உள்ளிடவும்!");
+    if (vehMasterLists[activeVehMasterTab].includes(val)) return alert("இது ஏற்கனவே பட்டியலில் உள்ளது!");
+    vehMasterLists[activeVehMasterTab].push(val);
+    inp.value = "";
+    saveVehMasterLists();
+    renderVehicleMasterList();
+  }
+
+  function editVehicleMasterItem(idx) {
+    const oldVal = vehMasterLists[activeVehMasterTab][idx];
+    const newVal = prompt("புதிய மதிப்பை உள்ளிடவும்:", oldVal);
+    if (newVal === null) return;
+    const trimmed = newVal.trim();
+    if (!trimmed) return alert("மதிப்பு காலியாக இருக்கக் கூடாது!");
+    vehMasterLists[activeVehMasterTab][idx] = trimmed;
+    saveVehMasterLists();
+    renderVehicleMasterList();
+  }
+
+  function deleteVehicleMasterItem(idx) {
+    const target = vehMasterLists[activeVehMasterTab][idx];
+    if (confirm(`"${target}" என்பதை நீக்க வேண்டுமா?`)) {
+      vehMasterLists[activeVehMasterTab].splice(idx, 1);
+      saveVehMasterLists();
+      renderVehicleMasterList();
+    }
+  }
+
+  let vehicleEntries = [];
+  try { vehicleEntries = JSON.parse(localStorage.getItem("vrs_vehicle_entries")) || []; } catch (e) { vehicleEntries = []; }
 
   function addVehicleEntry() {
     const line = document.getElementById("vehLineSelect").value;
