@@ -819,7 +819,7 @@
     <form id="signInForm" onsubmit="handleSignIn(event)">
       <div class="form-group">
         <label for="loginMobile">மொபைல் எண் (10 இலக்கங்கள்):</label>
-        <input type="tel" id="loginMobile" placeholder="உதா: 9095799951" maxlength="10" required />
+        <input type="tel" id="loginMobile" placeholder="உதா: 9095799951" maxlength="15" required />
       </div>
       <div class="form-group">
         <label for="loginPassword">பாஸ்வேர்ட் (Password):</label>
@@ -836,13 +836,13 @@
       </div>
       <div class="form-group">
         <label for="regMobile">அனுமதிக்கப்பட்ட மொபைல் எண் (20 எண்களில் ஒன்று):</label>
-        <input type="tel" id="regMobile" placeholder="10 இலக்க மொபைல் எண்" maxlength="10" required />
+        <input type="tel" id="regMobile" placeholder="10 இலக்க மொபைல் எண் (உதா: 9095799951)" maxlength="15" required />
       </div>
       <div class="form-group">
         <label for="regPassword">புதிய பாஸ்வேர்ட் (Password):</label>
         <input type="password" id="regPassword" placeholder="குறைந்தது 4 எழுத்துக்கள்" minlength="4" required />
       </div>
-      <button type="submit" class="btn btn-primary">✅ கணக்கு உருவாக்கு (Sign Up)</button>
+      <button type="submit" class="btn btn-primary">✅ கணக்கு உருவாக்கி உள்ளே செல் (Sign Up)</button>
     </form>
 
     <div style="margin-top: 16px; text-align: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 12px;">
@@ -888,7 +888,7 @@
         </div>
       </div>
 
-      <!-- 5 MAIN MENU SECTIONS (INCLUDING NEW தேங்காய் வண்டி கணக்கு) -->
+      <!-- 5 MAIN MENU SECTIONS -->
       <div class="main-menu">
         <button type="button" class="menu-btn active" id="menuUriyal" onclick="switchSection('uriyal')">🥥 உரியல்</button>
         <button type="button" class="menu-btn" id="menuDashboard" onclick="switchSection('dashboard')">📊 டேஷ்போர்டு</button>
@@ -912,7 +912,6 @@
 
   <!-- ================= SECTION A: உரியல் (DATE-WISE FRESH VIEW) ================= -->
   <div id="sectionUriyal">
-    <!-- Mini Multiplication Calculator -->
     <div class="calc-card">
       <div class="calc-title">
         <span>🧮 பெருக்கல் கால்குலேட்டர் (Multiply)</span>
@@ -931,7 +930,6 @@
       </div>
     </div>
 
-    <!-- Entry Card -->
     <div class="card">
       <div class="form-group">
         <label for="workerSelect">1. உரியல் நபர் பெயர் (100 பேர்):</label>
@@ -965,10 +963,8 @@
       <button type="button" class="btn btn-primary" id="submitEntryBtn" onclick="addEntry()">✅ ஓகே (கணக்கில் சேர்)</button>
     </div>
 
-    <!-- Shift Breakdown (Selected Date Only) -->
     <div class="shift-summary" id="shiftSummary"></div>
 
-    <!-- Entries Table (Selected Date Only) -->
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <strong style="color: var(--neon-blue);"><span id="selectedDateLabel"></span> பதிவுகள் (<span id="entryCount">0</span>)</strong>
@@ -1022,7 +1018,6 @@
       </div>
     </div>
 
-    <!-- Worker-wise Uriyal Summary on Dashboard -->
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <strong style="color: var(--neon-blue);">👥 யார் யார் எவ்வளவு உரித்துள்ளார்கள் (நபர் வாரியாக)</strong>
@@ -1042,7 +1037,6 @@
       </div>
     </div>
 
-    <!-- Recent Live Entries Across All 20 Members -->
     <div class="card">
       <strong style="color: #ff80bf; display:block; margin-bottom:10px;">🕒 இன்றைய நேரடிப் பதிவுகள் (20 உறுப்பினர்கள் Sync)</strong>
       <div class="table-wrap">
@@ -1176,7 +1170,6 @@
 
 <!-- ==================== MODALS ==================== -->
 
-<!-- Modal: Manage 20 Allowed Mobile Numbers -->
 <div class="modal" id="allowedNumbersModal">
   <div class="modal-content">
     <h3 style="margin-top:0; color: var(--neon-blue);">🔑 அனுமதிக்கப்பட்ட 20 மொபைல் எண்கள்</h3>
@@ -1191,7 +1184,6 @@
   </div>
 </div>
 
-<!-- Modal: Cloud Sync Setup (20 Members Live Sync) -->
 <div class="modal" id="cloudSyncModal">
   <div class="modal-content">
     <h3 style="margin-top:0; color: var(--neon-blue);">☁️ 20 பேருக்கும் நேரடி டேட்டா ஒத்திசைவு (Live Sync)</h3>
@@ -1209,7 +1201,6 @@
   </div>
 </div>
 
-<!-- Modal to Edit 100 Worker Names -->
 <div class="modal" id="workerModal">
   <div class="modal-content">
     <h3 style="margin-top:0; color: var(--neon-blue);">100 உரியல் நபர்களின் பெயர்கள்</h3>
@@ -1223,7 +1214,6 @@
   </div>
 </div>
 
-<!-- Modal to Edit an Existing Uriyal Entry -->
 <div class="modal" id="editEntryModal">
   <div class="modal-content" style="max-width: 440px;">
     <h3 style="margin-top:0; color: var(--neon-blue);">✏️ பதிவைத் திருத்து (Edit Entry)</h3>
@@ -1872,7 +1862,8 @@
   const DEFAULT_CLOUD_URL = ""; 
 
   function getCloudUrl() {
-    return localStorage.getItem("vrs_cloud_script_url") || DEFAULT_CLOUD_URL;
+    try { return localStorage.getItem("vrs_cloud_script_url") || DEFAULT_CLOUD_URL; }
+    catch (e) { return DEFAULT_CLOUD_URL; }
   }
 
   function openCloudSyncModal() {
@@ -1886,7 +1877,7 @@
 
   function saveCloudScriptUrl() {
     const url = document.getElementById("cloudScriptUrlInput").value.trim();
-    localStorage.setItem("vrs_cloud_script_url", url);
+    try { localStorage.setItem("vrs_cloud_script_url", url); } catch (e) {}
     closeCloudSyncModal();
     if (url) syncFromCloud(true);
     else updateSyncBadge("offline");
@@ -1972,7 +1963,7 @@
     }
   }, 15000);
 
-  /* ================= 2. AUTHENTICATION & 20 ALLOWED NUMBERS LOGIC ================= */
+  /* ================= 2. AUTHENTICATION & 20 ALLOWED NUMBERS (FIXED) ================= */
   const DEFAULT_ALLOWED_NUMBERS = [
     "9095799951", "9876543202", "9876543203", "9876543204", "9876543205",
     "9876543206", "9876543207", "9876543208", "9876543209", "9876543210",
@@ -1980,21 +1971,30 @@
     "9876543216", "9876543217", "9876543218", "9876543219", "9876543220"
   ];
 
+  function cleanMobile(val) {
+    const digits = String(val || "").replace(/\D/g, "");
+    return digits.length > 10 ? digits.slice(-10) : digits;
+  }
+
   function getAllowedNumbers() {
-    let saved = JSON.parse(localStorage.getItem("vrs_allowed_20_mobiles"));
-    if (saved && Array.isArray(saved) && saved.length === 20) {
-      if (!saved.includes("9095799951")) {
-        saved[0] = "9095799951";
+    try {
+      let saved = JSON.parse(localStorage.getItem("vrs_allowed_20_mobiles"));
+      if (saved && Array.isArray(saved) && saved.length === 20) {
+        saved = saved.map(cleanMobile);
+        if (!saved.includes("9095799951")) {
+          saved[0] = "9095799951";
+        }
         localStorage.setItem("vrs_allowed_20_mobiles", JSON.stringify(saved));
+        return saved;
       }
-      return saved;
-    }
-    localStorage.setItem("vrs_allowed_20_mobiles", JSON.stringify(DEFAULT_ALLOWED_NUMBERS));
+    } catch (e) {}
+    try { localStorage.setItem("vrs_allowed_20_mobiles", JSON.stringify(DEFAULT_ALLOWED_NUMBERS)); } catch (e) {}
     return DEFAULT_ALLOWED_NUMBERS;
   }
 
   function getRegisteredUsers() {
-    return JSON.parse(localStorage.getItem("vrs_registered_users")) || {};
+    try { return JSON.parse(localStorage.getItem("vrs_registered_users")) || {}; }
+    catch (e) { return {}; }
   }
 
   function showAuthMsg(text, type) {
@@ -2020,35 +2020,38 @@
 
   function handleSignUp(e) {
     e.preventDefault();
-    const name = document.getElementById("regName").value.trim();
-    const mobile = document.getElementById("regMobile").value.trim().replace(/\D/g, "");
+    const name = document.getElementById("regName").value.trim() || "VRS Member";
+    const mobile = cleanMobile(document.getElementById("regMobile").value);
     const password = document.getElementById("regPassword").value;
 
+    if (mobile.length !== 10) {
+      showAuthMsg("⚠️ சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்!", "error");
+      return;
+    }
+
     if (!getAllowedNumbers().includes(mobile)) {
-      showAuthMsg("🚫 இந்த மொபைல் எண்ணுக்கு அனுமதி இல்லை! VRS நிர்வாகத்தால் அங்கீகரிக்கப்பட்ட 20 எண்கள் மட்டுமே பதிவு செய்ய முடியும்.", "error");
+      showAuthMsg("🚫 இந்த மொபைல் எண்ணுக்கு அனுமதி இல்லை! Admin பட்டியலில் உள்ள 20 எண்கள் மட்டுமே பதிவு செய்ய முடியும்.", "error");
       return;
     }
 
     const users = getRegisteredUsers();
-    if (users[mobile]) {
-      showAuthMsg("⚠️ இந்த மொபைல் எண் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது. தயவுசெய்து Sign In செய்யவும்.", "error");
-      return;
-    }
-
     users[mobile] = { name, mobile, password };
-    localStorage.setItem("vrs_registered_users", JSON.stringify(users));
-    showAuthMsg("✅ கணக்கு வெற்றிகரமாக உருவாக்கப்பட்டது! இப்போது Sign In செய்யவும்.", "success");
-    document.getElementById("loginMobile").value = mobile;
-    setTimeout(() => switchAuthTab("signin"), 1000);
+    try {
+      localStorage.setItem("vrs_registered_users", JSON.stringify(users));
+      localStorage.setItem("vrs_current_session", JSON.stringify(users[mobile]));
+    } catch (err) {}
+
+    showAuthMsg("✅ கணக்கு தயார்! ஆப்பின் உள்ளே செல்கிறது...", "success");
+    setTimeout(() => enterApp(users[mobile]), 300);
   }
 
   function handleSignIn(e) {
     e.preventDefault();
-    const mobile = document.getElementById("loginMobile").value.trim().replace(/\D/g, "");
+    const mobile = cleanMobile(document.getElementById("loginMobile").value);
     const password = document.getElementById("loginPassword").value;
 
     if (!getAllowedNumbers().includes(mobile)) {
-      showAuthMsg("🚫 அனுமதிக்கப்படாத மொபைல் எண்! அங்கீகரிக்கப்பட்ட 20 எண்கள் மட்டுமே உள்நுழைய முடியும்.", "error");
+      showAuthMsg("🚫 அனுமதிக்கப்படாத மொபைல் எண்! அங்கீகரிக்கப்பட்ட 20 எண்களில் ஒன்றை உள்ளிடவும்.", "error");
       return;
     }
 
@@ -2062,7 +2065,7 @@
       return;
     }
 
-    localStorage.setItem("vrs_current_session", JSON.stringify(user));
+    try { localStorage.setItem("vrs_current_session", JSON.stringify(user)); } catch (err) {}
     enterApp(user);
   }
 
@@ -2095,7 +2098,7 @@
 
   function logoutUser() {
     if (confirm("வெளியேற (Logout) வேண்டுமா?")) {
-      localStorage.removeItem("vrs_current_session");
+      try { localStorage.removeItem("vrs_current_session"); } catch (e) {}
       currentUser = null;
       document.getElementById("mainAppScreen").classList.add("hidden");
       document.getElementById("stickyBottomBar").classList.add("hidden");
@@ -2109,7 +2112,7 @@
     document.getElementById("allowedNumbersInputs").innerHTML = allowed.map((num, idx) => `
       <div>
         <small style="color: var(--neon-rose);">எண் ${idx + 1}</small>
-        <input type="tel" id="allowed_num_${idx}" value="${num}" maxlength="10" />
+        <input type="tel" id="allowed_num_${idx}" value="${num}" maxlength="15" />
       </div>
     `).join("");
     document.getElementById("allowedNumbersModal").style.display = "block";
@@ -2122,14 +2125,14 @@
   function saveAllowedNumbers() {
     const updated = [];
     for (let i = 0; i < 20; i++) {
-      const val = document.getElementById(`allowed_num_${i}`).value.trim().replace(/\D/g, "");
+      const val = cleanMobile(document.getElementById(`allowed_num_${i}`).value);
       if (val.length !== 10) {
         alert(`எண் ${i + 1} சரியான 10 இலக்க மொபைல் எண்ணாக இருக்க வேண்டும்!`);
         return;
       }
       updated.push(val);
     }
-    localStorage.setItem("vrs_allowed_20_mobiles", JSON.stringify(updated));
+    try { localStorage.setItem("vrs_allowed_20_mobiles", JSON.stringify(updated)); } catch (e) {}
     alert("✅ 20 அனுமதிக்கப்பட்ட மொபைல் எண்கள் சேமிக்கப்பட்டன!");
     closeAllowedNumbersModal();
   }
@@ -2225,14 +2228,19 @@
   let selectedShift = SHIFTS[0];
 
   function loadWorkers() {
-    const saved100 = JSON.parse(localStorage.getItem("coconut_workers_100"));
-    if (saved100 && Array.isArray(saved100) && saved100.length === TOTAL_WORKERS) return saved100;
-    const saved30 = JSON.parse(localStorage.getItem("coconut_workers_30")) || [];
-    return Array.from({ length: TOTAL_WORKERS }, (_, i) => saved30[i] || `உரியல் ${i + 1}`);
+    try {
+      const saved100 = JSON.parse(localStorage.getItem("coconut_workers_100"));
+      if (saved100 && Array.isArray(saved100) && saved100.length === TOTAL_WORKERS) return saved100;
+      const saved30 = JSON.parse(localStorage.getItem("coconut_workers_30")) || [];
+      return Array.from({ length: TOTAL_WORKERS }, (_, i) => saved30[i] || `உரியல் ${i + 1}`);
+    } catch (e) {
+      return Array.from({ length: TOTAL_WORKERS }, (_, i) => `உரியல் ${i + 1}`);
+    }
   }
 
   let workers = loadWorkers();
-  let entries = JSON.parse(localStorage.getItem("coconut_entries")) || [];
+  let entries = [];
+  try { entries = JSON.parse(localStorage.getItem("coconut_entries")) || []; } catch (e) { entries = []; }
   let currentDateGrandTotal = 0;
 
   dateInput.value = getTodayISO();
@@ -2357,7 +2365,7 @@
   }
 
   function saveAndRender() {
-    localStorage.setItem("coconut_entries", JSON.stringify(entries));
+    try { localStorage.setItem("coconut_entries", JSON.stringify(entries)); } catch (e) {}
     renderTable();
     updateSequentialShiftState();
     pushToCloud();
@@ -2450,7 +2458,7 @@
 
   function saveWorkers() {
     workers = Array.from({ length: TOTAL_WORKERS }, (_, i) => document.getElementById(`w_input_${i}`).value.trim() || `உரியல் ${i + 1}`);
-    localStorage.setItem("coconut_workers_100", JSON.stringify(workers));
+    try { localStorage.setItem("coconut_workers_100", JSON.stringify(workers)); } catch (e) {}
     renderWorkerDropdown(); updateSequentialShiftState(); pushToCloud(); closeWorkerModal();
   }
 
@@ -2491,7 +2499,8 @@
   }
 
   /* ================= 6. COCONUT CUTTING SECTION ================= */
-  let cuttingEntries = JSON.parse(localStorage.getItem("vrs_cutting_entries")) || [];
+  let cuttingEntries = [];
+  try { cuttingEntries = JSON.parse(localStorage.getItem("vrs_cutting_entries")) || []; } catch (e) { cuttingEntries = []; }
 
   function addCuttingEntry() {
     const name = document.getElementById("cutterName").value.trim();
@@ -2501,7 +2510,7 @@
     if (!name || coconuts <= 0) return alert("தயவுசெய்து வெட்டு ஆள் பெயர் மற்றும் காய்கள் எண்ணிக்கையை உள்ளிடவும்!");
 
     cuttingEntries.push({ id: Date.now(), date: dateInput.value, name, trees, coconuts, block, addedBy: currentUser ? currentUser.name : "Admin" });
-    localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries));
+    try { localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries)); } catch (e) {}
     ["cutterName", "cutTrees", "cutCoconuts", "cutBlock"].forEach(id => { document.getElementById(id).value = ""; });
     renderCuttingTable(); pushToCloud();
   }
@@ -2509,7 +2518,7 @@
   function deleteCuttingEntry(id) {
     if (confirm("இந்த காய் வெட்டு பதிவை நீக்க வேண்டுமா?")) {
       cuttingEntries = cuttingEntries.filter(i => i.id !== id);
-      localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries));
+      try { localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries)); } catch (e) {}
       renderCuttingTable(); pushToCloud();
     }
   }
@@ -2518,7 +2527,7 @@
     const selectedDate = dateInput.value;
     if (cuttingEntries.some(i => i.date === selectedDate) && confirm(`${selectedDate} தேதியின் அனைத்து காய் வெட்டு பதிவுகளையும் அழிக்க வேண்டுமா?`)) {
       cuttingEntries = cuttingEntries.filter(i => i.date !== selectedDate);
-      localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries));
+      try { localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries)); } catch (e) {}
       renderCuttingTable(); pushToCloud();
     }
   }
@@ -2542,7 +2551,8 @@
   }
 
   /* ================= 7. OTHERS SECTION ================= */
-  let otherEntries = JSON.parse(localStorage.getItem("vrs_other_entries")) || [];
+  let otherEntries = [];
+  try { otherEntries = JSON.parse(localStorage.getItem("vrs_other_entries")) || []; } catch (e) { otherEntries = []; }
 
   function addOtherEntry() {
     const workType = document.getElementById("otherWorkType").value;
@@ -2551,7 +2561,7 @@
     if (amount <= 0) return alert("தயவுசெய்து தொகை அல்லது அளவை உள்ளிடவும்!");
 
     otherEntries.push({ id: Date.now(), date: dateInput.value, workType, note, amount, addedBy: currentUser ? currentUser.name : "Admin" });
-    localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries));
+    try { localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries)); } catch (e) {}
     document.getElementById("otherPersonNote").value = "";
     document.getElementById("otherAmount").value = "";
     renderOthersTable(); pushToCloud();
@@ -2560,7 +2570,7 @@
   function deleteOtherEntry(id) {
     if (confirm("இந்த அதர்ஸ் பதிவை நீக்க வேண்டுமா?")) {
       otherEntries = otherEntries.filter(i => i.id !== id);
-      localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries));
+      try { localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries)); } catch (e) {}
       renderOthersTable(); pushToCloud();
     }
   }
@@ -2569,7 +2579,7 @@
     const selectedDate = dateInput.value;
     if (otherEntries.some(i => i.date === selectedDate) && confirm(`${selectedDate} தேதியின் அனைத்து அதர்ஸ் பதிவுகளையும் அழிக்க வேண்டுமா?`)) {
       otherEntries = otherEntries.filter(i => i.date !== selectedDate);
-      localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries));
+      try { localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries)); } catch (e) {}
       renderOthersTable(); pushToCloud();
     }
   }
@@ -2637,10 +2647,12 @@
   renderTable();
   updateSequentialShiftState();
 
-  const activeSession = JSON.parse(localStorage.getItem("vrs_current_session"));
-  if (activeSession && getAllowedNumbers().includes(activeSession.mobile)) {
-    enterApp(activeSession);
-  }
+  try {
+    const activeSession = JSON.parse(localStorage.getItem("vrs_current_session"));
+    if (activeSession && getAllowedNumbers().includes(cleanMobile(activeSession.mobile))) {
+      enterApp(activeSession);
+    }
+  } catch (e) {}
 </script>
 </body>
 </html>
