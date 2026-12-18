@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VRS COCONUT FARMS - பண்ணை மேலாண்மை</title>
   <script>
-    // Sign In / Sign Up தாவல்களை உடனடியாக மாற்றும் கோடு
     function switchAuthTab(tab) {
       var msg = document.getElementById("authMsgBox");
       if (msg) msg.className = "auth-msg";
@@ -37,6 +36,7 @@
       --neon-rose: #ff007f;
       --neon-rose-dim: rgba(255, 0, 127, 0.15);
       --neon-green: #00ff9d;
+      --neon-amber: #fbbf24;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border-subtle: rgba(0, 243, 255, 0.25);
@@ -51,7 +51,7 @@
       margin: 0;
       padding: 12px 12px 135px 12px;
       background-color: var(--bg-black);
-      background-image: 
+      background-image:
         radial-gradient(circle at 15% 10%, rgba(0, 243, 255, 0.09), transparent 35%),
         radial-gradient(circle at 85% 30%, rgba(255, 0, 127, 0.09), transparent 35%);
       color: var(--text-main);
@@ -237,7 +237,7 @@
       cursor: pointer;
     }
 
-    /* Main 5-Section Navigation Menu */
+    /* Main 5-Section Navigation Menu (Dashboard LAST) */
     .main-menu {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -326,10 +326,10 @@
       box-shadow: 0 0 16px rgba(255, 0, 127, 0.6);
     }
 
-    /* Dashboard Summary Cards */
+    /* Dashboard Summary Cards (4 Cards for Owner View) */
     .dash-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin-bottom: 16px;
     }
@@ -346,6 +346,11 @@
     .dash-card.rose {
       border-color: var(--neon-rose);
       box-shadow: 0 0 14px rgba(255, 0, 127, 0.16);
+    }
+
+    .dash-card.amber {
+      border-color: var(--neon-amber);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.16);
     }
 
     .dash-card.green {
@@ -624,7 +629,7 @@
       text-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
     }
 
-    /* Dynamic Cutting Form (Cutters, Loaders, Places) */
+    /* Dynamic Boxes (Cutting & Others) */
     .dynamic-box {
       background: #090b13;
       border: 1px solid rgba(0, 243, 255, 0.22);
@@ -845,7 +850,6 @@
       margin-top: 2px;
     }
 
-    /* Vehicle Master List Modal Tabs */
     .veh-modal-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -888,7 +892,6 @@
       .shift-summary { grid-template-columns: repeat(3, 1fr); }
       .main-menu { grid-template-columns: repeat(3, 1fr); }
       .menu-btn { font-size: 0.74rem; padding: 8px 3px; }
-      .dash-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -925,7 +928,6 @@
 
     <div id="authMsgBox" class="auth-msg"></div>
 
-    <!-- SIGN IN FORM -->
     <form id="signInForm" onsubmit="handleSignIn(event)">
       <div class="form-group">
         <label for="loginMobile">மொபைல் எண் (10 இலக்கங்கள்):</label>
@@ -938,7 +940,6 @@
       <button type="submit" class="btn btn-primary">🚀 உள்நுழை (Sign In)</button>
     </form>
 
-    <!-- SIGN UP FORM -->
     <form id="signUpForm" class="hidden" onsubmit="handleSignUp(event)">
       <div class="form-group">
         <label for="regName">உங்கள் பெயர்:</label>
@@ -998,13 +999,13 @@
         </div>
       </div>
 
-      <!-- 5 MAIN MENU SECTIONS -->
+      <!-- 5 MAIN MENU SECTIONS (DASHBOARD AS LAST MENU) -->
       <div class="main-menu">
         <button type="button" class="menu-btn active" id="menuUriyal" onclick="switchSection('uriyal')">🥥 உரியல்</button>
-        <button type="button" class="menu-btn" id="menuDashboard" onclick="switchSection('dashboard')">📊 டேஷ்போர்டு</button>
         <button type="button" class="menu-btn" id="menuCutting" onclick="switchSection('cutting')">🌴 வெட்டு</button>
-        <button type="button" class="menu-btn" id="menuVehicle" onclick="switchSection('vehicle')">🚚 தேங்காய் வண்டி கணக்கு</button>
+        <button type="button" class="menu-btn" id="menuVehicle" onclick="switchSection('vehicle')">🚚 வண்டி கணக்கு</button>
         <button type="button" class="menu-btn" id="menuOthers" onclick="switchSection('others')">📋 அதர்ஸ்</button>
+        <button type="button" class="menu-btn" id="menuDashboard" onclick="switchSection('dashboard')">📊 டேஷ்போர்டு</button>
       </div>
 
       <div class="top-bar" id="mainTopBar">
@@ -1020,7 +1021,7 @@
     </header>
   </div>
 
-  <!-- ================= SECTION A: உரியல் (DATE-WISE FRESH VIEW) ================= -->
+  <!-- ================= SECTION A: உரியல் ================= -->
   <div id="sectionUriyal">
     <div class="calc-card">
       <div class="calc-title">
@@ -1104,73 +1105,11 @@
     </div>
   </div>
 
-  <!-- ================= SECTION B: 📊 டேஷ்போர்டு (DASHBOARD) ================= -->
-  <div id="sectionDashboard" class="hidden">
-    <div class="card" style="padding: 12px 16px; border-color: var(--neon-rose);">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong style="color: var(--neon-rose);">📅 தேர்ந்தெடுக்கப்பட்ட தேதி: <span id="dashDateDisplay" style="color: var(--neon-blue);"></span></strong>
-        <span style="font-size:0.78rem; color: var(--text-muted);">20 உறுப்பினர்கள் Live View</span>
-      </div>
-    </div>
-
-    <div class="dash-grid">
-      <div class="dash-card">
-        <span>🥥 மொத்த உரியல் காய்கள்</span>
-        <strong id="dashTotalUriyal">0</strong>
-      </div>
-      <div class="dash-card rose">
-        <span>🌴 மொத்த வெட்டு காய்கள்</span>
-        <strong id="dashTotalCutting">0</strong>
-      </div>
-      <div class="dash-card green">
-        <span>📋 மொத்த அதர்ஸ்</span>
-        <strong id="dashTotalOthers">0</strong>
-      </div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <strong style="color: var(--neon-blue);">👥 யார் யார் எவ்வளவு உரித்துள்ளார்கள் (நபர் வாரியாக)</strong>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>உரியல் நபர் பெயர்</th>
-              <th>ஷிப்டுகள்</th>
-              <th class="num-col">மொத்த காய்கள்</th>
-            </tr>
-          </thead>
-          <tbody id="dashWorkerSummaryBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <strong style="color: #ff80bf; display:block; margin-bottom:10px;">🕒 இன்றைய நேரடிப் பதிவுகள் (20 உறுப்பினர்கள் Sync)</strong>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>உரியல் நபர்</th>
-              <th>ஷிப்ட்</th>
-              <th>பதிவு செய்தவர்</th>
-              <th class="num-col">காய்கள்</th>
-            </tr>
-          </thead>
-          <tbody id="dashAllEntriesBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= SECTION C: 🌴 வெட்டு (UPDATED WITH LINE, DRIVER, CUTTERS, LOADERS, PLACES) ================= -->
+  <!-- ================= SECTION B: 🌴 வெட்டு ================= -->
   <div id="sectionCutting" class="hidden">
     <div class="card">
       <h3 style="margin-top:0; color: var(--neon-blue);">🌴 தேங்காய் வெட்டு கணக்கு</h3>
 
-      <!-- 1. Line & 2. Driver -->
       <div class="grid-2">
         <div class="form-group">
           <label for="cutLineSelect">1. லைன் (Line):</label>
@@ -1182,7 +1121,6 @@
         </div>
       </div>
 
-      <!-- 3. Cutters (வெட்டாட்கள் - 4, 5, 6, 7+ பேர்) -->
       <div class="dynamic-box">
         <div class="dynamic-box-header">
           <label>3. வெட்டாட்கள் (மரம் வெட்டுபவர்கள்):</label>
@@ -1191,7 +1129,6 @@
         <div id="cuttersContainer"></div>
       </div>
 
-      <!-- 4. Loaders (லோடு ஆட்கள் - 5, 6, 7+ பேர்) -->
       <div class="dynamic-box">
         <div class="dynamic-box-header">
           <label>4. லோடு ஆட்கள் (ஏற்றுபவர்கள்):</label>
@@ -1200,7 +1137,6 @@
         <div id="loadersContainer"></div>
       </div>
 
-      <!-- 5. Places (Place 1, Place 2, Place 3, 4, 5... - ஊர், யாருடைய மரம்) -->
       <div class="dynamic-box">
         <div class="dynamic-box-header">
           <label>5. வெட்டிய இடங்கள் (Place 1, 2, 3...):</label>
@@ -1233,7 +1169,7 @@
     </div>
   </div>
 
-  <!-- ================= SECTION D: 🚚 தேங்காய் வண்டி கணக்கு (WITH EDIT OPTIONS) ================= -->
+  <!-- ================= SECTION C: 🚚 தேங்காய் வண்டி கணக்கு ================= -->
   <div id="sectionVehicle" class="hidden">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
@@ -1294,29 +1230,68 @@
     </div>
   </div>
 
-  <!-- ================= SECTION E: அதர்ஸ் (OTHERS) ================= -->
+  <!-- ================= SECTION D: 📋 அதர்ஸ் (UPDATED ORDER) ================= -->
   <div id="sectionOthers" class="hidden">
     <div class="card">
       <h3 style="margin-top:0; color: var(--neon-blue);">📋 அதர்ஸ் (இதர பணிகள் & செலவுகள்)</h3>
-      <div class="form-group">
-        <label for="otherWorkType">பணி / செலவு வகை:</label>
-        <select id="otherWorkType">
-          <option value="காய் பொறுக்குதல் / சேகரிப்பு">காய் பொறுக்குதல் / சேகரிப்பு</option>
-          <option value="லோடு ஏற்றுதல் (Loading)">லோடு ஏற்றுதல் (Loading)</option>
-          <option value="டிராக்டர் / வண்டி வாடகை">டிராக்டர் / வண்டி வாடகை</option>
-          <option value="உரம் / மருந்து / பராமரிப்பு">உரம் / மருந்து / பராமரிப்பு</option>
-          <option value="மட்டை / சிரட்டை கணக்கு">மட்டை / சிரட்டை கணக்கு</option>
-          <option value="இதர செலவுகள் (Others)">இதர செலவுகள் (Others)</option>
-        </select>
+
+      <!-- 1. டிரைவர், 2. தோட்டம் (தெ, கி, செ, வி, லது) -->
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="otherDriverSelect">1. டிரைவர் (Driver):</label>
+          <select id="otherDriverSelect"></select>
+        </div>
+        <div class="form-group">
+          <label for="otherGardenSelect">2. தோட்டம் (தெ / கி / செ / வி / லது):</label>
+          <select id="otherGardenSelect">
+            <option value="தெ">தெ</option>
+            <option value="கி">கி</option>
+            <option value="செ">செ</option>
+            <option value="வி">வி</option>
+            <option value="லது">லது</option>
+          </select>
+        </div>
       </div>
+
+      <!-- 3. சூப்பர்வைசர் -->
       <div class="form-group">
-        <label for="otherPersonNote">நபர் பெயர் / விவரம்:</label>
-        <input type="text" id="otherPersonNote" placeholder="விவரத்தை உள்ளிடவும்..." />
+        <label for="otherSupervisorInput">3. சூப்பர்வைசர் (Supervisor):</label>
+        <input type="text" id="otherSupervisorInput" placeholder="சூப்பர்வைசர் பெயரை உள்ளிடவும்" />
       </div>
+
+      <!-- 4. ஆட்கள் (++) -->
+      <div class="dynamic-box">
+        <div class="dynamic-box-header">
+          <label>4. ஆட்கள் (++) :</label>
+          <button type="button" class="btn-add-mini" onclick="addOtherWorkerRow()">+ ஆள் சேர்</button>
+        </div>
+        <div id="otherWorkersContainer"></div>
+      </div>
+
+      <!-- 5. பணி வகை & தொகை / அளவு -->
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="otherWorkType">5. பணி / செலவு வகை:</label>
+          <select id="otherWorkType">
+            <option value="காய் பொறுக்குதல் / சேகரிப்பு">காய் பொறுக்குதல் / சேகரிப்பு</option>
+            <option value="லோடு ஏற்றுதல் (Loading)">லோடு ஏற்றுதல் (Loading)</option>
+            <option value="டிராக்டர் / வண்டி வாடகை">டிராக்டர் / வண்டி வாடகை</option>
+            <option value="உரம் / மருந்து / பராமரிப்பு">உரம் / மருந்து / பராமரிப்பு</option>
+            <option value="மட்டை / சிரட்டை கணக்கு">மட்டை / சிரட்டை கணக்கு</option>
+            <option value="இதர செலவுகள் (Others)">இதர செலவுகள் (Others)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="otherAmount">6. தொகை (₹) அல்லது எண்ணிக்கை:</label>
+          <input type="number" id="otherAmount" placeholder="தொகை / அளவு (உதா: 1500)" min="0" inputmode="decimal" />
+        </div>
+      </div>
+
       <div class="form-group">
-        <label for="otherAmount">தொகை (₹) அல்லது எண்ணிக்கை:</label>
-        <input type="number" id="otherAmount" placeholder="தொகை / எண்ணிக்கை (உதா: 1500)" min="1" inputmode="decimal" />
+        <label for="otherPersonNote">குறிப்பு (விருப்பம்):</label>
+        <input type="text" id="otherPersonNote" placeholder="கூடுதல் விவரம்..." />
       </div>
+
       <button type="button" class="btn btn-primary" onclick="addOtherEntry()">✅ அதர்ஸ் கணக்கில் சேர்</button>
     </div>
 
@@ -1330,12 +1305,110 @@
           <thead>
             <tr>
               <th>#</th>
-              <th>வகை & விவரம்</th>
-              <th class="num-col">தொகை / அளவு</th>
+              <th>டிரைவர் / தோட்டம் / சூப்பர்வைசர் / ஆட்கள்</th>
+              <th class="num-col">தொகை</th>
               <th style="text-align:right;">நீக்கு</th>
             </tr>
           </thead>
           <tbody id="othersBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SECTION E (LAST MENU): 📊 டேஷ்போர்டு (OWNER FULL VIEW) ================= -->
+  <div id="sectionDashboard" class="hidden">
+    <div class="card" style="padding: 12px 16px; border-color: var(--neon-rose);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <strong style="color: var(--neon-rose);">📅 ஓனர் டேஷ்போர்டு: <span id="dashDateDisplay" style="color: var(--neon-blue);"></span></strong>
+        <span style="font-size:0.78rem; color: var(--text-muted);">அனைத்து பிரிவுகளின் நேரடிப் பார்வை</span>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card">
+        <span>🥥 மொத்த உரியல் காய்கள்</span>
+        <strong id="dashTotalUriyal">0</strong>
+      </div>
+      <div class="dash-card rose">
+        <span>🌴 மொத்த வெட்டு காய்கள்</span>
+        <strong id="dashTotalCutting">0</strong>
+      </div>
+      <div class="dash-card amber">
+        <span>🚚 வண்டி கணக்கு காய்கள்</span>
+        <strong id="dashTotalVehicle">0</strong>
+      </div>
+      <div class="dash-card green">
+        <span>📋 மொத்த அதர்ஸ்</span>
+        <strong id="dashTotalOthers">0</strong>
+      </div>
+    </div>
+
+    <!-- 1. Uriyal Worker-wise Summary -->
+    <div class="card">
+      <strong style="color: var(--neon-blue); display:block; margin-bottom:10px;">🥥 உரியல் சுருக்கம் (யார் யார் எவ்வளவு உரித்துள்ளார்கள்)</strong>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>உரியல் நபர் பெயர்</th>
+              <th>ஷிப்டுகள்</th>
+              <th class="num-col">மொத்த காய்கள்</th>
+            </tr>
+          </thead>
+          <tbody id="dashWorkerSummaryBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2. Cutting Summary (வெட்டு) -->
+    <div class="card">
+      <strong style="color: #ff80bf; display:block; margin-bottom:10px;">🌴 தேங்காய் வெட்டு விவரங்கள்</strong>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>லைன் / டிரைவர் / இடங்கள்</th>
+              <th class="num-col">காய்கள்</th>
+            </tr>
+          </thead>
+          <tbody id="dashCuttingBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. Vehicle Account Summary (வண்டி கணக்கு) -->
+    <div class="card">
+      <strong style="color: #fbbf24; display:block; margin-bottom:10px;">🚚 தேங்காய் வண்டி கணக்கு விவரங்கள்</strong>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>லைன் / வண்டி நம்பர் / டிரைவர்</th>
+              <th class="num-col">காய்கள்</th>
+            </tr>
+          </thead>
+          <tbody id="dashVehicleBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4. Others Summary (அதர்ஸ்) -->
+    <div class="card">
+      <strong style="color: var(--neon-green); display:block; margin-bottom:10px;">📋 அதர்ஸ் விவரங்கள் (டிரைவர் / தோட்டம் / சூப்பர்வைசர் / ஆட்கள்)</strong>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>விவரம்</th>
+              <th class="num-col">தொகை</th>
+            </tr>
+          </thead>
+          <tbody id="dashOthersBody"></tbody>
         </table>
       </div>
     </div>
@@ -1355,7 +1428,6 @@
 
 <!-- ==================== MODALS ==================== -->
 
-<!-- Modal: Edit Vehicle Numbers / Lines / Drivers -->
 <div class="modal" id="vehicleMasterModal">
   <div class="modal-content" style="max-width: 480px;">
     <h3 style="margin-top:0; color: var(--neon-blue);">⚙️ வண்டி நம்பர் / லைன் / டிரைவர் திருத்து</h3>
@@ -1456,8 +1528,8 @@
 </div>
 
 <script>
-  /* ================= 1. CLOUD SYNC CONFIGURATION (FOR ALL 20 MEMBERS) ================= */
-  const DEFAULT_CLOUD_URL = ""; 
+  /* ================= 1. CLOUD SYNC CONFIGURATION ================= */
+  const DEFAULT_CLOUD_URL = "";
 
   function getCloudUrl() {
     try { return localStorage.getItem("vrs_cloud_script_url") || DEFAULT_CLOUD_URL; }
@@ -1583,9 +1655,7 @@
       let saved = JSON.parse(localStorage.getItem("vrs_allowed_20_mobiles"));
       if (saved && Array.isArray(saved) && saved.length === 20) {
         saved = saved.map(cleanMobile);
-        if (!saved.includes("9095799951")) {
-          saved[0] = "9095799951";
-        }
+        if (!saved.includes("9095799951")) saved[0] = "9095799951";
         localStorage.setItem("vrs_allowed_20_mobiles", JSON.stringify(saved));
         return saved;
       }
@@ -1611,14 +1681,9 @@
     const mobile = cleanMobile(document.getElementById("regMobile").value);
     const password = document.getElementById("regPassword").value;
 
-    if (mobile.length !== 10) {
-      showAuthMsg("⚠️ சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்!", "error");
-      return;
-    }
-
+    if (mobile.length !== 10) return showAuthMsg("⚠️ சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்!", "error");
     if (!getAllowedNumbers().includes(mobile)) {
-      showAuthMsg("🚫 இந்த மொபைல் எண்ணுக்கு அனுமதி இல்லை! Admin பட்டியலில் உள்ள 20 எண்கள் மட்டுமே பதிவு செய்ய முடியும்.", "error");
-      return;
+      return showAuthMsg("🚫 இந்த மொபைல் எண்ணுக்கு அனுமதி இல்லை! Admin பட்டியலில் உள்ள 20 எண்கள் மட்டுமே பதிவு செய்ய முடியும்.", "error");
     }
 
     const users = getRegisteredUsers();
@@ -1638,19 +1703,12 @@
     const password = document.getElementById("loginPassword").value;
 
     if (!getAllowedNumbers().includes(mobile)) {
-      showAuthMsg("🚫 அனுமதிக்கப்படாத மொபைல் எண்! அங்கீகரிக்கப்பட்ட 20 எண்களில் ஒன்றை உள்ளிடவும்.", "error");
-      return;
+      return showAuthMsg("🚫 அனுமதிக்கப்படாத மொபைல் எண்! அங்கீகரிக்கப்பட்ட 20 எண்களில் ஒன்றை உள்ளிடவும்.", "error");
     }
 
     const user = getRegisteredUsers()[mobile];
-    if (!user) {
-      showAuthMsg("ℹ️ இந்த மொபைல் எண் இன்னும் Sign Up செய்யப்படவில்லை. முதலில் 'Sign Up' தாவலுக்குச் சென்று பாஸ்வேர்ட் உருவாக்கவும்.", "error");
-      return;
-    }
-    if (user.password !== password) {
-      showAuthMsg("❌ தவறான பாஸ்வேர்ட்! சரியான பாஸ்வேர்டை உள்ளிடவும்.", "error");
-      return;
-    }
+    if (!user) return showAuthMsg("ℹ️ இந்த மொபைல் எண் இன்னும் Sign Up செய்யப்படவில்லை. முதலில் 'Sign Up' தாவலுக்குச் சென்று பாஸ்வேர்ட் உருவாக்கவும்.", "error");
+    if (user.password !== password) return showAuthMsg("❌ தவறான பாஸ்வேர்ட்! சரியான பாஸ்வேர்டை உள்ளிடவும்.", "error");
 
     try { localStorage.setItem("vrs_current_session", JSON.stringify(user)); } catch (err) {}
     enterApp(user);
@@ -1702,10 +1760,7 @@
     const updated = [];
     for (let i = 0; i < 20; i++) {
       const val = cleanMobile(document.getElementById(`allowed_num_${i}`).value);
-      if (val.length !== 10) {
-        alert(`எண் ${i + 1} சரியான 10 இலக்க மொபைல் எண்ணாக இருக்க வேண்டும்!`);
-        return;
-      }
+      if (val.length !== 10) return alert(`எண் ${i + 1} சரியான 10 இலக்க மொபைல் எண்ணாக இருக்க வேண்டும்!`);
       updated.push(val);
     }
     try { localStorage.setItem("vrs_allowed_20_mobiles", JSON.stringify(updated)); } catch (e) {}
@@ -1735,29 +1790,24 @@
   function refreshActiveView() {
     updateSequentialShiftState();
     if (activeSection === "uriyal") renderTable();
-    else if (activeSection === "dashboard") renderDashboard();
     else if (activeSection === "cutting") renderCuttingTable();
     else if (activeSection === "vehicle") renderVehicleTable();
     else if (activeSection === "others") renderOthersTable();
+    else if (activeSection === "dashboard") renderDashboard();
   }
 
   function switchSection(section) {
     activeSection = section;
 
-    ["menuUriyal", "menuDashboard", "menuCutting", "menuVehicle", "menuOthers"].forEach(id => {
+    ["menuUriyal", "menuCutting", "menuVehicle", "menuOthers", "menuDashboard"].forEach(id => {
       document.getElementById(id).classList.remove("active");
     });
-    ["sectionUriyal", "sectionDashboard", "sectionCutting", "sectionVehicle", "sectionOthers"].forEach(id => {
+    ["sectionUriyal", "sectionCutting", "sectionVehicle", "sectionOthers", "sectionDashboard"].forEach(id => {
       document.getElementById(id).classList.add("hidden");
     });
 
     const subTitle = document.getElementById("activeSectionSubtitle");
     const editWorkersBtn = document.getElementById("editWorkersTopBtn");
-    const mainTopBar = document.getElementById("mainTopBar");
-    const stickyBar = document.getElementById("stickyBottomBar");
-
-    mainTopBar.classList.remove("hidden");
-    stickyBar.classList.remove("hidden");
 
     if (section === "uriyal") {
       document.getElementById("menuUriyal").classList.add("active");
@@ -1765,12 +1815,6 @@
       subTitle.innerText = "வி.ஆர்.எஸ் கோகனட் ஃபார்ம்ஸ் • தேங்காய் உரிப்பு கணக்கு";
       editWorkersBtn.style.display = "inline-block";
       renderTable();
-    } else if (section === "dashboard") {
-      document.getElementById("menuDashboard").classList.add("active");
-      document.getElementById("sectionDashboard").classList.remove("hidden");
-      subTitle.innerText = "வி.ஆர்.எஸ் கோகனட் ஃபார்ம்ஸ் • நேரடி டேஷ்போர்டு (Dashboard)";
-      editWorkersBtn.style.display = "none";
-      renderDashboard();
     } else if (section === "cutting") {
       document.getElementById("menuCutting").classList.add("active");
       document.getElementById("sectionCutting").classList.remove("hidden");
@@ -1789,6 +1833,12 @@
       subTitle.innerText = "வி.ஆர்.எஸ் கோகனட் ஃபார்ம்ஸ் • அதர்ஸ் (இதர கணக்குகள்)";
       editWorkersBtn.style.display = "none";
       renderOthersTable();
+    } else if (section === "dashboard") {
+      document.getElementById("menuDashboard").classList.add("active");
+      document.getElementById("sectionDashboard").classList.remove("hidden");
+      subTitle.innerText = "வி.ஆர்.எஸ் கோகனட் ஃபார்ம்ஸ் • ஓனர் டேஷ்போர்டு (Dashboard)";
+      editWorkersBtn.style.display = "none";
+      renderDashboard();
     }
   }
 
@@ -2032,45 +2082,7 @@
     renderWorkerDropdown(); updateSequentialShiftState(); pushToCloud(); closeWorkerModal();
   }
 
-  /* ================= 5. 📊 DASHBOARD SECTION ================= */
-  function renderDashboard() {
-    const selectedDate = dateInput.value;
-    document.getElementById("dashDateDisplay").innerText = selectedDate;
-
-    const dateUriyal = entries.filter(e => e.date === selectedDate);
-    const totalUriyal = dateUriyal.reduce((s, i) => s + i.count, 0);
-    const totalCutting = cuttingEntries
-      .filter(c => c.date === selectedDate)
-      .reduce((s, i) => s + (i.totalCoconuts !== undefined ? i.totalCoconuts : (i.coconuts || 0)), 0);
-    const totalOthers = otherEntries.filter(o => o.date === selectedDate).reduce((s, i) => s + i.amount, 0);
-
-    document.getElementById("dashTotalUriyal").innerText = totalUriyal.toLocaleString('en-IN');
-    document.getElementById("dashTotalCutting").innerText = totalCutting.toLocaleString('en-IN');
-    document.getElementById("dashTotalOthers").innerText = totalOthers.toLocaleString('en-IN');
-
-    if (activeSection === "dashboard") {
-      document.getElementById("bottomTotalLabel").innerText = `${selectedDate} டேஷ்போர்டு மொத்த உரியல்`;
-      document.getElementById("grandTotal").innerText = totalUriyal.toLocaleString('en-IN');
-    }
-
-    const workerMap = {};
-    dateUriyal.forEach(item => {
-      if (!workerMap[item.worker]) workerMap[item.worker] = { count: 0, shifts: [] };
-      workerMap[item.worker].count += item.count;
-      workerMap[item.worker].shifts.push(item.shift.split(" ")[0]);
-    });
-
-    const sortedWorkers = Object.entries(workerMap).sort((a, b) => b[1].count - a[1].count);
-    document.getElementById("dashWorkerSummaryBody").innerHTML = sortedWorkers.length === 0
-      ? `<tr><td colspan="4" style="text-align:center; color: var(--text-muted); padding: 16px;">${selectedDate} தேதியில் உரியல் கணக்கு இல்லை.</td></tr>`
-      : sortedWorkers.map(([name, info], idx) => `<tr><td style="color:#94a3b8;">${idx + 1}</td><td><strong style="color:#fff;">${name}</strong></td><td style="font-size:0.82rem; color:#ff80bf;">${info.shifts.join(", ")}</td><td class="num-col">${info.count.toLocaleString('en-IN')}</td></tr>`).join("");
-
-    document.getElementById("dashAllEntriesBody").innerHTML = dateUriyal.length === 0
-      ? `<tr><td colspan="4" style="text-align:center; color: var(--text-muted); padding: 16px;">பதிவுகள் இல்லை.</td></tr>`
-      : [...dateUriyal].reverse().map(item => `<tr><td><strong style="color:#fff;">${item.worker}</strong></td><td style="font-size:0.82rem; color:#e2e8f0;">${item.shift}</td><td><span class="badge-author">${item.addedBy || 'Admin'}</span></td><td class="num-col">${item.count.toLocaleString('en-IN')}</td></tr>`).join("");
-  }
-
-  /* ================= 6. MASTER LISTS (SHARED BY VEHICLE & CUTTING) ================= */
+  /* ================= 5. MASTER LISTS (SHARED BY VEHICLE, CUTTING & OTHERS) ================= */
   const DEFAULT_LINES = ["கிழக்கு லைன்", "மேற்கு விஜி லைன்", "மேற்கு சேகர் லைன்", "மேற்கு ஜெகநாதன் லைன்", "அக்கரை லைன்"];
   const DEFAULT_VEHICLES = ["TN 33 AB 1234", "TN 33 CD 5678", "TN 33 EF 9012"];
   const DEFAULT_DRIVERS = ["கண்ணன்", "ராஜாங்கம்", "ரவி", "சரத்குமார்", "சின்னத்தம்பி", "வேலுச்சாமி", "முத்துச்சாமி", "பெரியசாமி"];
@@ -2105,9 +2117,10 @@
     document.getElementById("vehNumSelect").innerHTML = vehHtml;
     document.getElementById("vehDriverSelect").innerHTML = drvHtml;
 
-    // Also populate Cutting section Line & Driver dropdowns
     document.getElementById("cutLineSelect").innerHTML = linesHtml;
     document.getElementById("cutDriverSelect").innerHTML = drvHtml;
+
+    document.getElementById("otherDriverSelect").innerHTML = drvHtml;
   }
 
   function openVehicleMasterModal(tab = "vehicles") {
@@ -2184,7 +2197,7 @@
     }
   }
 
-  /* ================= 7. 🌴 COCONUT CUTTING SECTION (NEW DETAILED WORKFLOW) ================= */
+  /* ================= 6. 🌴 COCONUT CUTTING SECTION ================= */
   let cuttingEntries = [];
   try { cuttingEntries = JSON.parse(localStorage.getItem("vrs_cutting_entries")) || []; } catch (e) { cuttingEntries = []; }
 
@@ -2246,14 +2259,9 @@
   }
 
   function initCuttingFormDefaults() {
-    const cuttersBox = document.getElementById("cuttersContainer");
-    const loadersBox = document.getElementById("loadersContainer");
-    const placesBox = document.getElementById("placesContainer");
-    cuttersBox.innerHTML = "";
-    loadersBox.innerHTML = "";
-    placesBox.innerHTML = "";
-
-    // Default rows: 4 Cutters, 5 Loaders, 1 Place (user can add/remove as many as needed)
+    document.getElementById("cuttersContainer").innerHTML = "";
+    document.getElementById("loadersContainer").innerHTML = "";
+    document.getElementById("placesContainer").innerHTML = "";
     for (let i = 0; i < 4; i++) addCutterRow();
     for (let i = 0; i < 5; i++) addLoaderRow();
     addPlaceRow();
@@ -2262,11 +2270,8 @@
   function addCuttingEntry() {
     const line = document.getElementById("cutLineSelect").value;
     const driver = document.getElementById("cutDriverSelect").value;
-
-    const cutters = Array.from(document.querySelectorAll("#cuttersContainer .cutter-name-input"))
-      .map(el => el.value.trim()).filter(Boolean);
-    const loaders = Array.from(document.querySelectorAll("#loadersContainer .loader-name-input"))
-      .map(el => el.value.trim()).filter(Boolean);
+    const cutters = Array.from(document.querySelectorAll("#cuttersContainer .cutter-name-input")).map(el => el.value.trim()).filter(Boolean);
+    const loaders = Array.from(document.querySelectorAll("#loadersContainer .loader-name-input")).map(el => el.value.trim()).filter(Boolean);
 
     const places = [];
     let totalTrees = 0;
@@ -2283,21 +2288,11 @@
       }
     });
 
-    if (places.length === 0) {
-      return alert("தயவுசெய்து குறைந்தது ஒரு இடத்தின் (Place 1) ஊர் / உரிமையாளர் / காய்கள் விவரத்தை உள்ளிடவும்!");
-    }
+    if (places.length === 0) return alert("தயவுசெய்து குறைந்தது ஒரு இடத்தின் (Place 1) விவரத்தை உள்ளிடவும்!");
 
     cuttingEntries.push({
-      id: Date.now(),
-      date: dateInput.value,
-      line,
-      driver,
-      cutters,
-      loaders,
-      places,
-      totalTrees,
-      totalCoconuts,
-      addedBy: currentUser ? currentUser.name : "Admin"
+      id: Date.now(), date: dateInput.value, line, driver, cutters, loaders, places,
+      totalTrees, totalCoconuts, addedBy: currentUser ? currentUser.name : "Admin"
     });
 
     try { localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries)); } catch (e) {}
@@ -2355,9 +2350,7 @@
                 ${placesHtml}
                 <span class="badge-author">✍️ ${item.addedBy || 'Admin'}</span>
               </td>
-              <td class="num-col">
-                ${entryCoconuts.toLocaleString('en-IN')} <small style="display:block; color:#ff80bf; font-size:0.75rem;">🌳 ${entryTrees}</small>
-              </td>
+              <td class="num-col">${entryCoconuts.toLocaleString('en-IN')} <small style="display:block; color:#ff80bf; font-size:0.75rem;">🌳 ${entryTrees}</small></td>
               <td style="text-align:right;"><button class="del-btn" onclick="deleteCuttingEntry(${item.id})">✕</button></td>
             </tr>`;
           } else {
@@ -2377,7 +2370,7 @@
     }
   }
 
-  /* ================= 8. 🚚 VEHICLE ACCOUNT SECTION ================= */
+  /* ================= 7. 🚚 VEHICLE ACCOUNT SECTION ================= */
   let vehicleEntries = [];
   try { vehicleEntries = JSON.parse(localStorage.getItem("vrs_vehicle_entries")) || []; } catch (e) { vehicleEntries = []; }
 
@@ -2448,28 +2441,63 @@
     }
   }
 
-  /* ================= 9. OTHERS SECTION ================= */
+  /* ================= 8. 📋 OTHERS SECTION (DRIVER, GARDEN, SUPERVISOR, WORKERS ++) ================= */
   let otherEntries = [];
   try { otherEntries = JSON.parse(localStorage.getItem("vrs_other_entries")) || []; } catch (e) { otherEntries = []; }
 
-  function addOtherEntry() {
-    const workType = document.getElementById("otherWorkType").value;
-    const note = document.getElementById("otherPersonNote").value.trim() || "-";
-    const amount = parseFloat(document.getElementById("otherAmount").value) || 0;
-    if (amount <= 0) return alert("தயவுசெய்து தொகை அல்லது அளவை உள்ளிடவும்!");
+  function addOtherWorkerRow(val = "") {
+    const container = document.getElementById("otherWorkersContainer");
+    const idx = container.children.length + 1;
+    const row = document.createElement("div");
+    row.className = "dynamic-row";
+    row.innerHTML = `
+      <input type="text" class="other-worker-input" placeholder="ஆள் ${idx} பெயர்" value="${val}" />
+      <button type="button" class="del-btn" onclick="this.parentElement.remove(); renumberDynamicRows('otherWorkersContainer', 'ஆள்');">✕</button>
+    `;
+    container.appendChild(row);
+  }
 
-    otherEntries.push({ id: Date.now(), date: dateInput.value, workType, note, amount, addedBy: currentUser ? currentUser.name : "Admin" });
+  function initOthersFormDefaults() {
+    document.getElementById("otherWorkersContainer").innerHTML = "";
+    addOtherWorkerRow();
+    addOtherWorkerRow();
+  }
+
+  function addOtherEntry() {
+    const driver = document.getElementById("otherDriverSelect").value;
+    const garden = document.getElementById("otherGardenSelect").value;
+    const supervisor = document.getElementById("otherSupervisorInput").value.trim() || "-";
+    const otherWorkers = Array.from(document.querySelectorAll("#otherWorkersContainer .other-worker-input"))
+      .map(el => el.value.trim()).filter(Boolean);
+    const workType = document.getElementById("otherWorkType").value;
+    const amount = parseFloat(document.getElementById("otherAmount").value) || 0;
+    const note = document.getElementById("otherPersonNote").value.trim();
+
+    if (otherWorkers.length === 0 && amount <= 0 && !note) {
+      return alert("தயவுசெய்து ஆட்கள் அல்லது தொகை/விவரத்தை உள்ளிடவும்!");
+    }
+
+    otherEntries.push({
+      id: Date.now(), date: dateInput.value, driver, garden, supervisor,
+      workers: otherWorkers, workType, amount, note,
+      addedBy: currentUser ? currentUser.name : "Admin"
+    });
     try { localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries)); } catch (e) {}
-    document.getElementById("otherPersonNote").value = "";
+
+    document.getElementById("otherSupervisorInput").value = "";
     document.getElementById("otherAmount").value = "";
-    renderOthersTable(); pushToCloud();
+    document.getElementById("otherPersonNote").value = "";
+    initOthersFormDefaults();
+    renderOthersTable();
+    pushToCloud();
   }
 
   function deleteOtherEntry(id) {
     if (confirm("இந்த அதர்ஸ் பதிவை நீக்க வேண்டுமா?")) {
       otherEntries = otherEntries.filter(i => i.id !== id);
       try { localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries)); } catch (e) {}
-      renderOthersTable(); pushToCloud();
+      renderOthersTable();
+      pushToCloud();
     }
   }
 
@@ -2478,7 +2506,8 @@
     if (otherEntries.some(i => i.date === selectedDate) && confirm(`${selectedDate} தேதியின் அனைத்து அதர்ஸ் பதிவுகளையும் அழிக்க வேண்டுமா?`)) {
       otherEntries = otherEntries.filter(i => i.date !== selectedDate);
       try { localStorage.setItem("vrs_other_entries", JSON.stringify(otherEntries)); } catch (e) {}
-      renderOthersTable(); pushToCloud();
+      renderOthersTable();
+      pushToCloud();
     }
   }
 
@@ -2486,11 +2515,25 @@
     const selectedDate = dateInput.value;
     const dateOthers = otherEntries.filter(i => i.date === selectedDate);
     let totalOthers = 0;
+
     document.getElementById("othersBody").innerHTML = dateOthers.length === 0
       ? `<tr><td colspan="4" style="text-align:center; color: var(--text-muted); padding: 16px;">${selectedDate} தேதியில் அதர்ஸ் பதிவுகள் இல்லை.</td></tr>`
       : dateOthers.map((item, idx) => {
-          totalOthers += item.amount;
-          return `<tr><td style="color:#94a3b8;">${idx + 1}</td><td><strong style="color:#fff;">${item.workType}</strong><br><small style="color:#94a3b8;">${item.note} • ✍️ ${item.addedBy || 'Admin'}</small></td><td class="num-col">${item.amount.toLocaleString('en-IN')}</td><td style="text-align:right;"><button class="del-btn" onclick="deleteOtherEntry(${item.id})">✕</button></td></tr>`;
+          totalOthers += Number(item.amount || 0);
+          const workersStr = Array.isArray(item.workers) && item.workers.length ? item.workers.join(", ") : "-";
+          return `<tr>
+            <td style="color:#94a3b8;">${idx + 1}</td>
+            <td>
+              <strong style="color:var(--neon-blue);">${item.workType}</strong>
+              ${item.garden ? `<span style="color:#fde047; font-size:0.8rem;"> • தோட்டம்: ${item.garden}</span>` : ""}<br>
+              <small style="color:#ff80bf;">🚚 டிரைவர்: ${item.driver || "-"} | 👮 சூப்பர்வைசர்: ${item.supervisor || "-"}</small><br>
+              <small style="color:#00ff9d;">👥 ஆட்கள்: ${workersStr}</small>
+              ${item.note ? `<br><small style="color:#94a3b8;">📝 ${item.note}</small>` : ""}
+              <br><span class="badge-author">✍️ ${item.addedBy || 'Admin'}</span>
+            </td>
+            <td class="num-col">${Number(item.amount || 0).toLocaleString('en-IN')}</td>
+            <td style="text-align:right;"><button class="del-btn" onclick="deleteOtherEntry(${item.id})">✕</button></td>
+          </tr>`;
         }).join("");
 
     document.getElementById("otherEntryCount").innerText = dateOthers.length;
@@ -2500,7 +2543,78 @@
     }
   }
 
-  /* ================= 10. EXCEL EXPORT PER ACTIVE SECTION ================= */
+  /* ================= 9. 📊 OWNER DASHBOARD (ALL SECTIONS COMBINED) ================= */
+  function renderDashboard() {
+    const selectedDate = dateInput.value;
+    document.getElementById("dashDateDisplay").innerText = selectedDate;
+
+    const dateUriyal = entries.filter(e => e.date === selectedDate);
+    const dateCutting = cuttingEntries.filter(c => c.date === selectedDate);
+    const dateVehicle = vehicleEntries.filter(v => v.date === selectedDate);
+    const dateOthers = otherEntries.filter(o => o.date === selectedDate);
+
+    const totalUriyal = dateUriyal.reduce((s, i) => s + i.count, 0);
+    const totalCutting = dateCutting.reduce((s, i) => s + (i.totalCoconuts !== undefined ? i.totalCoconuts : (i.coconuts || 0)), 0);
+    const totalVehicle = dateVehicle.reduce((s, i) => s + i.count, 0);
+    const totalOthers = dateOthers.reduce((s, i) => s + Number(i.amount || 0), 0);
+
+    document.getElementById("dashTotalUriyal").innerText = totalUriyal.toLocaleString('en-IN');
+    document.getElementById("dashTotalCutting").innerText = totalCutting.toLocaleString('en-IN');
+    document.getElementById("dashTotalVehicle").innerText = totalVehicle.toLocaleString('en-IN');
+    document.getElementById("dashTotalOthers").innerText = totalOthers.toLocaleString('en-IN');
+
+    if (activeSection === "dashboard") {
+      document.getElementById("bottomTotalLabel").innerText = `${selectedDate} மொத்த உரியல்`;
+      document.getElementById("grandTotal").innerText = totalUriyal.toLocaleString('en-IN');
+    }
+
+    // 1. Uriyal Worker-wise summary
+    const workerMap = {};
+    dateUriyal.forEach(item => {
+      if (!workerMap[item.worker]) workerMap[item.worker] = { count: 0, shifts: [] };
+      workerMap[item.worker].count += item.count;
+      workerMap[item.worker].shifts.push(item.shift.split(" ")[0]);
+    });
+    const sortedWorkers = Object.entries(workerMap).sort((a, b) => b[1].count - a[1].count);
+    document.getElementById("dashWorkerSummaryBody").innerHTML = sortedWorkers.length === 0
+      ? `<tr><td colspan="4" style="text-align:center; color: var(--text-muted); padding: 14px;">${selectedDate} தேதியில் உரியல் கணக்கு இல்லை.</td></tr>`
+      : sortedWorkers.map(([name, info], idx) => `<tr><td style="color:#94a3b8;">${idx + 1}</td><td><strong style="color:#fff;">${name}</strong></td><td style="font-size:0.82rem; color:#ff80bf;">${info.shifts.join(", ")}</td><td class="num-col">${info.count.toLocaleString('en-IN')}</td></tr>`).join("");
+
+    // 2. Cutting summary
+    document.getElementById("dashCuttingBody").innerHTML = dateCutting.length === 0
+      ? `<tr><td colspan="3" style="text-align:center; color: var(--text-muted); padding: 14px;">${selectedDate} தேதியில் வெட்டு பதிவுகள் இல்லை.</td></tr>`
+      : dateCutting.map((item, idx) => {
+          const cCount = item.totalCoconuts !== undefined ? item.totalCoconuts : (item.coconuts || 0);
+          const placesText = Array.isArray(item.places)
+            ? item.places.map(p => `${p.village} (${p.owner})`).join(", ")
+            : (item.block || "-");
+          return `<tr>
+            <td style="color:#94a3b8;">${idx + 1}</td>
+            <td><strong style="color:var(--neon-blue);">${item.line || "-"}</strong> • 🚚 ${item.driver || "-"}<br><small style="color:#e2e8f0;">📍 ${placesText}</small></td>
+            <td class="num-col">${cCount.toLocaleString('en-IN')}</td>
+          </tr>`;
+        }).join("");
+
+    // 3. Vehicle summary
+    document.getElementById("dashVehicleBody").innerHTML = dateVehicle.length === 0
+      ? `<tr><td colspan="3" style="text-align:center; color: var(--text-muted); padding: 14px;">${selectedDate} தேதியில் வண்டி கணக்கு பதிவுகள் இல்லை.</td></tr>`
+      : dateVehicle.map((item, idx) => `<tr>
+          <td style="color:#94a3b8;">${idx + 1}</td>
+          <td><strong style="color:#fff;">${item.line}</strong><br><small style="color:#fbbf24;">🚚 ${item.vehicle} • 👤 ${item.driver}</small></td>
+          <td class="num-col">${item.count.toLocaleString('en-IN')}</td>
+        </tr>`).join("");
+
+    // 4. Others summary
+    document.getElementById("dashOthersBody").innerHTML = dateOthers.length === 0
+      ? `<tr><td colspan="3" style="text-align:center; color: var(--text-muted); padding: 14px;">${selectedDate} தேதியில் அதர்ஸ் பதிவுகள் இல்லை.</td></tr>`
+      : dateOthers.map((item, idx) => `<tr>
+          <td style="color:#94a3b8;">${idx + 1}</td>
+          <td><strong style="color:#00ff9d;">${item.workType}</strong> (தோட்டம்: ${item.garden || "-"})<br><small style="color:#e2e8f0;">🚚 ${item.driver || "-"} • 👮 ${item.supervisor || "-"} • 👥 ${(item.workers || []).join(", ") || "-"}</small></td>
+          <td class="num-col">${Number(item.amount || 0).toLocaleString('en-IN')}</td>
+        </tr>`).join("");
+  }
+
+  /* ================= 10. EXCEL EXPORT ================= */
   function exportActiveSectionExcel() {
     const fileDate = dateInput.value || getTodayISO();
     let csvContent = "\uFEFF";
@@ -2516,19 +2630,14 @@
       const dateCutting = cuttingEntries.filter(c => c.date === fileDate);
       if (!dateCutting.length) return alert(`${fileDate} தேதியில் வெட்டு பதிவு இல்லை!`);
       csvContent += `VRS COCONUT FARMS - தேங்காய் வெட்டு கணக்கு (${fileDate})\nவ.எண்,தேதி,லைன்,டிரைவர்,வெட்டாட்கள்,லோடு ஆட்கள்,இடம்,ஊர்,யாருடைய மரம்,மரங்கள்,காய்கள்\n`;
-      let totalC = 0;
-      let rowNo = 1;
+      let totalC = 0, rowNo = 1;
       dateCutting.forEach(item => {
         if (Array.isArray(item.places)) {
-          const ct = (item.cutters || []).join(" / ");
-          const ld = (item.loaders || []).join(" / ");
+          const ct = (item.cutters || []).join(" / "), ld = (item.loaders || []).join(" / ");
           item.places.forEach(p => {
             totalC += p.coconuts;
             csvContent += `${rowNo++},${item.date},"${item.line}","${item.driver}","${ct}","${ld}","${p.label}","${p.village}","${p.owner}",${p.trees},${p.coconuts}\n`;
           });
-        } else {
-          totalC += (item.coconuts || 0);
-          csvContent += `${rowNo++},${item.date},"-","-","${item.name || ''}","-","Place 1","${item.block || ''}","-",${item.trees || 0},${item.coconuts || 0}\n`;
         }
       });
       downloadCSV(csvContent + `,,,,,,,,,மொத்த காய்கள்,${totalC}\n`, `VRS_Cutting_${fileDate}.csv`);
@@ -2542,10 +2651,13 @@
     } else if (activeSection === "others") {
       const dateOthers = otherEntries.filter(o => o.date === fileDate);
       if (!dateOthers.length) return alert(`${fileDate} தேதியில் அதர்ஸ் பதிவு இல்லை!`);
-      csvContent += `VRS COCONUT FARMS - அதர்ஸ் கணக்கு (${fileDate})\nவ.எண்,தேதி,பணி வகை,விவரம்,தொகை/அளவு\n`;
+      csvContent += `VRS COCONUT FARMS - அதர்ஸ் கணக்கு (${fileDate})\nவ.எண்,தேதி,டிரைவர்,தோட்டம்,சூப்பர்வைசர்,ஆட்கள்,பணி வகை,தொகை,குறிப்பு\n`;
       let total = 0;
-      dateOthers.forEach((item, idx) => { total += item.amount; csvContent += `${idx + 1},${item.date},"${item.workType}","${item.note}",${item.amount}\n`; });
-      downloadCSV(csvContent + `,,,மொத்தம்,${total}\n`, `VRS_Others_${fileDate}.csv`);
+      dateOthers.forEach((item, idx) => {
+        total += Number(item.amount || 0);
+        csvContent += `${idx + 1},${item.date},"${item.driver || ''}","${item.garden || ''}","${item.supervisor || ''}","${(item.workers || []).join(' / ')}","${item.workType}",${item.amount || 0},"${item.note || ''}"\n`;
+      });
+      downloadCSV(csvContent + `,,,,,,மொத்தம்,${total},\n`, `VRS_Others_${fileDate}.csv`);
     }
   }
 
@@ -2564,6 +2676,7 @@
   renderWorkerDropdown();
   populateVehicleDropdowns();
   initCuttingFormDefaults();
+  initOthersFormDefaults();
   renderTable();
   updateSequentialShiftState();
 
