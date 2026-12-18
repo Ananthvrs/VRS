@@ -624,6 +624,73 @@
       text-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
     }
 
+    /* Dynamic Cutting Form (Cutters, Loaders, Places) */
+    .dynamic-box {
+      background: #090b13;
+      border: 1px solid rgba(0, 243, 255, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .dynamic-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .dynamic-box-header label {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .btn-add-mini {
+      background: rgba(0, 255, 157, 0.14);
+      color: var(--neon-green);
+      border: 1px solid var(--neon-green);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .dynamic-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .dynamic-row input {
+      padding: 9px 10px;
+      font-size: 0.92rem;
+    }
+
+    .place-card {
+      background: #121524;
+      border: 1px solid rgba(255, 0, 127, 0.35);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .place-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .place-badge {
+      color: #ff80bf;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
     /* Table */
     .table-wrap {
       overflow-x: auto;
@@ -639,6 +706,7 @@
       padding: 11px 8px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       text-align: left;
+      vertical-align: top;
     }
 
     th {
@@ -1097,34 +1165,56 @@
     </div>
   </div>
 
-  <!-- ================= SECTION C: தேங்காய் வெட்டுபவர்கள் ================= -->
+  <!-- ================= SECTION C: 🌴 வெட்டு (UPDATED WITH LINE, DRIVER, CUTTERS, LOADERS, PLACES) ================= -->
   <div id="sectionCutting" class="hidden">
     <div class="card">
-      <h3 style="margin-top:0; color: var(--neon-blue);">🌴 தேங்காய் வெட்டுபவர்கள் (காய் வெட்டு கணக்கு)</h3>
-      <div class="form-group">
-        <label for="cutterName">வெட்டு ஆள் பெயர்:</label>
-        <input type="text" id="cutterName" placeholder="காய் வெட்டுபவர் பெயர் (உதா: முருகன்)" />
-      </div>
+      <h3 style="margin-top:0; color: var(--neon-blue);">🌴 தேங்காய் வெட்டு கணக்கு</h3>
+
+      <!-- 1. Line & 2. Driver -->
       <div class="grid-2">
         <div class="form-group">
-          <label for="cutTrees">வெட்டிய மரங்கள் எண்ணிக்கை:</label>
-          <input type="number" id="cutTrees" placeholder="மரங்கள் (உதா: 40)" min="1" inputmode="numeric" />
+          <label for="cutLineSelect">1. லைன் (Line):</label>
+          <select id="cutLineSelect"></select>
         </div>
         <div class="form-group">
-          <label for="cutCoconuts">வெட்டிய மொத்த காய்கள்:</label>
-          <input type="number" id="cutCoconuts" placeholder="காய்கள் (உதா: 1200)" min="1" inputmode="numeric" />
+          <label for="cutDriverSelect">2. லைன் டிரைவர் (Driver):</label>
+          <select id="cutDriverSelect"></select>
         </div>
       </div>
-      <div class="form-group">
-        <label for="cutBlock">தோட்டம் / பகுதி விவரம் (விருப்பம்):</label>
-        <input type="text" id="cutBlock" placeholder="உதா: வடக்கு தோட்டம் / பிளாக் A" />
+
+      <!-- 3. Cutters (வெட்டாட்கள் - 4, 5, 6, 7+ பேர்) -->
+      <div class="dynamic-box">
+        <div class="dynamic-box-header">
+          <label>3. வெட்டாட்கள் (மரம் வெட்டுபவர்கள்):</label>
+          <button type="button" class="btn-add-mini" onclick="addCutterRow()">+ வெட்டாள் சேர்</button>
+        </div>
+        <div id="cuttersContainer"></div>
       </div>
-      <button type="button" class="btn btn-primary" onclick="addCuttingEntry()">✅ காய் வெட்டு கணக்கில் சேர்</button>
+
+      <!-- 4. Loaders (லோடு ஆட்கள் - 5, 6, 7+ பேர்) -->
+      <div class="dynamic-box">
+        <div class="dynamic-box-header">
+          <label>4. லோடு ஆட்கள் (ஏற்றுபவர்கள்):</label>
+          <button type="button" class="btn-add-mini" onclick="addLoaderRow()">+ லோடு ஆள் சேர்</button>
+        </div>
+        <div id="loadersContainer"></div>
+      </div>
+
+      <!-- 5. Places (Place 1, Place 2, Place 3, 4, 5... - ஊர், யாருடைய மரம்) -->
+      <div class="dynamic-box">
+        <div class="dynamic-box-header">
+          <label>5. வெட்டிய இடங்கள் (Place 1, 2, 3...):</label>
+          <button type="button" class="btn-add-mini" onclick="addPlaceRow()">+ இடம் சேர்</button>
+        </div>
+        <div id="placesContainer"></div>
+      </div>
+
+      <button type="button" class="btn btn-primary" onclick="addCuttingEntry()">✅ வெட்டு கணக்கில் சேர்</button>
     </div>
 
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <strong style="color: var(--neon-blue);">காய் வெட்டு விவரங்கள் (<span id="cutEntryCount">0</span>)</strong>
+        <strong style="color: var(--neon-blue);">வெட்டு விவரங்கள் (<span id="cutEntryCount">0</span>)</strong>
         <button class="del-btn" onclick="clearSelectedDateCutting()">இந்த தேதி அழி</button>
       </div>
       <div class="table-wrap">
@@ -1132,9 +1222,8 @@
           <thead>
             <tr>
               <th>#</th>
-              <th>பெயர் / பகுதி</th>
-              <th class="num-col">மரங்கள்</th>
-              <th class="num-col">காய்கள்</th>
+              <th>லைன் / டிரைவர் / ஆட்கள் / இடங்கள்</th>
+              <th class="num-col">மொத்தம்</th>
               <th style="text-align:right;">நீக்கு</th>
             </tr>
           </thead>
@@ -1950,7 +2039,9 @@
 
     const dateUriyal = entries.filter(e => e.date === selectedDate);
     const totalUriyal = dateUriyal.reduce((s, i) => s + i.count, 0);
-    const totalCutting = cuttingEntries.filter(c => c.date === selectedDate).reduce((s, i) => s + i.coconuts, 0);
+    const totalCutting = cuttingEntries
+      .filter(c => c.date === selectedDate)
+      .reduce((s, i) => s + (i.totalCoconuts !== undefined ? i.totalCoconuts : (i.coconuts || 0)), 0);
     const totalOthers = otherEntries.filter(o => o.date === selectedDate).reduce((s, i) => s + i.amount, 0);
 
     document.getElementById("dashTotalUriyal").innerText = totalUriyal.toLocaleString('en-IN');
@@ -1979,59 +2070,7 @@
       : [...dateUriyal].reverse().map(item => `<tr><td><strong style="color:#fff;">${item.worker}</strong></td><td style="font-size:0.82rem; color:#e2e8f0;">${item.shift}</td><td><span class="badge-author">${item.addedBy || 'Admin'}</span></td><td class="num-col">${item.count.toLocaleString('en-IN')}</td></tr>`).join("");
   }
 
-  /* ================= 6. COCONUT CUTTING SECTION ================= */
-  let cuttingEntries = [];
-  try { cuttingEntries = JSON.parse(localStorage.getItem("vrs_cutting_entries")) || []; } catch (e) { cuttingEntries = []; }
-
-  function addCuttingEntry() {
-    const name = document.getElementById("cutterName").value.trim();
-    const trees = parseInt(document.getElementById("cutTrees").value) || 0;
-    const coconuts = parseInt(document.getElementById("cutCoconuts").value) || 0;
-    const block = document.getElementById("cutBlock").value.trim() || "-";
-    if (!name || coconuts <= 0) return alert("தயவுசெய்து வெட்டு ஆள் பெயர் மற்றும் காய்கள் எண்ணிக்கையை உள்ளிடவும்!");
-
-    cuttingEntries.push({ id: Date.now(), date: dateInput.value, name, trees, coconuts, block, addedBy: currentUser ? currentUser.name : "Admin" });
-    try { localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries)); } catch (e) {}
-    ["cutterName", "cutTrees", "cutCoconuts", "cutBlock"].forEach(id => { document.getElementById(id).value = ""; });
-    renderCuttingTable(); pushToCloud();
-  }
-
-  function deleteCuttingEntry(id) {
-    if (confirm("இந்த காய் வெட்டு பதிவை நீக்க வேண்டுமா?")) {
-      cuttingEntries = cuttingEntries.filter(i => i.id !== id);
-      try { localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries)); } catch (e) {}
-      renderCuttingTable(); pushToCloud();
-    }
-  }
-
-  function clearSelectedDateCutting() {
-    const selectedDate = dateInput.value;
-    if (cuttingEntries.some(i => i.date === selectedDate) && confirm(`${selectedDate} தேதியின் அனைத்து காய் வெட்டு பதிவுகளையும் அழிக்க வேண்டுமா?`)) {
-      cuttingEntries = cuttingEntries.filter(i => i.date !== selectedDate);
-      try { localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries)); } catch (e) {}
-      renderCuttingTable(); pushToCloud();
-    }
-  }
-
-  function renderCuttingTable() {
-    const selectedDate = dateInput.value;
-    const dateCutting = cuttingEntries.filter(i => i.date === selectedDate);
-    let totalCuts = 0;
-    document.getElementById("cuttingBody").innerHTML = dateCutting.length === 0
-      ? `<tr><td colspan="5" style="text-align:center; color: var(--text-muted); padding: 16px;">${selectedDate} தேதியில் காய் வெட்டு பதிவுகள் இல்லை.</td></tr>`
-      : dateCutting.map((item, idx) => {
-          totalCuts += item.coconuts;
-          return `<tr><td style="color:#94a3b8;">${idx + 1}</td><td><strong style="color:#fff;">${item.name}</strong><br><small style="color:#94a3b8;">${item.block} • ✍️ ${item.addedBy || 'Admin'}</small></td><td class="num-col" style="color:#ff80bf;">${item.trees}</td><td class="num-col">${item.coconuts.toLocaleString('en-IN')}</td><td style="text-align:right;"><button class="del-btn" onclick="deleteCuttingEntry(${item.id})">✕</button></td></tr>`;
-        }).join("");
-
-    document.getElementById("cutEntryCount").innerText = dateCutting.length;
-    if (activeSection === "cutting") {
-      document.getElementById("bottomTotalLabel").innerText = `${selectedDate} மொத்த வெட்டு காய்கள்`;
-      document.getElementById("grandTotal").innerText = totalCuts.toLocaleString('en-IN');
-    }
-  }
-
-  /* ================= 7. 🚚 VEHICLE ACCOUNT SECTION (WITH EDITABLE LISTS) ================= */
+  /* ================= 6. MASTER LISTS (SHARED BY VEHICLE & CUTTING) ================= */
   const DEFAULT_LINES = ["கிழக்கு லைன்", "மேற்கு விஜி லைன்", "மேற்கு சேகர் லைன்", "மேற்கு ஜெகநாதன் லைன்", "அக்கரை லைன்"];
   const DEFAULT_VEHICLES = ["TN 33 AB 1234", "TN 33 CD 5678", "TN 33 EF 9012"];
   const DEFAULT_DRIVERS = ["கண்ணன்", "ராஜாங்கம்", "ரவி", "சரத்குமார்", "சின்னத்தம்பி", "வேலுச்சாமி", "முத்துச்சாமி", "பெரியசாமி"];
@@ -2058,9 +2097,17 @@
   }
 
   function populateVehicleDropdowns() {
-    document.getElementById("vehLineSelect").innerHTML = vehMasterLists.lines.map(x => `<option value="${x}">${x}</option>`).join("");
-    document.getElementById("vehNumSelect").innerHTML = vehMasterLists.vehicles.map(x => `<option value="${x}">${x}</option>`).join("");
-    document.getElementById("vehDriverSelect").innerHTML = vehMasterLists.drivers.map(x => `<option value="${x}">${x}</option>`).join("");
+    const linesHtml = vehMasterLists.lines.map(x => `<option value="${x}">${x}</option>`).join("");
+    const vehHtml = vehMasterLists.vehicles.map(x => `<option value="${x}">${x}</option>`).join("");
+    const drvHtml = vehMasterLists.drivers.map(x => `<option value="${x}">${x}</option>`).join("");
+
+    document.getElementById("vehLineSelect").innerHTML = linesHtml;
+    document.getElementById("vehNumSelect").innerHTML = vehHtml;
+    document.getElementById("vehDriverSelect").innerHTML = drvHtml;
+
+    // Also populate Cutting section Line & Driver dropdowns
+    document.getElementById("cutLineSelect").innerHTML = linesHtml;
+    document.getElementById("cutDriverSelect").innerHTML = drvHtml;
   }
 
   function openVehicleMasterModal(tab = "vehicles") {
@@ -2137,6 +2184,200 @@
     }
   }
 
+  /* ================= 7. 🌴 COCONUT CUTTING SECTION (NEW DETAILED WORKFLOW) ================= */
+  let cuttingEntries = [];
+  try { cuttingEntries = JSON.parse(localStorage.getItem("vrs_cutting_entries")) || []; } catch (e) { cuttingEntries = []; }
+
+  function addCutterRow(val = "") {
+    const container = document.getElementById("cuttersContainer");
+    const idx = container.children.length + 1;
+    const row = document.createElement("div");
+    row.className = "dynamic-row";
+    row.innerHTML = `
+      <input type="text" class="cutter-name-input" placeholder="வெட்டாள் ${idx} பெயர்" value="${val}" />
+      <button type="button" class="del-btn" onclick="this.parentElement.remove(); renumberDynamicRows('cuttersContainer', 'வெட்டாள்');">✕</button>
+    `;
+    container.appendChild(row);
+  }
+
+  function addLoaderRow(val = "") {
+    const container = document.getElementById("loadersContainer");
+    const idx = container.children.length + 1;
+    const row = document.createElement("div");
+    row.className = "dynamic-row";
+    row.innerHTML = `
+      <input type="text" class="loader-name-input" placeholder="லோடு ஆள் ${idx} பெயர்" value="${val}" />
+      <button type="button" class="del-btn" onclick="this.parentElement.remove(); renumberDynamicRows('loadersContainer', 'லோடு ஆள்');">✕</button>
+    `;
+    container.appendChild(row);
+  }
+
+  function renumberDynamicRows(containerId, labelPrefix) {
+    const inputs = document.querySelectorAll(`#${containerId} input`);
+    inputs.forEach((inp, i) => { inp.placeholder = `${labelPrefix} ${i + 1} பெயர்`; });
+  }
+
+  function addPlaceRow(village = "", owner = "", trees = "", coconuts = "") {
+    const container = document.getElementById("placesContainer");
+    const idx = container.children.length + 1;
+    const card = document.createElement("div");
+    card.className = "place-card";
+    card.innerHTML = `
+      <div class="place-card-head">
+        <span class="place-badge">📍 Place ${idx}</span>
+        <button type="button" class="del-btn" onclick="this.closest('.place-card').remove(); renumberPlaces();">நீக்கு</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <input type="text" class="place-village-input" placeholder="ஊர் பெயர்" value="${village}" style="padding:9px; font-size:0.9rem;" />
+        <input type="text" class="place-owner-input" placeholder="யாருடைய மரம் (உரிமையாளர்)" value="${owner}" style="padding:9px; font-size:0.9rem;" />
+      </div>
+      <div class="grid-2">
+        <input type="number" class="place-trees-input" placeholder="மரங்கள் எண்ணிக்கை" value="${trees}" min="0" inputmode="numeric" style="padding:9px; font-size:0.9rem;" />
+        <input type="number" class="place-coconuts-input" placeholder="காய்கள் எண்ணிக்கை" value="${coconuts}" min="0" inputmode="numeric" style="padding:9px; font-size:0.9rem;" />
+      </div>
+    `;
+    container.appendChild(card);
+  }
+
+  function renumberPlaces() {
+    document.querySelectorAll("#placesContainer .place-badge").forEach((el, i) => {
+      el.innerText = `📍 Place ${i + 1}`;
+    });
+  }
+
+  function initCuttingFormDefaults() {
+    const cuttersBox = document.getElementById("cuttersContainer");
+    const loadersBox = document.getElementById("loadersContainer");
+    const placesBox = document.getElementById("placesContainer");
+    cuttersBox.innerHTML = "";
+    loadersBox.innerHTML = "";
+    placesBox.innerHTML = "";
+
+    // Default rows: 4 Cutters, 5 Loaders, 1 Place (user can add/remove as many as needed)
+    for (let i = 0; i < 4; i++) addCutterRow();
+    for (let i = 0; i < 5; i++) addLoaderRow();
+    addPlaceRow();
+  }
+
+  function addCuttingEntry() {
+    const line = document.getElementById("cutLineSelect").value;
+    const driver = document.getElementById("cutDriverSelect").value;
+
+    const cutters = Array.from(document.querySelectorAll("#cuttersContainer .cutter-name-input"))
+      .map(el => el.value.trim()).filter(Boolean);
+    const loaders = Array.from(document.querySelectorAll("#loadersContainer .loader-name-input"))
+      .map(el => el.value.trim()).filter(Boolean);
+
+    const places = [];
+    let totalTrees = 0;
+    let totalCoconuts = 0;
+    document.querySelectorAll("#placesContainer .place-card").forEach((card, idx) => {
+      const village = card.querySelector(".place-village-input").value.trim();
+      const owner = card.querySelector(".place-owner-input").value.trim();
+      const trees = parseInt(card.querySelector(".place-trees-input").value) || 0;
+      const coconuts = parseInt(card.querySelector(".place-coconuts-input").value) || 0;
+      if (village || owner || trees > 0 || coconuts > 0) {
+        places.push({ label: `Place ${idx + 1}`, village: village || "-", owner: owner || "-", trees, coconuts });
+        totalTrees += trees;
+        totalCoconuts += coconuts;
+      }
+    });
+
+    if (places.length === 0) {
+      return alert("தயவுசெய்து குறைந்தது ஒரு இடத்தின் (Place 1) ஊர் / உரிமையாளர் / காய்கள் விவரத்தை உள்ளிடவும்!");
+    }
+
+    cuttingEntries.push({
+      id: Date.now(),
+      date: dateInput.value,
+      line,
+      driver,
+      cutters,
+      loaders,
+      places,
+      totalTrees,
+      totalCoconuts,
+      addedBy: currentUser ? currentUser.name : "Admin"
+    });
+
+    try { localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries)); } catch (e) {}
+    initCuttingFormDefaults();
+    renderCuttingTable();
+    pushToCloud();
+  }
+
+  function deleteCuttingEntry(id) {
+    if (confirm("இந்த வெட்டு பதிவை நீக்க வேண்டுமா?")) {
+      cuttingEntries = cuttingEntries.filter(i => i.id !== id);
+      try { localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries)); } catch (e) {}
+      renderCuttingTable();
+      pushToCloud();
+    }
+  }
+
+  function clearSelectedDateCutting() {
+    const selectedDate = dateInput.value;
+    if (cuttingEntries.some(i => i.date === selectedDate) && confirm(`${selectedDate} தேதியின் அனைத்து வெட்டு பதிவுகளையும் அழிக்க வேண்டுமா?`)) {
+      cuttingEntries = cuttingEntries.filter(i => i.date !== selectedDate);
+      try { localStorage.setItem("vrs_cutting_entries", JSON.stringify(cuttingEntries)); } catch (e) {}
+      renderCuttingTable();
+      pushToCloud();
+    }
+  }
+
+  function renderCuttingTable() {
+    const selectedDate = dateInput.value;
+    const dateCutting = cuttingEntries.filter(i => i.date === selectedDate);
+    let grandCutCoconuts = 0;
+
+    document.getElementById("cuttingBody").innerHTML = dateCutting.length === 0
+      ? `<tr><td colspan="4" style="text-align:center; color: var(--text-muted); padding: 16px;">${selectedDate} தேதியில் வெட்டு பதிவுகள் இல்லை.</td></tr>`
+      : dateCutting.map((item, idx) => {
+          const entryCoconuts = item.totalCoconuts !== undefined ? item.totalCoconuts : (item.coconuts || 0);
+          const entryTrees = item.totalTrees !== undefined ? item.totalTrees : (item.trees || 0);
+          grandCutCoconuts += entryCoconuts;
+
+          if (Array.isArray(item.places)) {
+            const cuttersText = item.cutters && item.cutters.length ? item.cutters.join(", ") : "-";
+            const loadersText = item.loaders && item.loaders.length ? item.loaders.join(", ") : "-";
+            const placesHtml = item.places.map(p =>
+              `<div style="margin-top:3px; font-size:0.8rem; color:#e2e8f0;">
+                <span style="color:#ff80bf; font-weight:700;">${p.label}:</span> ${p.village} (${p.owner}) — 🌳 ${p.trees} | 🥥 ${p.coconuts.toLocaleString('en-IN')}
+              </div>`
+            ).join("");
+
+            return `<tr>
+              <td style="color:#94a3b8;">${idx + 1}</td>
+              <td>
+                <strong style="color:var(--neon-blue);">${item.line}</strong> • <span style="color:#fff;">🚚 ${item.driver}</span><br>
+                <small style="color:#00ff9d;"><strong>வெட்டாட்கள் (${(item.cutters || []).length}):</strong> ${cuttersText}</small><br>
+                <small style="color:#fde047;"><strong>லோடு ஆட்கள் (${(item.loaders || []).length}):</strong> ${loadersText}</small>
+                ${placesHtml}
+                <span class="badge-author">✍️ ${item.addedBy || 'Admin'}</span>
+              </td>
+              <td class="num-col">
+                ${entryCoconuts.toLocaleString('en-IN')} <small style="display:block; color:#ff80bf; font-size:0.75rem;">🌳 ${entryTrees}</small>
+              </td>
+              <td style="text-align:right;"><button class="del-btn" onclick="deleteCuttingEntry(${item.id})">✕</button></td>
+            </tr>`;
+          } else {
+            return `<tr>
+              <td style="color:#94a3b8;">${idx + 1}</td>
+              <td><strong style="color:#fff;">${item.name || '-'}</strong><br><small style="color:#94a3b8;">${item.block || '-'} • 🌳 ${entryTrees}</small></td>
+              <td class="num-col">${entryCoconuts.toLocaleString('en-IN')}</td>
+              <td style="text-align:right;"><button class="del-btn" onclick="deleteCuttingEntry(${item.id})">✕</button></td>
+            </tr>`;
+          }
+        }).join("");
+
+    document.getElementById("cutEntryCount").innerText = dateCutting.length;
+    if (activeSection === "cutting") {
+      document.getElementById("bottomTotalLabel").innerText = `${selectedDate} மொத்த வெட்டு காய்கள்`;
+      document.getElementById("grandTotal").innerText = grandCutCoconuts.toLocaleString('en-IN');
+    }
+  }
+
+  /* ================= 8. 🚚 VEHICLE ACCOUNT SECTION ================= */
   let vehicleEntries = [];
   try { vehicleEntries = JSON.parse(localStorage.getItem("vrs_vehicle_entries")) || []; } catch (e) { vehicleEntries = []; }
 
@@ -2207,7 +2448,7 @@
     }
   }
 
-  /* ================= 8. OTHERS SECTION ================= */
+  /* ================= 9. OTHERS SECTION ================= */
   let otherEntries = [];
   try { otherEntries = JSON.parse(localStorage.getItem("vrs_other_entries")) || []; } catch (e) { otherEntries = []; }
 
@@ -2259,7 +2500,7 @@
     }
   }
 
-  /* ================= 9. EXCEL EXPORT PER ACTIVE SECTION ================= */
+  /* ================= 10. EXCEL EXPORT PER ACTIVE SECTION ================= */
   function exportActiveSectionExcel() {
     const fileDate = dateInput.value || getTodayISO();
     let csvContent = "\uFEFF";
@@ -2273,11 +2514,24 @@
       downloadCSV(csvContent + `,,,மொத்த காய்கள் (Total),${total},\n`, `VRS_Uriyal_${fileDate}.csv`);
     } else if (activeSection === "cutting") {
       const dateCutting = cuttingEntries.filter(c => c.date === fileDate);
-      if (!dateCutting.length) return alert(`${fileDate} தேதியில் காய் வெட்டு பதிவு இல்லை!`);
-      csvContent += `VRS COCONUT FARMS - தேங்காய் வெட்டு கணக்கு (${fileDate})\nவ.எண்,தேதி,வெட்டு ஆள் பெயர்,தோட்டம்/பகுதி,மரங்கள்,காய்கள்\n`;
-      let total = 0;
-      dateCutting.forEach((item, idx) => { total += item.coconuts; csvContent += `${idx + 1},${item.date},"${item.name}","${item.block}",${item.trees},${item.coconuts}\n`; });
-      downloadCSV(csvContent + `,,,,மொத்த காய்கள்,${total}\n`, `VRS_Cutting_${fileDate}.csv`);
+      if (!dateCutting.length) return alert(`${fileDate} தேதியில் வெட்டு பதிவு இல்லை!`);
+      csvContent += `VRS COCONUT FARMS - தேங்காய் வெட்டு கணக்கு (${fileDate})\nவ.எண்,தேதி,லைன்,டிரைவர்,வெட்டாட்கள்,லோடு ஆட்கள்,இடம்,ஊர்,யாருடைய மரம்,மரங்கள்,காய்கள்\n`;
+      let totalC = 0;
+      let rowNo = 1;
+      dateCutting.forEach(item => {
+        if (Array.isArray(item.places)) {
+          const ct = (item.cutters || []).join(" / ");
+          const ld = (item.loaders || []).join(" / ");
+          item.places.forEach(p => {
+            totalC += p.coconuts;
+            csvContent += `${rowNo++},${item.date},"${item.line}","${item.driver}","${ct}","${ld}","${p.label}","${p.village}","${p.owner}",${p.trees},${p.coconuts}\n`;
+          });
+        } else {
+          totalC += (item.coconuts || 0);
+          csvContent += `${rowNo++},${item.date},"-","-","${item.name || ''}","-","Place 1","${item.block || ''}","-",${item.trees || 0},${item.coconuts || 0}\n`;
+        }
+      });
+      downloadCSV(csvContent + `,,,,,,,,,மொத்த காய்கள்,${totalC}\n`, `VRS_Cutting_${fileDate}.csv`);
     } else if (activeSection === "vehicle") {
       const dateVeh = vehicleEntries.filter(v => v.date === fileDate);
       if (!dateVeh.length) return alert(`${fileDate} தேதியில் வண்டி கணக்கு பதிவு இல்லை!`);
@@ -2309,6 +2563,7 @@
   /* ================= INITIALIZE ON LOAD ================= */
   renderWorkerDropdown();
   populateVehicleDropdowns();
+  initCuttingFormDefaults();
   renderTable();
   updateSequentialShiftState();
 
